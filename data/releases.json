@@ -3,7 +3,7 @@
   "version": "0.9.1",
   "date": "2026-12-15",
   "published_at": "2026-12-15T03:43:20Z",
-  "download_count": 225,
+  "download_count": 233,
   "downloads": [
    {
     "version": "0.9.1",
@@ -47,7 +47,7 @@
   "version": "0.4.4",
   "date": "2026-11-28",
   "published_at": "2026-11-28T11:59:13Z",
-  "download_count": 598,
+  "download_count": 602,
   "downloads": [
    {
     "version": "0.4.4",
@@ -80,38 +80,38 @@
   ]
  },
  "islander": {
-  "version": "0.5.0",
+  "version": "0.5.2",
   "date": "2026-12-28",
-  "published_at": "2026-12-28T02:44:41Z",
-  "download_count": 401,
+  "published_at": "2026-12-28T14:57:43Z",
+  "download_count": 426,
   "downloads": [
    {
-    "version": "0.5.0",
-    "url": "https://github.com/kadaliao/islander/releases/download/v0.5.0/Islander-0.5.0.dmg",
-    "name": "Islander-0.5.0.dmg",
-    "size": 4800350,
-    "sha256": "3e40706223c12fde468a862b26c5cc9a0d7e527b3a60389948841bec7f32e149",
+    "version": "0.5.2",
+    "url": "https://github.com/kadaliao/islander/releases/download/v0.5.2/Islander-0.5.2.dmg",
+    "name": "Islander-0.5.2.dmg",
+    "size": 4935350,
+    "sha256": "ff9058cf59fc26a6a95d34c2458c8f5fe36284c63aeb46e4eb3f345726a71c14",
     "date": "2026-12-28"
    }
   ],
   "notes": [
    {
+    "version": "0.5.2",
+    "date": "2026-12-28",
+    "url": "https://github.com/kadaliao/islander/releases/tag/v0.5.2",
+    "body": "**Install / 安装:** download `Islander-0.5.2.dmg`, open it, and drag Islander into Applications. / 下载 `Islander-0.5.2.dmg`，打开后把岛民拖进「应用程序」。\n\n**Homebrew:** `brew install --cask kadaliao/tap/islander` (upgrade: `brew upgrade --cask islander`)\n\nRequires macOS 14 or later. Signed with a Developer ID and notarized. The interface is in Simplified Chinese. Islander 0.2.0 and later install this update by themselves.\n\n**Fixed on macOS 27**\n\n- **Hidden icons could come back and spread across the menu bar, on both sides of the island.** When Islander starts, it places an invisible spacer that pushes the hidden icons out of the way. macOS 27 can report out-of-date positions for a moment, so the spacer could end up on the wrong side, and Islander then remembered that wrong place. It now waits until the positions are up to date, and corrects a wrong place saved by an earlier version.\n- **An icon that should stay visible could end up next to or under the island** (OrbStack in our test), because Islander stopped looking for the right place for the spacer too early.\n\nThe first problem affects 0.2.10 to 0.5.1. The 0.5.1 notes said nothing had got worse on macOS 27; that check missed this problem.\n\nNothing changes on macOS 26 and earlier.\n\n**Known issues**\n\n- On macOS 27, Neat Download Manager doesn't respond to clicks on the island.\n- The other known issues listed for 0.5.1 still apply.\n\n**How this was tested**\n\n- On macOS 27.3, on a Mac mini with one display: Islander was started with the wrong place saved by 0.2.11, with no saved place, and once more after that. Each time the hidden icons stayed hidden and every other icon kept its place. Clicks on the island were not tested again; nothing about them changed since 0.5.1.\n\n---\n\n需要 macOS 14 或更新。已用 Developer ID 签名并公证。界面是简体中文。岛民 0.2.0 及之后的版本会自己装上这个更新。\n\n**修复（macOS 27）**\n\n- **藏起来的图标可能又全跑出来，散在岛的两边。** 岛民启动时会放一块看不见的垫片，把要藏的图标挤走。macOS 27 有一小会儿报的是旧位置，垫片就可能放错边，岛民还会把这个错误的位置记下来。现在会等位置更新了再放，之前版本记错的位置也会自动改对。\n- **该留在菜单栏上的图标可能跑到岛边上，被岛盖住**（测试时是 OrbStack）。原因是岛民给垫片找位置时停得太早。\n\n第一个问题影响 0.2.10 到 0.5.1。0.5.1 的说明里写过 27 上没有变差的地方，那次检查漏掉了这个问题。\n\nmacOS 26 及更早的系统上没有变化。\n\n**已知问题**\n\n- 在 macOS 27 上，点岛上的 Neat Download Manager 没有反应。\n- 0.5.1 列出的其他已知问题仍然存在。\n\n**测试情况**\n\n- macOS 27.3，单屏的 Mac mini：分别在带着 0.2.11 记错的位置、没有记录、以及之后再启动一次这三种情况下启动岛民，每次该藏的都藏好了，其他图标都在原来的位置。这一版没有重新测岛上的点击，这部分从 0.5.1 起没有改动。\n"
+   },
+   {
+    "version": "0.5.1",
+    "date": "2026-12-28",
+    "url": "https://github.com/kadaliao/islander/releases/tag/v0.5.1",
+    "body": "**Install / 安装:** download `Islander-0.5.1.dmg`, open it, and drag Islander into Applications. / 下载 `Islander-0.5.1.dmg`，打开后把岛民拖进「应用程序」。\n\n**Homebrew:** `brew install --cask kadaliao/tap/islander` (upgrade: `brew upgrade --cask islander`)\n\nRequires macOS 14 or later. This release was tested on macOS 26.7 and 27.3. Signed with a Developer ID and notarized. The interface is in Simplified Chinese. Islander 0.2.0 and later install this update by themselves.\n\n**Fixed on macOS 26**\n\n- **Right-clicking an icon on the island did nothing, or only flickered.** Its menu now opens on the island. This affected apps whose menu Islander can't read ahead of time, such as Neat Download Manager and pap.er.\n- **Apps without a right-click menu** (many show a small window instead, such as SuckMyDisk) now open that window when you right-click them. After two right-clicks Islander remembers this and opens the window right away.\n- **Two displays:** an app's window or menu could open on the other display, or off screen. It now opens on the display whose island you clicked.\n- **Command stayed \"pressed\" after Islander moved an icon.** Esc could stop closing menus, and clicks could act as ⌘-clicks, until you next pressed a modifier key.\n- **Moving icons in Menu Bar Layout:** an icon could land one place off, or get stuck under the notch.\n\n**Known issues**\n\n- The first right-click after an app starts can take 1 to 5 seconds, and the pointer may jump away for a second or two. Later ones are quick.\n- On a Mac with a notch, if the icons that stay in the menu bar already reach the notch, a right-click on some island icons still acts as a left-click.\n- A menu-bar-only app that has just started can take up to a minute to appear on the island.\n- On macOS 27, Neat Download Manager doesn't respond to clicks on the island. This was already so in 0.5.0.\n\n**How this was tested**\n\n- On macOS 26.7, on a MacBook Pro with a notch and an iPad as a second display: all 15 icons on the notched display's island and a few of them on the iPad's, with the pointer on the island. WeChat and QQ were not tested with this version.\n- On macOS 27.3, on a Mac mini: right-clicks on eight icons. The fixes above are for macOS 26, and nothing got worse on 27 in this check.\n\n---\n\n需要 macOS 14 或更新。这一版在 macOS 26.7 和 27.3 上测试过。已用 Developer ID 签名并公证。界面是简体中文。岛民 0.2.0 及之后的版本会自己装上这个更新。\n\n**修复（macOS 26）**\n\n- **右键岛上的图标没反应，或者只闪一下。** 现在菜单会在岛上弹出来。受影响的是岛民没法提前读到菜单的 App，比如 Neat Download Manager、pap.er。\n- **没有右键菜单的 App**（很多是弹一个小窗口，比如 SuckMyDisk），现在右键会打开它的窗口。右键过两次以后岛民就记住了，之后马上打开。\n- **接了两块屏幕时**，App 的窗口或菜单可能开在另一块屏幕上，甚至开到屏幕外。现在点哪块屏幕的岛，就开在哪块屏幕上。\n- **岛民移动图标以后，⌘ 一直处于「按着」的状态。** 在你下次按修饰键之前，Esc 可能关不掉菜单，点击也可能变成 ⌘ 点击。\n- **在菜单栏布局里移动图标**，可能会错一格，或者卡在刘海底下。\n\n**已知问题**\n\n- App 启动后第一次右键它，可能要等 1 到 5 秒，光标也可能跳开一两秒。之后就快了。\n- 有刘海的 Mac 上，如果留在菜单栏上的图标已经排到刘海边上，右键岛上的某些图标仍然等于左键。\n- 刚启动的纯菜单栏 App，最多要一分钟才出现在岛上。\n- 在 macOS 27 上，点岛上的 Neat Download Manager 没有反应。0.5.0 就是这样。\n\n**测试情况**\n\n- macOS 26.7，带刘海的 MacBook Pro 接 iPad 当第二块屏幕：刘海屏的岛上 15 个图标全部测过，iPad 的岛上测了其中几个，都是光标放在岛上点的。微信和 QQ 没有用这一版测过。\n- macOS 27.3，Mac mini：右键了 8 个图标。上面的修复针对 macOS 26，这次检查里 27 上没有变差的地方。\n"
+   },
+   {
     "version": "0.5.0",
     "date": "2026-12-28",
     "url": "https://github.com/kadaliao/islander/releases/tag/v0.5.0",
     "body": "**Install / 安装:** download `Islander-0.5.0.dmg`, open it, and drag Islander into Applications. / 下载 `Islander-0.5.0.dmg`，打开后把岛民拖进「应用程序」。\n\n**Homebrew:** `brew install --cask kadaliao/tap/islander` (upgrade: `brew upgrade --cask islander`)\n\nRequires macOS 14 or later. This release was tested on macOS 27.3 (a Mac mini without a notch). Signed with a Developer ID and notarized. The interface is in Simplified Chinese. Islander 0.2.0 and later install this update by themselves.\n\n**What's new**\n\nIslander now puts things on the island by itself, without another app having to send them. Each one has its own switch in Settings › 实时活动.\n\n- **Download progress.** A file that Safari or Chrome is downloading to your Downloads folder shows on the island with its size, speed and time left. When it finishes, the island says so, and a click shows the file in Finder. Downloads that finish together make one notice. Downloads that take about a second don't show at all. On by default.\n- **Headphones and speakers.** When Bluetooth headphones or a Bluetooth speaker connect, the island shows their name. On by default.\n- **Now playing.** The track playing in Music or Spotify, with buttons to pause and to skip. On by default.\n- **Microphone and camera in use.** Which app is using the microphone and for how long, and whether a camera is on. Off by default, because macOS already shows this in the menu bar.\n- **Upcoming events.** Ten minutes before an event in your calendar starts, the island shows a countdown, and it opens again when the event starts. If the event has a meeting link (Zoom, Google Meet, Teams, Webex, Tencent Meeting, Feishu, DingTalk, FaceTime), the card has a 加入 button. Off by default. macOS asks whether Islander may read your calendar when you turn it on.\n\nThe charging banner from 0.3.0 is in the same list and keeps the setting you had.\n\n**Performance**\n\nNone of these checks on a schedule. Each one waits for macOS to report a change. With all of them on and nothing happening, Islander used about 0.02 seconds of CPU time in 10 seconds on a Mac mini.\n\n**Other changes**\n\n- A card or banner that links to a file that has since been moved or renamed now opens the folder the file was in. It used to do nothing.\n\n**Good to know**\n\n- Download progress covers the Downloads folder only. If your browser saves somewhere else, Islander doesn't see it.\n- While Chrome is downloading, the card can say 正在下载 without the file name, because Chrome gives the unfinished file a placeholder name. The finished notice has the real name.\n- The pause and skip buttons press the Mac's media keys, so they control whichever player macOS treats as the current one.\n- For the camera, macOS doesn't say which app is using it. The card names apps for the microphone only.\n- Islander reads the calendar events of the next 24 hours on this Mac and sends them nowhere. All-day events, cancelled events and invitations you declined are skipped.\n- If you answered \"Don't Allow\" to the calendar question, Settings › 实时活动 shows a button that takes you to the right page of System Settings.\n\n**How this was tested**\n\n- Download progress was tested with real downloads in Safari and Chrome, including a Downloads folder that is a link to another disk and a download that broke off before the end. Cancelling was tested with a simulated download.\n- The other four were tested with simulated events only: no real Bluetooth or wired headphones, no real playback in Music or Spotify (so the pause and skip buttons were not pressed against a real player), no real recording or camera, and no real calendar. The system's calendar permission prompt and the \"Don't Allow\" path were tested for real. If one of these doesn't work on your Mac, please open an issue.\n\n**Known issues**\n\n- Wired headphones are reported on a Mac with Apple silicon only. Plugging headphones into an Intel Mac shows nothing.\n- System notifications from other apps don't appear on the island. macOS has no public way for an app to read them.\n\n---\n\n需要 macOS 14 或更新。这一版在 macOS 27.3（没有刘海的 Mac mini）上测试过。已用 Developer ID 签名并公证。界面是简体中文。岛民 0.2.0 及之后的版本会自己装上这个更新。\n\n**更新内容**\n\n岛民现在自己会往岛上放东西，不用别的 App 来发。每一种在「设置 › 实时活动」里有自己的开关。\n\n- **下载进度。** Safari、Chrome 正在往「下载」文件夹下的文件会挂在岛上，带大小、速度和剩余时间。下完时岛提示一下，点一下在访达里找到它。几个文件一起下完只提示一次。一秒左右就下完的不显示。默认打开。\n- **耳机、音箱连上。** 蓝牙耳机、蓝牙音箱连上时，岛报一下名字。默认打开。\n- **正在播放。** Music 和 Spotify 正在放的歌，带暂停和下一首按钮。默认打开。\n- **麦克风、摄像头使用中。** 哪个 App 在用麦克风、用了多久，摄像头有没有开着。默认关闭，因为系统自己也会在菜单栏提示。\n- **日程开始前提醒。** 日历里的日程开始前 10 分钟，岛上挂出倒计时，到点再弹一次。日程里有会议链接的（Zoom、Google Meet、Teams、Webex、腾讯会议、飞书、钉钉、FaceTime），卡片上带「加入」按钮。默认关闭，打开时系统会问是否允许岛民读取日历。\n\n0.3.0 的充电提示也在这个列表里，原来的设置保留。\n\n**性能**\n\n这些都不定时去查，都是等系统来通知。在 Mac mini 上实测，全部打开、什么都没发生时，岛民 10 秒里用了大约 0.02 秒 CPU。\n\n**其他改动**\n\n- 卡片或横幅上的链接指向的文件如果已经被挪走或改名，现在会打开它原来所在的文件夹。以前点了没反应。\n\n**需要知道的**\n\n- 下载进度只看「下载」文件夹。浏览器存到别处的文件，岛民看不到。\n- Chrome 下载中的卡片可能只写「正在下载」、没有文件名，因为 Chrome 给没下完的文件用的是占位名。下完的提示里是真名。\n- 暂停和下一首按的是键盘上的媒体键，所以控制的是系统当前认定的那个播放器。\n- 摄像头是哪个 App 在用，系统不提供。卡片上只有麦克风会写 App 的名字。\n- 岛民只在本机读取未来 24 小时的日程，不会发到任何地方。全天日程、已取消的日程和你拒绝的邀请不显示。\n- 如果在系统询问时点了「不允许」，「设置 › 实时活动」里会出现一个按钮，直接打开系统设置里对应的那一页。\n\n**测试情况**\n\n- 下载进度用 Safari 和 Chrome 的真实下载测过，包括「下载」文件夹是指向另一块硬盘的链接、下载中途断掉这两种情况。中途取消是用模拟的下载测的。\n- 另外四种只用模拟的事件测过：没有连真的蓝牙耳机或插线耳机，没有在 Music 或 Spotify 里真的放歌（所以暂停和下一首按钮没有对着真的播放器按过），没有真的录音或开摄像头，也没有读过真实的日历。系统的日历授权询问和点「不允许」之后的情况是真实测过的。哪一种在你的 Mac 上不工作，请提 issue。\n\n**已知问题**\n\n- 插线耳机只在 Apple 芯片的 Mac 上有提示。Intel 的 Mac 插上耳机没有反应。\n- 其他 App 的系统通知不会出现在岛上。macOS 没有公开的办法让一个 App 读到它们。\n"
-   },
-   {
-    "version": "0.4.0",
-    "date": "2026-12-27",
-    "url": "https://github.com/kadaliao/islander/releases/tag/v0.4.0",
-    "body": "**Install / 安装:** download `Islander-0.4.0.dmg`, open it, and drag Islander into Applications. / 下载 `Islander-0.4.0.dmg`，打开后把岛民拖进「应用程序」。\n\n**Homebrew:** `brew install --cask kadaliao/tap/islander` (upgrade: `brew upgrade --cask islander`)\n\nRequires macOS 14 or later. Signed with a Developer ID and notarized. The interface is in Simplified Chinese. Islander 0.2.0 and later install this update by themselves.\n\n**Changes**\n\n- **The island on external displays.** With a MacBook open and an external display connected, the island used to be on the built-in display only. Now you can point at the top center of the external display and the island opens there, with your hidden menu bar icons. Until you do, nothing is drawn on that display. (#9)\n- **A switch for it.** Settings › 灵动岛 › 在外接显示器上也显示岛. It is on by default and takes effect right away. On a Mac without a notch, the virtual notch on the main display is always there and this switch doesn't affect it.\n- **Live activities stay on the main island.** Ears, banners and effects don't appear on an external display while its island is closed. Open the island there to see the activity cards.\n- The menu command that expands the island now opens only the one on the display the pointer is on.\n\n**Fixes**\n\n- With two displays whose top edges line up, Islander could mix up their menu bars, so the island could take its light or dark look from the wrong display, or a menu could open on the other one. It now tells them apart.\n- On a Mac without a notch and with several displays, the virtual notch is now always on the main display. It could end up on whichever display had keyboard focus.\n\n**Good to know**\n\n- The external display support in this release hasn't been tested on real hardware yet. If something is off with your arrangement of displays, please open an issue. Turning the switch off removes the island from the additional displays.\n- If \"Displays have separate Spaces\" is off in System Settings, only the main display has a menu bar, so the other displays don't get an island, apart from a built-in display with a notch.\n- Banners open on the main island only. If you are looking at just the external display, you can miss one.\n\n---\n\n需要 macOS 14 或更新。已用 Developer ID 签名并公证。界面是简体中文。岛民 0.2.0 及之后的版本会自己装上这个更新。\n\n**改动**\n\n- **外接显示器上也有岛。** 以前 MacBook 开着盖子接外接显示器时，只有内置屏上有岛。现在把鼠标移到外接显示器顶部正中间，岛就在那里展开，藏起来的菜单栏图标都在里面。平时那块屏幕上什么都不画。（#9）\n- **可以关掉。** 开关是「设置 › 灵动岛」里的「在外接显示器上也显示岛」，默认打开，切换后立即生效。没有刘海的 Mac 上，主屏的虚拟刘海一直都在，不受这个开关影响。\n- **实时活动仍然显示在主岛上。** 外接显示器上的岛收起时，不露出两侧的状态，不弹横幅，也不放特效；展开后能看到活动卡片。\n- 菜单里的「展开灵动岛」现在只展开鼠标所在屏幕的岛。\n\n**修复**\n\n- 两块屏幕顶边对齐时，岛民可能把它们的菜单栏弄混，岛的深浅可能跟错屏幕，菜单也可能在另一块屏幕上弹出来。现在能分清了。\n- 没有刘海的 Mac 接多块屏幕时，虚拟刘海现在固定在主屏上。以前它可能出现在键盘焦点所在的那块屏幕上。\n\n**需要知道的**\n\n- 这一版的外接显示器支持还没有在真机上测试过。如果在你的屏幕排列下有问题，请提 issue。关掉上面的开关，其余显示器上就不会有岛。\n- 系统设置里关掉「显示器具有单独的空间」时，只有主屏有菜单栏，其他屏幕上不会有岛（带刘海的内置屏除外）。\n- 横幅只在主岛上弹。只盯着外接显示器时可能会错过。"
-   },
-   {
-    "version": "0.3.0",
-    "date": "2026-12-27",
-    "url": "https://github.com/kadaliao/islander/releases/tag/v0.3.0",
-    "body": "**Install / 安装:** download `Islander-0.3.0.dmg`, open it, and drag Islander into Applications. / 下载 `Islander-0.3.0.dmg`，打开后把岛民拖进「应用程序」。\n\n**Homebrew:** `brew install --cask kadaliao/tap/islander` (upgrade: `brew upgrade --cask islander`)\n\nRequires macOS 14 or later. This release was tested on macOS 26.7 (a MacBook Pro with a notch) and macOS 27.3 (a Mac mini without one). Signed with a Developer ID and notarized. The interface is in Simplified Chinese. Islander 0.2.0 and later install this update by themselves.\n\n**What's new**\n\n- **Live activities.** The island can now show what is going on, like the Dynamic Island on an iPhone. While an activity is on it, a small ear grows on each side of the notch with an icon and a status (a progress ring, a timer, a few characters). When something needs your attention the island opens by itself for a few seconds. Point at the island and every activity is a card with a progress bar and buttons, above your hidden menu bar icons.\n- **Other apps and scripts can put things on the island.** There are three ways in, and they can all do the same things:\n  - The command line. Islander's own executable is the command: `islander notify \"Build succeeded\" --effect confetti`, `islander run -- make build` (a stopwatch while it runs, then success or failure), `islander timer 5m`.\n  - IslanderKit, a Swift package in this repository, for Mac apps.\n  - A local socket that takes one JSON object per line, for any other language.\n\n  The [API documentation](https://github.com/kadaliao/islander/blob/main/docs/API.md) has the details.\n- **Effects.** An activity can make the island glow, run a light around its edge, cycle through the rainbow or shimmer. One-off effects make it bump, shake or throw confetti. A continuous effect stops after 24 seconds, and effects are off in Low Power Mode and with Reduce Motion.\n- **Charging banner.** On a MacBook, the island reports the battery level when you plug in.\n- **Settings › 实时活动.** Turn live activities, effects, access for other apps or the charging banner off. Every app that has connected is listed and can be turned off by itself. A row of buttons shows what each kind of activity looks like.\n\n**Performance**\n\nApps send data only and Islander does the drawing. Animations run in the system's render server at 30 frames a second. Measured on a Mac mini with a 144 Hz display, a spinning indicator adds 2 to 3 percent of one core to WindowServer. Without the frame rate cap the same spinner added 44 percent. With an activity on the island, Islander's own CPU use can't be told apart from its use with nothing on it. An app that sends 20 progress updates a second adds about 1 percent of a core. Memory stayed level through 2,200 activities.\n\n**Good to know**\n\n- Access for other apps is on by default. The socket accepts connections from your own user account only. An app says who it is, so the per-app switch is for hiding content you don't want, not a security boundary.\n- A link on a card that points to a file on this Mac shows the file in Finder and doesn't open it.\n- Islander waits until the island is empty before it installs an update by itself.\n- The charging banner was tested with a simulated plug-in, not with a charger. Turning effects off was tested with Islander's own switch, not with the Low Power Mode and Reduce Motion switches.\n\n**Known issues**\n\n- While an activity is showing, the two ears cover a little of the menu bar on each side of the island. An app menu or a system indicator that reaches that far is hidden behind them.\n- A sandboxed app, one from the Mac App Store for example, can't connect to the socket by default. The API documentation gives the entitlement that makes it work.\n\n---\n\n需要 macOS 14 或更新。这一版在 macOS 26.7（有刘海的 MacBook Pro）和 macOS 27.3（没有刘海的 Mac mini）上测试过。已用 Developer ID 签名并公证。界面是简体中文。岛民 0.2.0 及之后的版本会自己装上这个更新。\n\n**更新内容**\n\n- **实时活动。** 岛现在可以像 iPhone 的灵动岛那样显示正在发生的事。有活动时，刘海两侧各伸出一小块，放图标和状态（进度环、计时、一小段文字）。需要提醒时，岛自己弹出来几秒。鼠标移上去，每个活动是一张卡片，带进度条和按钮，下面还是藏起来的菜单栏图标。\n- **别的 App 和脚本可以往岛上放东西。** 有三种接法，能力一样：\n  - 命令行。岛民自己的可执行文件带上命令就是：`islander notify \"构建成功\" --effect confetti`、`islander run -- make build`（跑的时候挂着计时，跑完弹出成功或失败）、`islander timer 5m`。\n  - IslanderKit，本仓库里的 Swift 包，给 Mac App 用。\n  - 本机套接字，一行一条 JSON，任何语言都能接。\n\n  细节见[接口文档](https://github.com/kadaliao/islander/blob/main/docs/API.zh-CN.md)。\n- **特效。** 活动可以让岛发光、沿边跑一圈流光、彩虹变色、扫一道高光；一次性的特效有鼓一下、晃一晃、撒彩带。持续的特效播 24 秒后停下。低电量模式和「减弱动态效果」下不放特效。\n- **充电提示。** MacBook 接上电源时，岛报一下电量。\n- **「设置 › 实时活动」。** 可以关掉实时活动、特效、其他 App 的接入或充电提示。接进来过的 App 都列在这里，可以单独关掉某一个。还有一排按钮，演示各种活动的样子。\n\n**性能**\n\n接进来的 App 只给数据，画由岛民来画。动画交给系统的渲染服务，每秒 30 帧。在接 144 Hz 显示器的 Mac mini 上实测，一个转圈的指示器让 WindowServer 多用一个核的 2% 到 3%；不限帧率时，同一个转圈要多用 44%。岛上挂着活动时，岛民自己的 CPU 占用和岛上什么都没有时量不出差别；有 App 每秒发 20 次进度更新时，多用一个核的 1% 左右。连续放过 2200 个活动，内存占用没有上涨。\n\n**需要知道的**\n\n- 「允许其他 App 接入」默认开着。套接字只接受你自己这个用户的连接。App 是谁由它自己报，所以按 App 的开关是用来不看某个 App 的内容，不是安全边界。\n- 卡片上的链接如果指向本机的文件，只在访达里显示它，不会打开。\n- 岛上有活动时，岛民不会自己安装更新，等活动结束再装。\n- 充电提示是用模拟的\"接上电源\"测的，没有真的插拔充电器。关掉特效是用岛民自己的开关测的，没有用低电量模式和「减弱动态效果」这两个系统开关测。\n\n**已知问题**\n\n- 有活动时，两侧伸出的部分会盖住岛两边的一小段菜单栏。伸到那里的 App 菜单或系统提示会被挡在后面。\n- 沙盒里的 App（比如 Mac App Store 上架的）默认连不上套接字。接口文档里写了能让它连上的权利。\n"
    }
   ]
  },
@@ -119,7 +119,7 @@
   "version": "0.5.0",
   "date": "2026-12-27",
   "published_at": "2026-12-27T05:49:01Z",
-  "download_count": 60,
+  "download_count": 71,
   "downloads": [
    {
     "version": "0.5.0",
@@ -163,7 +163,7 @@
   "version": "0.6.1",
   "date": "2026-12-14",
   "published_at": "2026-12-14T18:22:43Z",
-  "download_count": 41,
+  "download_count": 47,
   "downloads": [
    {
     "version": "0.6.1",
@@ -199,7 +199,7 @@
   "version": "0.1.0",
   "date": "2026-12-11",
   "published_at": "2026-12-11T04:57:51Z",
-  "download_count": 1,
+  "download_count": 4,
   "downloads": [
    {
     "version": "0.1.0",
@@ -223,7 +223,7 @@
   "version": "0.5.0",
   "date": "2026-12-26",
   "published_at": "2026-12-26T04:48:13Z",
-  "download_count": 65,
+  "download_count": 69,
   "downloads": [
    {
     "version": "0.5.0",
@@ -259,7 +259,7 @@
   "version": "0.8.0",
   "date": "2026-12-25",
   "published_at": "2026-12-25T10:05:37Z",
-  "download_count": 292,
+  "download_count": 304,
   "downloads": [
    {
     "version": "0.8.0",
@@ -319,7 +319,7 @@
   "version": "0.31.0",
   "date": "2026-12-22",
   "published_at": "2026-12-22T11:24:01Z",
-  "download_count": 412,
+  "download_count": 421,
   "downloads": [
    {
     "version": "0.31.0",
@@ -363,7 +363,7 @@
   "version": "0.12.0",
   "date": "2026-12-27",
   "published_at": "2026-12-27T17:13:10Z",
-  "download_count": 1317,
+  "download_count": 1356,
   "downloads": [
    {
     "version": "0.12.0",
@@ -455,7 +455,7 @@
   "version": "0.7.0",
   "date": "2026-12-24",
   "published_at": "2026-12-24T03:45:31Z",
-  "download_count": 104,
+  "download_count": 112,
   "downloads": [
    {
     "version": "0.7.0",
@@ -491,7 +491,7 @@
   "version": "0.6.3",
   "date": "2026-12-14",
   "published_at": "2026-12-14T11:16:08Z",
-  "download_count": 64,
+  "download_count": 71,
   "downloads": [
    {
     "version": "0.6.3",
@@ -532,29 +532,35 @@
   ]
  },
  "suckmydisk": {
-  "version": "0.13.0",
-  "date": "2026-12-25",
-  "published_at": "2026-12-25T16:30:22Z",
-  "download_count": 1059,
+  "version": "0.14.0",
+  "date": "2026-12-28",
+  "published_at": "2026-12-28T12:30:29Z",
+  "download_count": 1091,
   "downloads": [
    {
-    "version": "0.13.0",
-    "url": "https://github.com/kadaliao/suck-my-disk/releases/download/v0.13.0/SuckMyDisk-0.13.0.dmg",
-    "name": "SuckMyDisk-0.13.0.dmg",
-    "size": 6911049,
-    "sha256": "c6fc4dc7e641565da3d4d4dc99874f35daf82c9e788f0145ef5c922aef557a33",
-    "date": "2026-12-25"
+    "version": "0.14.0",
+    "url": "https://github.com/kadaliao/suck-my-disk/releases/download/v0.14.0/SuckMyDisk-0.14.0.dmg",
+    "name": "SuckMyDisk-0.14.0.dmg",
+    "size": 6954034,
+    "sha256": "4c4fc14c135caaab2076a923acb8e3d5daa26aec075e2444ad6bb5a29ac6fbec",
+    "date": "2026-12-28"
    },
    {
-    "version": "0.13.0",
-    "url": "https://github.com/kadaliao/suck-my-disk/releases/download/v0.13.0/smd-0.13.0-macos.zip",
-    "name": "smd-0.13.0-macos.zip",
-    "size": 1475919,
-    "sha256": "e5d1bd81c8213a1281077d191970414c3d3d23eb5c330cfad39c07a77bf21244",
-    "date": "2026-12-25"
+    "version": "0.14.0",
+    "url": "https://github.com/kadaliao/suck-my-disk/releases/download/v0.14.0/smd-0.14.0-macos.zip",
+    "name": "smd-0.14.0-macos.zip",
+    "size": 1481475,
+    "sha256": "2ed0aa0eb168bb3ae7624df72203367d0c75fed61ba0b09cd166d5ecd31f92e0",
+    "date": "2026-12-28"
    }
   ],
   "notes": [
+   {
+    "version": "0.14.0",
+    "date": "2026-12-28",
+    "url": "https://github.com/kadaliao/suck-my-disk/releases/tag/v0.14.0",
+    "body": "**Install / 安装**\n\nDownload `SuckMyDisk-0.14.0.dmg`, open it, and drag SuckMyDisk into Applications.  \n下载 `SuckMyDisk-0.14.0.dmg`，打开后将 SuckMyDisk 拖入「应用程序」。\n\nRequires macOS 15 or later on Apple silicon or Intel. Signed with Developer ID and notarized by Apple. Upgrading from 0.13.0 keeps your existing index and needs no full scan.\n\n**Added**\n\n- **Select All, Deselect All and Invert Selection** at the top of every reclaim list and of an external disk's list ([#18](https://github.com/kadaliao/suck-my-disk/issues/18)). They cover groups that aren't open, and during a search only what it shows. In Apps and Browsers, Select All ticks only the caches, never uninstalling or browser records, and there is no Invert Selection. Invert Selection never ticks an item that includes others, such as clearing the whole uv cache. What is ticked by default hasn't changed, and Clean Up still asks first.\n\n---\n\n需要 macOS 15 或更高版本，支持 Apple 芯片和 Intel。已用 Developer ID 签名并通过 Apple 公证。从 0.13.0 升级会沿用现有索引，无需全盘重扫。\n\n**新增**\n\n- **清理列表可以全选、全不选、反选**（[#18](https://github.com/kadaliao/suck-my-disk/issues/18)）。按钮在每个清理列表和外接磁盘列表的顶部，没展开的分组也算，搜索时只管搜出来的那些。「应用」和「浏览器」里的全选只勾缓存，不会勾上卸载和浏览器记录，也没有反选。反选不会勾上包含其他条目的大项，比如清空整个 uv 缓存。默认勾选哪些没有变，清理前照样要确认。"
+   },
    {
     "version": "0.13.0",
     "date": "2026-12-25",
@@ -566,12 +572,6 @@
     "date": "2026-12-22",
     "url": "https://github.com/kadaliao/suck-my-disk/releases/tag/v0.12.0",
     "body": "**Install / 安装**\n\nDownload `SuckMyDisk-0.12.0.dmg`, open it, and drag SuckMyDisk into Applications.  \n下载 `SuckMyDisk-0.12.0.dmg`，打开后将 SuckMyDisk 拖入「应用程序」。\n\nRequires macOS 15 or later on Apple silicon or Intel. Signed with Developer ID and notarized by Apple. Upgrading from 0.11.1 keeps your existing index and needs no full scan.\n\n**Added**\n\n- **Dev caches show the space developer tools take up, for guidance only**: Gradle (`~/.gradle`), Maven (`~/.m2/repository`), each JDK in `/Library/Java/JavaVirtualMachines` and `~/Library/Java/JavaVirtualMachines`, each Android SDK component and each Android virtual device. Every item says how to clean it in that tool (SDK Manager, Device Manager, `brew uninstall --cask`…); none can be ticked or counts toward what can be freed. A folder moved elsewhere behind a symlink, such as an SDK on an external disk, is shown with where it points and no size. Guidance items now show their size in the app too, as `smd things` already did ([#13](https://github.com/kadaliao/suck-my-disk/issues/13)).\n\n---\n\n需要 macOS 15 或更高版本，支持 Apple 芯片和 Intel。已用 Developer ID 签名并通过 Apple 公证。从 0.11.1 升级会沿用现有索引，无需全盘重扫。\n\n**新增**\n\n- **「开发缓存」里能看到开发工具占了多少空间（只给指引）**：Gradle（`~/.gradle`）、Maven（`~/.m2/repository`）、`/Library/Java/JavaVirtualMachines` 和 `~/Library/Java/JavaVirtualMachines` 下的每个 JDK、Android SDK 的每个组件和每台 Android 虚拟设备。每一项都写明在对应工具里怎么清（SDK Manager、Device Manager、`brew uninstall --cask`……），不能勾选，也不算进能腾出的空间。用符号链接挪到别处的文件夹（比如放在外接盘上的 SDK）会写明指向哪里，不显示大小。只给指引的条目现在在 App 里也显示大小，和 `smd things` 一致（[#13](https://github.com/kadaliao/suck-my-disk/issues/13)）。"
-   },
-   {
-    "version": "0.11.1",
-    "date": "2026-12-15",
-    "url": "https://github.com/kadaliao/suck-my-disk/releases/tag/v0.11.1",
-    "body": "**Install / 安装**\n\nDownload `SuckMyDisk-0.11.1.dmg`, open it, and drag SuckMyDisk into Applications.  \n下载 `SuckMyDisk-0.11.1.dmg`，打开后将 SuckMyDisk 拖入「应用程序」。\n\nRequires macOS 15 or later on Apple silicon or Intel. Signed with Developer ID and notarized by Apple. Upgrading from 0.11.0 keeps your existing index and needs no full scan.\n\n**Fixed**\n\n- **The first scan no longer stops at permission dialogs.** Without Full Disk Access, macOS asked whether SuckMyDisk may access Apple Music, your photo library and files on a network volume, and the scan waited for an answer. Photo, music and TV libraries and network volumes are now left out until Full Disk Access is on, like Downloads and Documents already were. With Full Disk Access nothing changes.\n\n---\n\n需要 macOS 15 或更高版本，支持 Apple 芯片和 Intel。已用 Developer ID 签名并通过 Apple 公证。从 0.11.0 升级会沿用现有索引，无需全盘重扫。\n\n**修复**\n\n- **首次扫描不再被授权弹窗卡住。** 没开「完全磁盘访问」时，macOS 会询问是否允许 SuckMyDisk 访问 Apple Music、照片图库和网络卷上的文件，不回答扫描就一直停着。现在照片、音乐和视频的资料库以及网络卷会和「下载」「文稿」一样先跳过，等你开启完全磁盘访问后再计入。已经开启的不受影响。\n"
    }
   ]
  }
