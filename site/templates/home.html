@@ -3,8 +3,9 @@
 {% block early %}
 {% if lang == 'en' %}
 <script>
-// 没选过语言时跟随浏览器；选过就按上次的来（和主页共用同一个记录）
-try{var l=localStorage.getItem('kada:lang')||(/^zh/i.test(navigator.language)?'zh':'en');if(l==='zh')location.replace('zh/'+location.hash)}catch(e){}
+// 语言：链接里写明的 > 上次选的（和主页共用同一个记录）> 浏览器的
+(function(){var q=new URLSearchParams(location.search).get('lang'),l=q;try{q?localStorage.setItem('kada:lang',q):l=localStorage.getItem('kada:lang')}catch(e){}
+if((l||(/^zh/i.test(navigator.language)?'zh':'en'))==='zh')location.replace('zh/'+location.hash);else if(q)history.replaceState(null,'',location.pathname+location.hash)})()
 </script>
 {% endif %}
 {% endblock %}

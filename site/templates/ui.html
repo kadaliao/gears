@@ -5,7 +5,7 @@
 <nav class="bar wrap">
   <a class="mark" href="{{ home }}">Gears</a>
   {% if back %}<a href="{{ home }}">{{ t.home }}</a>{% endif %}
-  <a class="lang" href="{{ root }}{{ 'zh/' if lang == 'en' }}{{ path }}" lang="{{ 'zh-CN' if lang == 'en' else 'en' }}" data-lang="{{ 'zh' if lang == 'en' else 'en' }}">{{ t.other_lang }}</a>
+  <a class="lang" href="{{ root }}{{ 'zh/' if lang == 'en' }}{{ path }}{{ '?lang=en' if lang == 'zh' and not path }}" lang="{{ 'zh-CN' if lang == 'en' else 'en' }}" data-lang="{{ 'zh' if lang == 'en' else 'en' }}">{{ t.other_lang }}</a>
 </nav>
 {% endmacro %}
 {% macro train(data, cls, label, name, link) %}
