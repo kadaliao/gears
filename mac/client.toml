@@ -1,0 +1,9 @@
+# Mac 客户端自己。发布页在本仓库，scripts/sync.py 和 build.py 会读；还没有正式版时网站上不出现。
+repo = "gears"
+bundle_id = "com.kadaliao.gears"
+min_macos = "14.0"
+
+[[downloads]]
+platform = "mac"
+arch = "universal"
+file = "Gears-{v}.dmg"

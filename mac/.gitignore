@@ -1,0 +1,5 @@
+build/
+.build/
+# made by xcodegen
+Gears.xcodeproj/
+App/Info.plist

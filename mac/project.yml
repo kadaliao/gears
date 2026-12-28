@@ -1,0 +1,46 @@
+name: Gears
+options:
+  bundleIdPrefix: com.kadaliao
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+packages:
+  GearsKit:
+    path: Packages/GearsKit
+settings:
+  base:
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "6.0"
+    DEVELOPMENT_TEAM: HMDAVG9B8J
+    # The same team as the apps it installs: macOS then lets Gears replace them without asking.
+    CODE_SIGN_STYLE: Manual
+    CODE_SIGN_IDENTITY: "Developer ID Application"
+    ENABLE_HARDENED_RUNTIME: YES
+    ENABLE_APP_SANDBOX: NO
+targets:
+  Gears:
+    type: application
+    platform: macOS
+    sources:
+      - App
+    dependencies:
+      - package: GearsKit
+        product: GearsKit
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Gears
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        CFBundleLocalizations: [en, zh-Hans]
+        LSApplicationCategoryType: public.app-category.utilities
+        LSMinimumSystemVersion: "$(MACOSX_DEPLOYMENT_TARGET)"
+        NSHumanReadableCopyright: "© 2026 Kada Liao"
+        ATSApplicationFontsPath: "."
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.kadaliao.gears
+        PRODUCT_NAME: Gears
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: ""
