@@ -38,6 +38,10 @@ brew_footer = "Everything here is on Homebrew too. Add the tap once, then instal
 about = "About Kada Liao"
 not_found = "There is no page at this address."
 not_found_action = "See all apps"
+client = "Gears for Mac"
+client_what = "Install, update and remove these Mac apps from one window. It checks who signed every download before putting it in place."
+client_get = "Download Gears for Mac"
+client_needs = "macOS {v} or later"
 
 [zh]
 title = "Gears：Kada Liao 做的应用和工具"
@@ -77,6 +81,10 @@ brew_footer = "这里的东西在 Homebrew 里也都有。先加一次 tap，之
 about = "关于 Kada Liao"
 not_found = "这个地址没有页面。"
 not_found_action = "看全部应用"
+client = "Mac 客户端"
+client_what = "在一个窗口里安装、更新、卸载下面的 Mac 应用。每个下载都先核对签名，再放进“应用程序”。"
+client_get = "下载 Gears 客户端"
+client_needs = "macOS {v} 及以上"
 
 [groups.daily]
 en = "Every day"

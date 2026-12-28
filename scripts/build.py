@@ -12,6 +12,7 @@
 
 import json
 import math
+import re
 import shutil
 import sys
 import tomllib
@@ -138,11 +139,33 @@ def brew(app):
     return cmds
 
 
-def catalog(apps):
-    """给以后的 Mac 客户端读的目录。"""
+def load_client():
+    """Mac 客户端的最新版本；还没发布过就是 None。"""
+    release = json.loads((ROOT / "data" / "releases.json").read_text("utf-8")).get("gears")
+    if not release:
+        return None
+    c = tomllib.loads((ROOT / "mac" / "client.toml").read_text("utf-8"))
+    return c["downloads"][0] | release["downloads"][0] | {"min_macos": c["min_macos"], "bundle_id": c["bundle_id"]}
+
+
+def min_macos(a):
+    """从“系统要求”里读最低系统版本，客户端靠它判断能不能装。"""
+    for r in a["requires"]:
+        if m := re.search(r"macOS (\d+(?:\.\d+)?)", r["en"]):
+            return m[1]
+    sys.exit(f"{a['id']}: requires 里没写需要 macOS 几")
+
+
+FILE_KEYS = ("platform", "arch", "version", "url", "size", "sha256")
+
+
+def catalog(apps, client):
+    """给 Mac 客户端（mac/）读的目录。加字段不用动 schema；改掉或删掉字段才加一，旧客户端会提示更新自己。"""
     return {
         "schema": 1,
         "team_id": TEAM_ID,
+        **({"client": {k: client[k] for k in FILE_KEYS}} if client else {}),
+        "groups": [{"id": g, "title": {k: S["groups"][g][k] for k in LANGS}} for g in S["groups"]],
         "apps": [
             {
                 "id": a["id"],
@@ -155,11 +178,12 @@ def catalog(apps):
                 "cask": a.get("cask"),
                 "formula": a.get("formula"),
                 "requires": a["requires"],
+                "min_macos": min_macos(a),
                 "source": f"{GITHUB}/{a['repo']}",
                 "page": f"{SITE_URL}{a['id']}/",
                 "icon": f"{SITE_URL}assets/{a['id']}/icon.webp",
                 "downloads": [
-                    {k: d[k] for k in ("platform", "arch", "version", "url", "size", "sha256")} for d in a["downloads"]
+                    {k: d[k] for k in FILE_KEYS} for d in a["downloads"]
                 ],
             }
             for a in apps
@@ -169,6 +193,7 @@ def catalog(apps):
 
 def main():
     apps = load()
+    client = load_client()
     apps.sort(key=lambda a: (list(S["groups"]).index(a["group"]), -a["release"]["download_count"], a["id"]))
 
     env = Environment(loader=FileSystemLoader(ROOT / "site" / "templates"), autoescape=True,
@@ -209,7 +234,7 @@ def main():
                 out.append(s | {"src": f, "w": w, "h": h, "video": f.endswith(".mp4")})
             return out
 
-        ctx = {"lang": lang, "t": t, "name": name, "shots": shots, "count": len(apps)}
+        ctx = {"lang": lang, "t": t, "name": name, "shots": shots, "count": len(apps), "client": client}
 
         def write(dest, template, depth, **kw):
             nonlocal pages
@@ -231,7 +256,7 @@ def main():
 
     html = env.get_template("404.html").render(lang="en", t=S["en"], zh=S["zh"], root="/gears/", home="/gears/", path="", name=None)
     (DIST / "404.html").write_text(html, "utf-8")
-    (DIST / "catalog.json").write_text(json.dumps(catalog(apps), ensure_ascii=False, indent=1) + "\n", "utf-8")
+    (DIST / "catalog.json").write_text(json.dumps(catalog(apps, client), ensure_ascii=False, indent=1) + "\n", "utf-8")
     print(f"{len(apps)} 个产品，{pages} 个页面 → {DIST}")
 
 

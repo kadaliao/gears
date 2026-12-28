@@ -11,6 +11,7 @@ scripts/sync.py        从 GitHub Releases 更新 data/releases.json
 scripts/build.py       生成网站到 dist/
 scripts/train.py       首页的齿轮怎么排、齿形怎么画
 scripts/notes.py       整理发布说明：按语言过滤，去掉安装步骤
+mac/                   Mac 客户端，见 mac/README.md
 ```
 
 ## 本地预览
@@ -31,6 +32,7 @@ python3 -m http.server 8123 --directory dist
 - `downloads` 的 `file` 是 Release 里的文件名，版本号写成 `{v}`。每个平台各找最近一个带着这个文件的版本，因为不是每次发版都带全所有平台。同一平台写在最前面、又没有 `label` 的，就是主下载按钮。
 - `shots` 的文件名里写 `{lang}`，就按语言各用一张（`.en.webp` / `.zh.webp`）。
 - `notes` 写装之前该知道的事。某种语言不需要说，就留空字符串。
+- `requires` 里要有一条写明 `macOS N`，客户端靠它判断这台 Mac 能不能装。
 - `cask` / `formula` 是 [homebrew-tap](https://github.com/kadaliao/homebrew-tap) 里的名字。
 
 ## 首页的齿轮
@@ -39,7 +41,7 @@ python3 -m http.server 8123 --directory dist
 
 ## catalog.json
 
-构建时一起生成，给以后的 Mac 客户端读：每个产品的 bundle id、版本、下载地址、SHA-256，以及用来核对签名的 Team ID。
+构建时一起生成，给 [Mac 客户端](mac/README.md)读：每个产品的 bundle id、版本、最低系统版本、下载地址、SHA-256，以及客户端自己的最新版本。加字段不影响旧客户端；要改掉或删掉已有字段，就把 `schema` 加一，旧客户端会提示先更新自己。
 
 ## 部署
 

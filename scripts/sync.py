@@ -19,6 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "releases.json"
 OWNER = "kadaliao"
 KEEP_NOTES = 3
+CLIENT = "gears"  # Mac 客户端自己，写在 mac/client.toml
 # 自动更新用的差分包、校验文件之类，不算“有人下载了这个 app”
 NOT_A_DOWNLOAD = re.compile(r"\.(delta|json|xml|sig|sha256|txt)$|SHA256SUMS|^x264-")
 
@@ -27,6 +28,7 @@ def load_apps():
     apps = {}
     for f in sorted((ROOT / "apps").glob("*/app.toml")):
         apps[f.parent.name] = tomllib.loads(f.read_text("utf-8"))
+    apps[CLIENT] = tomllib.loads((ROOT / "mac" / "client.toml").read_text("utf-8"))
     return apps
 
 
@@ -107,6 +109,9 @@ def main():
     errors = []
     for app_id, app in picked.items():
         if not releases[app_id]:
+            if app_id == CLIENT:
+                picked = {k: v for k, v in picked.items() if k != CLIENT}
+                continue
             errors.append(f"{app_id}: 还没有正式版")
             continue
         data[app_id], errs = resolve(app_id, app, releases[app_id])

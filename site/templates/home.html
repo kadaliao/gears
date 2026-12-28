@@ -23,6 +23,16 @@ if((l||(/^zh/i.test(navigator.language)?'zh':'en'))==='zh')location.replace('zh/
   </div>
 </header>
 <main class="wrap">
+  {% if client %}
+  <section class="group">
+    <h2>{{ t.client }}</h2>
+    <div class="client">
+      <p>{{ t.client_what }}</p>
+      <p class="get"><a class="button" href="{{ client.url }}">{{ t.client_get }}</a>
+      <span class="meta">{{ client.version }}, {{ client.size | filesize }}, {{ t.client_needs.format(v=client.min_macos | replace('.0', '')) }}</span></p>
+    </div>
+  </section>
+  {% endif %}
   {% for id, items in groups %}
   <section class="group">
     <h2>{{ S.groups[id][lang] }}</h2>

@@ -80,6 +80,9 @@ h2 { font-size: 1.35rem; line-height: 1.3; font-weight: 680; font-stretch: 108%;
 .group h2 { padding-top: .8rem; text-wrap: balance; }
 .shelf a { display: grid; grid-template-columns: 72px 1fr auto; gap: 1rem; align-items: center; padding: .5rem 1rem .5rem .5rem; border-radius: 14px; text-decoration: none; }
 .shelf a:hover, .log a:hover { background: var(--hover); }
+.client { padding: .8rem .5rem 0; }
+.client > p:first-child { font-size: 1.15rem; line-height: 1.5; max-width: 36rem; text-wrap: pretty; }
+.client .get { margin-top: 1rem; }
 .what b { display: block; font-size: 1.15rem; font-weight: 650; font-stretch: 106%; line-height: 1.35; }
 .what span { color: var(--soft); display: block; line-height: 1.45; text-wrap: pretty; }
 .runs { color: var(--soft); font-size: .92rem; text-align: right; max-width: 11rem; line-height: 1.4; }
