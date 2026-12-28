@@ -1,0 +1,52 @@
+name = "KadaRemote"
+group = "daily"
+repo = "kadaremote"
+website = "https://kadaliao.github.io/kadaremote/"
+bundle_id = "com.kadaliao.kadaremote.mac"
+cask = "kadaremote"
+license = "MIT"
+support = "https://kadaliao.github.io/apps/kadaremote/support/"
+privacy = "https://kadaliao.github.io/apps/kadaremote/privacy/"
+
+[tagline]
+en = "Control your Mac from a phone or from another Mac"
+zh = "用手机或另一台 Mac 控制你的 Mac"
+
+[description]
+en = "A native remote desktop that works on a small screen: tap where you mean, drag sliders and windows, hold the phone either way. It connects over Tailscale or your local network, encrypted end to end, with no account and no relay server."
+zh = "原生的远程桌面，在小屏幕上也好用：点哪里就按哪里，滑块和窗口直接拖，横着竖着都行。走 Tailscale 或局域网，全程端到端加密，没有账号，也没有中转服务器。"
+
+[[features]]
+en = "Privacy screen: the Mac's own display stays black while you work"
+zh = "隐私屏：远程操作时，电脑自己的显示器是黑的"
+[[features]]
+en = "Dev servers on the other Mac show up on your own localhost"
+zh = "对方 Mac 上的开发服务，直接出现在自己的 localhost 上"
+[[features]]
+en = "Remote terminal, file transfer and a virtual display"
+zh = "远程终端、文件传输、虚拟屏幕"
+
+[[requires]]
+en = "macOS 15 or later, Apple silicon or Intel"
+zh = "macOS 15 及以上，Apple 芯片或 Intel"
+[[requires]]
+en = "Android 10 or later"
+zh = "Android 10 及以上"
+
+[[notes]]
+en = "The Android version is a beta that has only been tried in an emulator. On iPhone and iPad, you have to build it with Xcode for now."
+zh = "Android 是测试版，目前只在模拟器里试过。iPhone 和 iPad 版还没有上架，要用 Xcode 自己装。"
+
+[[downloads]]
+platform = "mac"
+arch = "universal"
+file = "KadaRemote-{v}.dmg"
+[[downloads]]
+platform = "android"
+arch = "any"
+file = "KadaRemote-{v}.apk"
+label = { en = "Beta", zh = "测试版" }
+
+[[shots]]
+file = "hero.webp"
+alt = { en = "A Mac desktop on a phone, held sideways and upright", zh = "手机上的 Mac 桌面，横屏和竖屏" }

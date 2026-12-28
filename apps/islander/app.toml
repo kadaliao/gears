@@ -1,0 +1,46 @@
+name = "Islander"
+name_zh = "岛民"
+group = "desktop"
+repo = "islander"
+bundle_id = "com.kadaliao.islander"
+cask = "islander"
+license = "MIT"
+
+[tagline]
+en = "Tucks your menu bar icons into the notch"
+zh = "把菜单栏图标藏进刘海"
+
+[description]
+en = "Point at the notch and the icons drop down in a Dynamic Island. Click one and its menu opens right below. A Mac without a notch gets a virtual one."
+zh = "鼠标移到刘海上，图标就出现在灵动岛里；点一下，菜单在下面打开。没有刘海的 Mac 也有一个虚拟的。"
+
+[[features]]
+en = "Drag to arrange the menu bar"
+zh = "拖一拖就能整理菜单栏"
+[[features]]
+en = "Hide icons for good, and hold ⌥ to see them"
+zh = "可以永远隐藏某些图标，按住 ⌥ 才显示"
+[[features]]
+en = "Follows light and dark mode"
+zh = "跟随深浅色"
+
+[[requires]]
+en = "macOS 14 or later"
+zh = "macOS 14 及以上"
+[[requires]]
+en = "Apple silicon or Intel"
+zh = "Apple 芯片或 Intel"
+
+[[notes]]
+en = "The interface is in Simplified Chinese."
+zh = ""
+
+[[downloads]]
+platform = "mac"
+arch = "universal"
+file = "Islander-{v}.dmg"
+
+[[shots]]
+file = "demo.mp4"
+poster = "island.webp"
+alt = { en = "Icons dropping out of the notch", zh = "图标从刘海里落下来" }

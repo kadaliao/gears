@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% import "ui.html" as ui with context %}
+{% block title %}{{ name(app) }}{{ '：' if lang == 'zh' else ': ' }}{{ app.tagline[lang] }}{% endblock %}
+{% block description %}{{ app.description[lang] }}{% endblock %}
+{% set commands = brew(app) %}
+{% block body %}
+<header class="field">
+  {{ ui.bar(true) }}
+  <div class="wrap intro">
+    <div class="say">
+      <h1>{{ name(app) }}</h1>
+      <p class="tagline">{{ app.tagline[lang] }}</p>
+      {% if app.cask is defined %}
+      {% set platforms = app.downloads | map(attribute='platform') | unique | list %}
+      {% set seen = namespace(first=true) %}
+      {% for platform in app.downloads | map(attribute='platform') | unique %}
+      {% set files = app.downloads | selectattr('platform', 'equalto', platform) | list %}
+      <div class="get" data-platform="{{ platform }}"{% if not seen.first %} hidden{% endif %}>
+        <a class="button" href="{{ files[0].url }}">{{ t.download_for.format(platform=S.platforms[platform][lang]) }}</a>
+        <span class="meta">{{ files[0].version }}{{ '，' if lang == 'zh' else ', ' }}{{ files[0].size | filesize }}<br>{{ S.arch[platform][files[0].arch][lang] }}</span>
+        {% for f in files[1:] if f.label is not defined %}<a class="meta" href="{{ f.url }}">{{ t.other_arch.format(arch=S.arch[platform][f.arch][lang]) }}</a>{% endfor %}
+        {% if platforms | length > 1 %}<p class="more"><a href="#downloads">{{ t.also.format(platforms=platforms | reject('equalto', platform) | map('platform_name', lang) | join(', ' if lang == 'en' else '、')) }}</a></p>{% endif %}
+      </div>
+      {% set seen.first = false %}
+      {% endfor %}
+      <p class="brew"><span>{{ t.or_brew }}</span>{{ ui.cmd(commands[0]) }}</p>
+      {% if commands | length > 1 %}<p class="brew"><span>{{ t.cli_only }}</span>{{ ui.cmd(commands[1]) }}</p>{% endif %}
+      {% else %}
+      <p class="brew lead"><span>{{ t.with_brew }}</span>{{ ui.cmd(commands[0]) }}</p>
+      <p class="more">{{ app.release.version }}{{ '，' if lang == 'zh' else ', ' }}<a href="#downloads">{{ t.downloads }}</a></p>
+      {% endif %}
+    </div>
+    {% macro to(a) %}{{ '#' if a.id == app.id else '../' ~ a.id ~ '/' }}{% endmacro %}
+    <div class="aside">{{ ui.train(train, 'small', t.siblings.format(name=name(app)), name, to) }}</div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="about">
+    <div class="copy">
+      <p>{{ app.description[lang] }}</p>
+      <ul>{% for f in app.features %}<li>{{ f[lang] }}</li>{% endfor %}</ul>
+    </div>
+    <div class="facts">
+      <h2>{{ t.requires }}</h2>
+      <ul>{% for r in app.requires %}<li>{{ r[lang] }}</li>{% endfor %}</ul>
+      {% set known = app.get('notes', []) | selectattr(lang) | list %}
+      {% if known %}
+      <h2>{{ t.good_to_know }}</h2>
+      {% for n in known %}<p>{{ n[lang] }}</p>{% endfor %}
+      {% endif %}
+    </div>
+  </div>
+  {% if app.sample is defined %}
+  <figure class="sample"><pre><code>{{ app.sample.text.strip() }}</code></pre><figcaption>{{ app.sample.caption[lang] }}</figcaption></figure>
+  {% endif %}
+  {% for s in shots(app) %}
+  <figure class="shot">
+    {% if s.video %}
+    <video src="{{ root }}assets/{{ app.id }}/{{ s.src }}" poster="{{ root }}assets/{{ app.id }}/{{ s.poster }}" width="{{ s.w }}" height="{{ s.h }}" aria-label="{{ s.alt[lang] }}" muted loop playsinline controls preload="none" data-play style="max-width:min(100%,{{ s.w }}px)"></video>
+    {% else %}
+    <img src="{{ root }}assets/{{ app.id }}/{{ s.src }}" width="{{ s.w }}" height="{{ s.h }}" alt="{{ s.alt[lang] }}"{% if not loop.first %} loading="lazy"{% endif %}>
+    {% endif %}
+  </figure>
+  {% endfor %}
+  <section id="downloads">
+    <h2>{{ t.downloads }}</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>{{ t.file }}</th><th class="num">{{ t.size }}</th><th>{{ t.checksum }}</th></tr></thead>
+      <tbody>
+      {% for d in app.downloads %}
+      <tr>
+        <td><a href="{{ d.url }}">{{ S.platforms[d.platform][lang] }}</a><span>{{ S.arch[d.platform][d.arch][lang] }}{% if d.label is defined %}{{ '，' if lang == 'zh' else '; ' }}{{ d.label[lang] }}{% endif %}{% if d.version != app.release.version %}{{ '，' if lang == 'zh' else '; ' }}{{ d.version }}{% endif %}</span></td>
+        <td class="num">{{ d.size | filesize }}</td>
+        <td><button type="button" class="quiet" data-copy="{{ d.sha256 }}" data-done="{{ t.copied }}" title="{{ d.sha256 }}">{{ t.copy_checksum }}</button></td>
+      </tr>
+      {% endfor %}
+      </tbody>
+    </table></div>
+  </section>
+  <section id="new">
+    <h2>{{ t.whats_new }}</h2>
+    {% if notes[0].lang != lang %}<p class="aside-note">{{ t.notes_other_lang }}</p>{% endif %}
+    {% for n in notes %}
+    <details{% if loop.first %} open{% endif %}>
+      <summary><b>{{ n.version }}</b><time datetime="{{ n.date }}">{{ n.date | date(lang) }}</time></summary>
+      <div class="notes" lang="{{ 'zh-CN' if n.lang == 'zh' else 'en' }}">{{ n.html | safe }}</div>
+    </details>
+    {% endfor %}
+  </section>
+  <p class="links">
+    <a href="{{ GITHUB }}/{{ app.repo }}">{{ t.source }}</a>
+    {% if app.website is defined %}<a href="{{ app.website }}">{{ t.website }}</a>{% endif %}
+    {% if app.support is defined %}<a href="{{ app.support }}">{{ t.support }}</a>{% endif %}
+    {% if app.privacy is defined %}<a href="{{ app.privacy }}">{{ t.privacy }}</a>{% endif %}
+    <a href="{{ GITHUB }}/{{ app.repo }}/issues">{{ t.issues }}</a>
+    <a href="{{ GITHUB }}/{{ app.repo }}/releases">{{ t.all_releases }}</a>
+    {% if app.license is defined %}<span>{{ t.license.format(license=app.license) }}</span>{% endif %}
+  </p>
+</main>
+{% endblock %}

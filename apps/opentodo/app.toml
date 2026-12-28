@@ -1,0 +1,91 @@
+name = "OpenTodo"
+group = "daily"
+repo = "opentodo"
+website = "https://kadaliao.github.io/opentodo/"
+bundle_id = "com.liaoxingyi.opentodo"
+cask = "opentodo"
+license = "AGPL-3.0"
+support = "https://kadaliao.github.io/apps/opentodo/support/"
+privacy = "https://kadaliao.github.io/apps/opentodo/privacy/"
+
+[tagline]
+en = "A to-do list for every device you own, with sync you can host yourself"
+zh = "多端待办清单，同步服务可以自己部署"
+
+[description]
+en = "Native on the Mac, with versions for Windows, Linux and Android. It works offline. Type “meeting tomorrow 3pm #work !high” and it picks out the date, tag and priority."
+zh = "Mac 上是原生客户端，Windows、Linux、Android 也都有，离线就能用。快速添加里写「明天下午3点开会 #工作 !高」，日期、标签、优先级会自动认出来。"
+
+[[features]]
+en = "List, board, timeline and calendar views"
+zh = "列表、看板、时间线、日历几种看法"
+[[features]]
+en = "Repeats that know Chinese public holidays and the lunar calendar"
+zh = "重复任务认得法定节假日和农历"
+[[features]]
+en = "Focus timer, habits and countdowns, each of which you can turn off"
+zh = "专注、习惯、倒数日，用不上的可以单独关掉"
+[[features]]
+en = "Coding agents can read your tasks over MCP; off by default"
+zh = "编程助手可以通过 MCP 查任务，默认关闭"
+
+[[requires]]
+en = "macOS 26 or later"
+zh = "macOS 26 及以上"
+[[requires]]
+en = "Windows 10 or 11, 64-bit"
+zh = "Windows 10 或 11，64 位"
+[[requires]]
+en = "Linux on x86-64 with GTK 4.14 or later"
+zh = "Linux：x86-64，GTK 4.14 及以上"
+[[requires]]
+en = "Android 8 or later"
+zh = "Android 8 及以上"
+
+[[notes]]
+en = "The Windows installer isn't code-signed yet, so SmartScreen warns the first time. Choose More info, then Run anyway."
+zh = "Windows 安装包还没有代码签名，第一次打开时 SmartScreen 会提示，点「更多信息」再点「仍要运行」。"
+
+[[downloads]]
+platform = "mac"
+arch = "universal"
+file = "OpenTodo-{v}.dmg"
+[[downloads]]
+platform = "windows"
+arch = "x64"
+file = "opentodo-setup-{v}-amd64.exe"
+[[downloads]]
+platform = "windows"
+arch = "x64"
+file = "opentodo-{v}-windows-amd64-portable.zip"
+label = { en = "Portable", zh = "免安装版" }
+[[downloads]]
+platform = "linux"
+arch = "x64"
+file = "opentodo_{v}_amd64.deb"
+label = { en = "Debian, Ubuntu", zh = "Debian、Ubuntu" }
+[[downloads]]
+platform = "linux"
+arch = "x64"
+file = "opentodo-{v}-1.x86_64.rpm"
+label = { en = "Fedora, openSUSE", zh = "Fedora、openSUSE" }
+[[downloads]]
+platform = "linux"
+arch = "x64"
+file = "opentodo-{v}-linux-amd64.tar.gz"
+label = { en = "Other distributions", zh = "其他发行版" }
+[[downloads]]
+platform = "android"
+arch = "arm64"
+file = "opentodo-{v}-arm64-v8a.apk"
+[[downloads]]
+platform = "android"
+arch = "arm32"
+file = "opentodo-{v}-armeabi-v7a.apk"
+
+[[shots]]
+file = "board.webp"
+alt = { en = "The board view, with tasks sorted into columns", zh = "看板视图，任务分列排开" }
+[[shots]]
+file = "calendar.webp"
+alt = { en = "The week calendar", zh = "周历" }

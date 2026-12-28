@@ -1,0 +1,54 @@
+name = "Axline"
+group = "agents"
+repo = "axline"
+formula = "axline"
+license = "MIT"
+
+[tagline]
+en = "Lets an AI agent use Mac apps by reading text instead of pixels"
+zh = "让 AI agent 用文字操作 Mac 应用，不用猜像素"
+
+[description]
+en = "It turns an app's accessibility tree into a few lines of text, each with a ref the model can act on. After an action, the reply holds only the lines that changed. Formerly open-computer-use."
+zh = "把应用的辅助功能树变成几行文字，每行带一个编号，模型按编号点。操作之后，回复里只有变了的那几行。原名 open-computer-use。"
+
+[[features]]
+en = "Works as an MCP server for the agent you already use"
+zh = "可以当 MCP 服务，接到你在用的编程助手上"
+[[features]]
+en = "Has its own agent too: axline run “<goal>”"
+zh = "也自带一个 agent：axline run “<目标>”"
+[[features]]
+en = "On the same four tasks, half the time and an eighth of the input tokens of agent-desktop"
+zh = "同样四个任务，时间是 agent-desktop 的一半，输入 token 是它的八分之一"
+[[features]]
+en = "Writes to password fields but never reads them"
+zh = "密码框只写不读"
+
+[[requires]]
+en = "macOS 13 or later"
+zh = "macOS 13 及以上"
+[[requires]]
+en = "Apple silicon or Intel"
+zh = "Apple 芯片或 Intel"
+[[requires]]
+en = "Accessibility permission for the app that runs it"
+zh = "运行它的应用要有「辅助功能」权限"
+
+[[downloads]]
+platform = "mac"
+arch = "arm64"
+file = "axline-v{v}-macos-arm64.tar.gz"
+[[downloads]]
+platform = "mac"
+arch = "x64"
+file = "axline-v{v}-macos-x86_64.tar.gz"
+
+[sample]
+text = """
+app: TextEdit | window: Untitled
+e112 CheckBox "Bold" [checked]
+e107 PopUpButton "Typeface" = "Helvetica"
+e131 TextArea "hello"
+"""
+caption = { en = "What the model sees when TextEdit is open", zh = "打开文本编辑时，模型看到的内容" }

@@ -1,0 +1,26 @@
+{% macro cmd(text) %}
+<span class="cmd"><code>{{ text }}</code><button type="button" data-copy="{{ text }}" data-done="{{ t.copied }}">{{ t.copy_it }}</button></span>
+{% endmacro %}
+{% macro bar(back) %}
+<nav class="bar wrap">
+  <a class="mark" href="{{ home }}">Gears</a>
+  {% if back %}<a href="{{ home }}">{{ t.home }}</a>{% endif %}
+  <a class="lang" href="{{ root }}{{ 'zh/' if lang == 'en' }}{{ path }}" lang="{{ 'zh-CN' if lang == 'en' else 'en' }}" data-lang="{{ 'zh' if lang == 'en' else 'en' }}">{{ t.other_lang }}</a>
+</nav>
+{% endmacro %}
+{% macro train(data, cls, label, name, link) %}
+<svg class="train {{ cls }}" viewBox="0 0 {{ data.w }} {{ data.h }}" role="group" aria-label="{{ label }}">
+  <defs>{% for n, d in data.shapes.items() %}<path id="{{ cls }}-{{ n }}" d="{{ d }}"/>{% endfor %}</defs>
+  {% for g in data.gears %}
+  <g class="turn shade" data-n="{{ g.n }}" data-dir="{{ g.dir }}" data-phase="{{ g.phase }}" data-at="{{ g.x }} {{ g.y + 1.9 }}" transform="translate({{ g.x }} {{ g.y + 1.9 }}) rotate({{ g.phase }})"><use href="#{{ cls }}-{{ g.n }}"/></g>
+  {% endfor %}
+  {% for g in data.gears %}
+  <a class="gear {{ g.material }}" href="{{ link(g.app) }}" aria-label="{{ name(g.app) }}" data-name="{{ name(g.app) }}" data-line="{{ g.app.tagline[lang] }}" data-r="{{ g.r }}" data-dir="{{ g.dir }}" data-x="{{ g.x }}" data-y="{{ g.y }}">
+    <g class="turn side" data-n="{{ g.n }}" data-dir="{{ g.dir }}" data-phase="{{ g.phase }}" data-at="{{ g.x }} {{ g.y + 0.9 }}" transform="translate({{ g.x }} {{ g.y + 0.9 }}) rotate({{ g.phase }})"><use href="#{{ cls }}-{{ g.n }}"/></g>
+    <g class="turn face" data-n="{{ g.n }}" data-dir="{{ g.dir }}" data-phase="{{ g.phase }}" data-at="{{ g.x }} {{ g.y }}" transform="translate({{ g.x }} {{ g.y }}) rotate({{ g.phase }})"><use href="#{{ cls }}-{{ g.n }}"/>{% for bx, by in g.bolts %}<circle class="bolt" cx="{{ bx }}" cy="{{ by }}" r=".34"/>{% endfor %}</g>
+    <circle class="recess" cx="{{ g.x }}" cy="{{ g.y }}" r="{{ g.recess }}"/>
+    <image href="{{ root }}assets/{{ g.app.id }}/icon.webp" x="{{ (g.x - g.icon / 2) | round(2) }}" y="{{ (g.y - g.icon / 2) | round(2) }}" width="{{ g.icon }}" height="{{ g.icon }}"/>
+  </a>
+  {% endfor %}
+</svg>
+{% endmacro %}

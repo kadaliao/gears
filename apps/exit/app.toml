@@ -1,0 +1,45 @@
+name = "Exit"
+group = "desktop"
+repo = "exit"
+website = "https://kadaliao.github.io/exit/"
+bundle_id = "io.github.kadaliao.Exit"
+cask = "exit"
+license = "MIT"
+
+[tagline]
+en = "Gives every window a proper exit"
+zh = "给每个窗口一个体面的退场"
+
+[description]
+en = "When a window closes, opens or minimizes, an animation plays right where it was: it shatters, burns, melts or falls into a black hole."
+zh = "窗口关闭、打开、最小化时，在原地播放一段动画：碎裂、燃烧、融化，或者被黑洞吸走。"
+
+[[features]]
+en = "14 effects built in, and more in the effect market"
+zh = "14 个内置特效，特效市场里还有更多"
+[[features]]
+en = "Describe an effect and an AI service of your choice writes it"
+zh = "说一句话，让你选的 AI 服务写一个特效"
+[[features]]
+en = "Each effect is one Metal file; save it and it reloads"
+zh = "每个特效是一个 Metal 文件，保存就生效"
+
+[[requires]]
+en = "macOS 14 or later"
+zh = "macOS 14 及以上"
+[[requires]]
+en = "Apple silicon or Intel"
+zh = "Apple 芯片或 Intel"
+
+[[downloads]]
+platform = "mac"
+arch = "universal"
+file = "Exit-{v}.dmg"
+
+[[shots]]
+file = "demo.mp4"
+poster = "poster.webp"
+alt = { en = "Windows burning, falling into a black hole, peeling off and melting", zh = "窗口燃烧、被黑洞吸走、像贴纸一样揭掉、融化" }
+[[shots]]
+file = "effects.webp"
+alt = { en = "Six of the effects: shatter, black hole, burn, sticker peel, melt and vacuum", zh = "六个特效：碎裂、黑洞、燃烧、揭贴纸、融化、吸入" }

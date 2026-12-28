@@ -1,0 +1,42 @@
+name = "ngm"
+group = "agents"
+repo = "ngm"
+formula = "ngm"
+license = "Apache-2.0 / MIT"
+
+[tagline]
+en = "Make videos with React and CSS, rendered on the GPU without a browser"
+zh = "用 React 和 CSS 写视频，在 GPU 上渲染，不用浏览器"
+
+[description]
+en = "Write a video the way you write a web page. ngm renders it two to four times as fast as Remotion at its fastest settings, and shows any single frame in 0.1 s. Videos written with Remotion's core API render too."
+zh = "像写网页一样写视频。速度是 Remotion 调到最快时的两到四倍，任意一帧 0.1 秒就能看到。用 Remotion 核心 API 写的视频也能渲染。"
+
+[[features]]
+en = "React 19, Tailwind, SVG, canvas, video and audio"
+zh = "React 19、Tailwind、SVG、canvas、视频和音频"
+[[features]]
+en = "The preview redraws when you save"
+zh = "保存文件，预览就跟着刷新"
+[[features]]
+en = "Comes with a skill that teaches an AI agent to render and check its work"
+zh = "附带一个 skill，教 AI agent 自己渲染、自己检查"
+
+[[requires]]
+en = "macOS 26 or later"
+zh = "macOS 26 及以上"
+[[requires]]
+en = "Apple silicon only"
+zh = "只支持 Apple 芯片"
+
+[[downloads]]
+platform = "mac"
+arch = "arm64"
+file = "ngm-v{v}-macos-arm64.tar.gz"
+
+[[shots]]
+file = "gallery.webp"
+alt = { en = "Frames from videos rendered with ngm", zh = "用 ngm 渲染的视频画面" }
+[[shots]]
+file = "compare.webp"
+alt = { en = "The same frame from Remotion, left, and ngm, right", zh = "同一帧：左边是 Remotion，右边是 ngm" }

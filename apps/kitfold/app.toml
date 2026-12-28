@@ -1,0 +1,40 @@
+name = "Kitfold"
+group = "agents"
+repo = "kitfold"
+bundle_id = "app.kitfold.Kitfold"
+cask = "kitfold"
+license = "MIT"
+
+[tagline]
+en = "One place to manage Skills and instruction files for every coding agent"
+zh = "统一管理所有编程助手的 Skills 和指令文件"
+
+[description]
+en = "See which Skills and instruction files (CLAUDE.md, AGENTS.md and so on) each agent actually loads, and switch them on or off per agent and per project in one table."
+zh = "看清每个编程助手实际加载了哪些 Skills 和指令文件（CLAUDE.md、AGENTS.md 等），在一张表里按助手、按项目开关。"
+
+[[features]]
+en = "Shows a diff before every change, and can undo it"
+zh = "每次改动先给你看 diff，改错了能撤销"
+[[features]]
+en = "Knows 76 agents, including Claude Code, Codex, Gemini CLI and Cursor"
+zh = "认得 76 种助手，包括 Claude Code、Codex、Gemini CLI、Cursor"
+[[features]]
+en = "Homebrew also installs the kitfold command"
+zh = "用 Homebrew 安装会同时装好 kitfold 命令"
+
+[[requires]]
+en = "macOS 15 or later"
+zh = "macOS 15 及以上"
+[[requires]]
+en = "Apple silicon or Intel"
+zh = "Apple 芯片或 Intel"
+
+[[downloads]]
+platform = "mac"
+arch = "universal"
+file = "Kitfold-{v}.dmg"
+
+[[shots]]
+file = "matrix.{lang}.webp"
+alt = { en = "The table of skills against agents", zh = "技能和助手对照的开关表" }

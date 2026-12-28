@@ -1,0 +1,578 @@
+{
+ "axline": {
+  "version": "0.9.1",
+  "date": "2026-12-15",
+  "published_at": "2026-12-15T03:43:20Z",
+  "download_count": 225,
+  "downloads": [
+   {
+    "version": "0.9.1",
+    "url": "https://github.com/kadaliao/axline/releases/download/v0.9.1/axline-v0.9.1-macos-arm64.tar.gz",
+    "name": "axline-v0.9.1-macos-arm64.tar.gz",
+    "size": 40121123,
+    "sha256": "1dd35e6832956df1abfe81b8fc785e7043a877a50222ae84c9cc69144ebb7f31",
+    "date": "2026-12-15"
+   },
+   {
+    "version": "0.9.1",
+    "url": "https://github.com/kadaliao/axline/releases/download/v0.9.1/axline-v0.9.1-macos-x86_64.tar.gz",
+    "name": "axline-v0.9.1-macos-x86_64.tar.gz",
+    "size": 43777424,
+    "sha256": "5badde85acca365a10aaf56cc470ca4921d907371e83bc4d21b913bde239be65",
+    "date": "2026-12-15"
+   }
+  ],
+  "notes": [
+   {
+    "version": "0.9.1",
+    "date": "2026-12-15",
+    "url": "https://github.com/kadaliao/axline/releases/tag/v0.9.1",
+    "body": "Screenshots now show the panels that float over a window, so the built-in agent and callers that click by picture can use them. This came from a real failed run: in WeChat, which tells accessibility almost nothing, a click meant for an emoji landed on the user's avatar.\n\n## Fixed\n\n- **Screenshots show the app's floating panels and pop-up menus** (`screenshot`, `click_visual`, `read_visual`). WeChat's emoji panel is a window of its own, and it was missing from the picture, so the vision model was asked for an emoji that wasn't there.\n- **`open_app` and `observe` find an app by its name in another language than the system's**: `微信` opens WeChat on an English system. `AXLINE_DENY_APPS` is checked for such names too.\n- **The built-in agent's planner no longer gets stuck on a question.** When it repeated a `read_visual` or `find_text` on an unchanged screen, it was told that the question \"had no visible effect\", and asked again until the run was stopped. Now it is told that it already has the answer.\n\n## Changed\n\n- The planner is told that `click_visual` finds its target by itself. Before, it asked `read_visual` for the target's position first, several times over.\n- A failed `axline run` prints why it stopped (`failed: stuck: …`), not only the time.\n\n## For MCP callers\n\n- When a panel sticks out of the window, the `screenshot` image covers more than the window. The formula in the reply accounts for it.\n- The tool descriptions and the server instructions are unchanged.\n\n## Checked before release\n\n- **The failed run.** Its history was replayed against the planner (DeepSeek `deepseek-chat`), 6 replies per case. With the emoji button already described, 6 of 6 now click it (0 of 6 before). At the point where the run got stuck, 6 of 6 go on to click (before, 6 of 6 repeated the question). The fixed screenshot was checked on WeChat's real emoji panel; sending an emoji from start to finish was not tried.\n- **Benchmark.** The built-in agent passed 25 of 27 tasks (cache off, one run, MacBook Pro M1 Max, macOS 26.7); 0.9.0's three runs the day before passed 23, 26 and 27. The two failures look like pages read before they had finished loading, and on those turns the planner answers the same way with 0.9.0's prompt.\n- **End-to-end suite.** No unexpected failures in the tests that were there before. Two of the five new ones failed in the full run because the fixture app answered before its panel was on screen; with that fixed, they passed when run on their own.\n- **Archives.** Both run `axline --version`, the Intel one under Rosetta; it has not been run on an Intel Mac. The Apple silicon one was also installed into an empty home folder.\n\n## Known limits\n\n- In apps like WeChat, every look and click goes through the vision model, which takes seconds and can misread the screen.\n- The screenshot sent to the vision model shows everything in the window, such as other chats in the list.\n- The limits listed for [0.9.0](https://github.com/kadaliao/axline/releases/tag/v0.9.0) still apply.\n\nInstall: `brew install kadaliao/tap/axline`, or take the archive for your Mac\n(`macos-arm64` for Apple silicon, `macos-x86_64` for Intel) and run\n`tar xzf axline-v0.9.1-macos-<arch>.tar.gz && sh axline-v0.9.1-macos-<arch>/install.sh`.\nCheck a download with `shasum -a 256 -c checksums.txt --ignore-missing`.\n\n"
+   },
+   {
+    "version": "0.9.0",
+    "date": "2026-12-14",
+    "url": "https://github.com/kadaliao/axline/releases/tag/v0.9.0",
+    "body": "Password fields and a few system shortcuts are now protected, `axline setup` connects an agent with one command, and releases have an Intel build. The Apple silicon `axline` of 0.7.1 and 0.8.0 needed macOS 26; this one runs on macOS 13 again.\n\n## Passwords, shortcuts and apps to keep out of\n\n- **Password fields** are listed as `SecureTextField`, with `[filled]` when they hold text, and never with a value. Before, they were listed as `TextField` with one masking character per typed one, which gave the password's length away, and `find_text` could find it.\n- **`type` without a `ref` is refused when a password field has focus.** Text goes into one only by its ref, and then by the keyboard only.\n- **`key` refuses the shortcuts that lock the screen** (`ctrl+cmd+q`), log out (`shift+cmd+q`), open Force Quit (`option+cmd+escape`) and empty the Trash (`shift+cmd+delete`), with any extra modifiers. `cmd+q` is still allowed. `menu`, `press` on an open menu's item and `click_at` on one refuse menu items with those shortcuts, in any language, and the Apple menu's Sleep, Restart, Shut Down, Lock Screen and Log Out.\n- **`AXLINE_DENY_APPS`**: apps axline must never read or use, by name or bundle id, for password managers and banking apps. `observe`, `open_app`, `open_url`, input while no app is observed, and `click_at` or `scroll` over such an app's window are refused.\n- **`AXLINE_ALLOW_SYSTEM_KEYS=1`** lets the refused shortcuts and menu items through, for a task that needs exactly that.\n- The built-in agent blanks what it types into a password field in its log and step log, and doesn't cache such a run.\n\n## Connecting an agent\n\n- **`axline setup <client>`** registers the MCP server in Claude Code, Codex, opencode, Cursor, Claude Desktop or Gemini CLI, with the path of the axline that runs it (the stable `/opt/homebrew/opt/axline/bin/axline` for Homebrew). It changes only its own entry, keeps comments, backs the file up, asks first, and renames old `ocu` entries of this tool. `axline setup` alone lists the clients and whether each has axline. Claude Code, Codex and opencode were tried with the real programs; Cursor, Claude Desktop and Gemini CLI only against sample config files.\n- **`axline guide`** prints the guide for agents: the MCP server's instructions, from the same source as the server, then setup and troubleshooting.\n- **An agent skill** that finds the binary and loads `axline guide`: `npx skills add kadaliao/axline --skill axline`.\n- `axline doctor` and `axline setup` say which binary runs, and warn when the `ocu` on `PATH` is another program.\n\n## Install\n\n- **Intel Macs**: each release now has an archive for Apple silicon (`macos-arm64`) and one for Intel (`macos-x86_64`), plus a `checksums.txt`. The Homebrew formula moves to both with this release. The Intel build is cross-built and was checked under Rosetta; it has not been run on an Intel Mac.\n- **macOS 13 again.** The Apple silicon `axline` of 0.7.1 and 0.8.0 needed macOS 26, because it took the Bun runtime from the build Mac's own Bun. Releases now use Bun's published runtimes, and the build stops if a binary needs a newer macOS than the helper.\n- Releases are built by a workflow on a tag push, which runs the CI checks and leaves a draft for the maintainer to publish.\n- `install.sh` leaves a folder alone when it is a link to somewhere else. With `~/.local/share/ocu` linked to Homebrew's copy, 0.8.0's installer replaced the files inside Homebrew's folder with links.\n\n## Fixed\n\n- **`click_at` on an item of an open menu clicks that item.** When the window had to be brought forward first, that closed the menu and the click landed on the window under it.\n- **The built-in agent shows the planner its reply when that reply isn't valid JSON**, and asks for it again. Before, it asked the same question once more, `deepseek-chat` sent the same broken reply, and the run ended with `planner returned no JSON action`. On the day of this release that ended one benchmark task in 4 of 9 runs, on 0.8.0 as well.\n- A key combination with an unknown modifier (`fn+cmd+q`) is an error. It used to be sent without that modifier.\n- `observe` of `loginwindow` or `WindowServer` says they are system processes, and of an app without a Dock icon that it runs only in the background, instead of \"app not running\".\n\n## For MCP callers\n\n- Password fields have the role `SecureTextField` and no value. A caller that looked for `TextField` to find one must look for the new role.\n- New replies that start with `refused:` for the cases above. Each says that nothing was sent and what to do instead.\n- A reply says `<app> quit: it is no longer running` when the app being worked on quits, instead of showing the next app's screen.\n- The server instructions grew by 245 characters and the `act` description by 27.\n\n## Checked before release\n\nThe built-in agent passed 27 of 27 benchmark tasks (DeepSeek `deepseek-chat`, cache off, one run, MacBook Pro M1 Max, macOS 26.7), and 0.8.0 passed 27 of 27 on the same Mac the same day. Two runs before the planner fix above passed 23 and 26: the planner's broken JSON ended one task in each, and in the first run three Finder tasks failed in a way that did not come back in the later runs. The helper's micro-benchmark shows no change in read times against 0.8.0's helper beyond the noise of two runs each, except quiet reads of a 410-element Safari page: about 90 ms against 64 ms.\n\nThe end-to-end suite passed 84 checks on this release's helper code, with 7 expected failures that name the plan that will fix each, and the 144 unit tests pass. Both archives were checked for architecture, signature and minimum macOS (13.0), and ran `axline --version` and an MCP handshake, the Intel one under Rosetta; the Apple silicon one was also installed into an empty home folder. They were built with `scripts/release.sh` on a maintainer's Mac, because GitHub had no hosted macOS runner free for the release workflow.\n\n## Compared with agent-desktop\n\nUnchanged from 0.7.0, measured under the old name: with the same model on the same four tasks, axline took 84 s, 29 tool calls and 270k input tokens; agent-desktop 1.3.1 took 173 s, 73 calls and 2,145k tokens. Both passed all 8 runs. See [benchmarks](https://github.com/kadaliao/axline/blob/master/docs/benchmarks.md#compared-with-agent-desktop).\n\n## Known limits\n\n- `key` can still put characters into a password field that has focus (single keys, or a paste with `cmd+v`); only `type` checks for one.\n- With a menu open, the arrow keys and `return` can reach an item that `menu` and `press` refuse.\n- A password written in the built-in agent's goal goes to the planner model and into the cache key. Have it typed from somewhere else.\n- `shift+cmd+delete` is refused in every app, not only in Finder.\n- `observe`, keys, menus, scrolling and real clicks still bring the app to the front. Plan 06 covers working in the background.\n- After a real click the pointer is put back after a fixed 30 ms, which is occasionally before the click is applied; the pointer then stays where it clicked.\n- Electron apps that expose no page content still need the screenshot fallback.\n\nInstall: `brew install kadaliao/tap/axline`, or take the archive for your Mac\n(`macos-arm64` for Apple silicon, `macos-x86_64` for Intel) and run\n`tar xzf axline-v0.9.0-macos-<arch>.tar.gz && sh axline-v0.9.0-macos-<arch>/install.sh`.\nCheck a download with `shasum -a 256 -c checksums.txt --ignore-missing`.\n"
+   },
+   {
+    "version": "0.8.0",
+    "date": "2026-12-14",
+    "url": "https://github.com/kadaliao/axline/releases/tag/v0.8.0",
+    "body": "The project is now called **axline** (it was open-computer-use, command `ocu`), and setups made for `ocu` keep working. This release also adds a `wait` action, stops `press` from sending a click where it shouldn't, and adds an end-to-end test suite for the helper.\n\n## Renamed to axline\n\nAnother, larger project (iFurySt/open-computer-use) also installs a command called `ocu` and reports the same MCP server name, so the two collided. AX is the prefix of the macOS accessibility API; line is the one line of text per element.\n\n- The command is `axline`, the helper `axline-mac`, the MCP server name `axline`, the Homebrew formula `kadaliao/tap/axline`, and the repository `github.com/kadaliao/axline` (GitHub redirects the old address).\n- MCP tool names and the screen format are unchanged.\n- `OCU_*` variables are still read when the `AXLINE_*` one isn't set; the `AXLINE_` name wins when both are.\n- The action cache moves from `~/.cache/ocu` to `~/.cache/axline` the first time it is used.\n- `install.sh` installs into `~/.local/share/axline`. When it finds an earlier install, it turns the old `ocu` and `ocu-mac` into links to the new files, so MCP configs that name the old paths run the new version.\n- **Homebrew users:** `brew upgrade` moves you from `ocu` to `axline`, and the command `ocu` goes away. If your MCP config names `/opt/homebrew/opt/ocu/bin/ocu`, change it to `/opt/homebrew/opt/axline/bin/axline`.\n\nTo move over: use `axline` in scripts, rename `OCU_*` variables to `AXLINE_*`, and re-register the MCP server under the new path and name. See [moving from ocu](https://github.com/kadaliao/axline/blob/master/docs/troubleshooting.md#moving-from-ocu-to-axline).\n\n## Added\n\n- **`wait` action**, alone or in a batch: `wait{text}` returns once a text shows, `gone: true` once it goes, and `wait{ref, state}` once an element is enabled, checked or selected. It only reads, quietly, and gives up after `timeout` seconds (default 30, at most 120) with `met: false`. On a task where a file appears after 6.5 s, the built-in agent needed 3.7 planner calls per run with `wait` (3 runs) and 8.5 without it (2 runs, polling with `find_text` and screenshots); every run passed.\n- **`axline --version`**, also printed first by `axline doctor`. Bug reports ask for it.\n- **End-to-end tests for the helper**: `bun tests/e2e/run.ts` drives a fixture app with one of each control and checks what the app saw after every action, and whether the action took focus or moved the pointer.\n- **CI** on every pull request and push: unit tests, typecheck, docs check and the helper build.\n- **opencode setup** in the MCP docs.\n- Roadmap plans for local text recognition in sparse windows, drag and other pointer actions, and one-command client setup with an agent skill, from a comparison with Orca and other tools.\n\n## Fixed\n\n- **`press` no longer sends a click that can land in another window.** When the accessibility press can't be delivered, the click that replaces it is sent only when the element's own window is at that point, says so in the reply (`\"via\":\"click\"`) and puts the pointer back. When something covers the element, `press` and `open` refuse with an error that says what covers it, and send nothing.\n- **A button that opens a modal dialog is pressed once.** The accessibility press times out while such a dialog is up; `press` took that for a failure and clicked the button as well.\n- `press` on an item of a column browser outside Finder selects it through accessibility, without a click.\n- `find_text` in a long table or list returns the row it found, not the first 30 rows.\n\n## For MCP callers\n\n- `act` has one more action, `wait`. Its description and the server instructions grew by about 300 characters.\n- `press` and `open` can now return an error starting with `not clicked:` instead of clicking; the error says what is in the way.\n- The server reports the name `axline`.\n\n## Checked before release\n\nThe built-in agent passed 27 of 27 benchmark tasks (DeepSeek `deepseek-chat`, cache off, one run, MacBook Pro M1 Max, macOS 26.7), and the end-to-end suite passed 70 checks with 9 expected failures that name the plan that will fix each.\n\n## Compared with agent-desktop\n\nUnchanged from 0.7.0, measured under the old name: with the same model on the same four tasks, axline took 84 s, 29 tool calls and 270k input tokens; agent-desktop 1.3.1 took 173 s, 73 calls and 2,145k tokens. Both passed all 8 runs. See [benchmarks](https://github.com/kadaliao/axline/blob/master/docs/benchmarks.md#compared-with-agent-desktop).\n\n## Known limits\n\n- Password fields are listed as ordinary text fields, and `type` without a ref can type into a focused one. Their text is not readable, but its length is. Plan 07 covers this.\n- `observe`, keys, menus, scrolling and real clicks still bring the app to the front. Plan 06 covers working in the background.\n- After a real click the pointer is put back after a fixed 30 ms, which is occasionally before the click is applied; the pointer then stays where it clicked.\n- Electron apps that expose no page content still need the screenshot fallback.\n\nInstall: `brew install kadaliao/tap/axline`, or\n`tar xzf axline-v0.8.0-macos-arm64.tar.gz && sh axline-v0.8.0-macos-arm64/install.sh`\n"
+   }
+  ]
+ },
+ "exit": {
+  "version": "0.4.4",
+  "date": "2026-11-28",
+  "published_at": "2026-11-28T11:59:13Z",
+  "download_count": 598,
+  "downloads": [
+   {
+    "version": "0.4.4",
+    "url": "https://github.com/kadaliao/exit/releases/download/v0.4.4/Exit-0.4.4.dmg",
+    "name": "Exit-0.4.4.dmg",
+    "size": 3848314,
+    "sha256": "f1cd13e18b37e7186361de1fcb0e8df00c4891f4c8c23eca1540c1dcc37823b8",
+    "date": "2026-11-28"
+   }
+  ],
+  "notes": [
+   {
+    "version": "0.4.4",
+    "date": "2026-11-28",
+    "url": "https://github.com/kadaliao/exit/releases/tag/v0.4.4",
+    "body": "The Submit sheet knows whose a market id is.\n\n## Changed\n\n- **A taken id is caught before you send.** When the Market ID you're submitting under is someone else's effect, the sheet says whose it is and asks for another id, instead of the market's bot turning the submission down five minutes later. When it's your own effect, the sheet says it updates it.\n- The sheet now fetches the market's list itself, so this works even if you never opened the Market tab.\n\n## Install\n\nExit 0.4.0 or later updates itself to this version. Otherwise:\n\n```sh\nbrew upgrade --cask exit      # or: brew install --cask kadaliao/tap/exit\n```\n\nOr download `Exit-0.4.4.dmg` below. macOS 14 or later, Apple Silicon and Intel. Signed and notarized.\n\n## 中文\n\n- **ID 被占用，投稿前就会提示**：投稿用的市场 ID 如果是别人的特效，投稿窗口会直接告诉你是谁的，让你换一个 ID，不用等五分钟后被机器人退回。如果是你自己的特效，会提示这是一次更新。\n- 投稿窗口现在会自己获取市场列表，没打开过“特效市场”页也能判断。\n\n装了 0.4.0 及以上版本的会自己更新到这个版本。其他情况：`brew upgrade --cask exit`（首次安装用 `brew install --cask kadaliao/tap/exit`），或下载下面的 DMG。需要 macOS 14 或更高版本。\n"
+   },
+   {
+    "version": "0.4.3",
+    "date": "2026-11-28",
+    "url": "https://github.com/kadaliao/exit/releases/tag/v0.4.3",
+    "body": "The market now sorts out names and copies by itself, so no submission waits for a review.\n\n## Changed\n\n- **Your effect's name is yours.** The file name is the effect's name in the market, and it belongs to the GitHub account that first submitted it. Submit under the same name again to update it; the bot merges the update right away.\n- **A taken name or a copy is turned down by the bot.** If the name belongs to someone else's effect, or the code is already in the market (other comments or numbers don't make it new), the checks fail and the report on the effect's card says what to do: rename the file, or update the effect that's already there.\n- Texts in Settings and `Exit --market submit --wait` follow the new flow: **Checks passed, waiting for review** now only shows in the rare case the bot's merge didn't go through.\n\nThese rules live in the market, so they apply to submissions from any Exit version.\n\n## Install\n\nExit 0.4.0 or later updates itself to this version. Otherwise:\n\n```sh\nbrew upgrade --cask exit      # or: brew install --cask kadaliao/tap/exit\n```\n\nOr download `Exit-0.4.3.dmg` below. macOS 14 or later, Apple Silicon and Intel. Signed and notarized.\n\n## 中文\n\n- **特效的名字归你**：文件名就是特效在市场里的名字，属于第一个投稿这个名字的 GitHub 账号。用同一个名字再投一次就是更新，机器人会直接合并。\n- **重名和搬运由机器人直接拦下**：名字已经是别人的特效，或者代码已经在市场里（只改注释或数字不算新特效），检查不会通过，特效卡片上的报告会说明该怎么办：给文件换个名字，或者去更新已有的那个特效。\n- 设置里和 `Exit --market submit --wait` 的文案跟着新流程改了：**检查通过，等待审核**只在机器人没能自动合并的少数情况下出现。\n\n这些规则在市场一侧生效，所以任何版本的 Exit 投稿都适用。\n\n装了 0.4.0 及以上版本的会自己更新到这个版本。其他情况：`brew upgrade --cask exit`（首次安装用 `brew install --cask kadaliao/tap/exit`），或下载下面的 DMG。需要 macOS 14 或更高版本。\n"
+   },
+   {
+    "version": "0.4.2",
+    "date": "2026-11-28",
+    "url": "https://github.com/kadaliao/exit/releases/tag/v0.4.2",
+    "body": "Submissions go straight into the market.\n\n## Changed\n\n- **No more waiting for a review.** The market's bot now merges a submission as soon as its checks pass, and the effect reaches everyone's Market within minutes. The effect's card goes from **Checking** straight to **In the market**. Only a submission that replaces an effect someone else added still waits for the maintainer; the card then says **Checks passed, waiting for review** and the bot's reply says why.\n- `Exit --market submit --wait` says when the bot merged the effect.\n\n## Install\n\nExit 0.4.0 or later updates itself to this version. Otherwise:\n\n```sh\nbrew upgrade --cask exit      # or: brew install --cask kadaliao/tap/exit\n```\n\nOr download `Exit-0.4.2.dmg` below. macOS 14 or later, Apple Silicon and Intel. Signed and notarized.\n\n## 中文\n\n- **投稿不用再等审核**：特效市场的机器人检查通过后会直接合并，几分钟内所有人的特效市场里都能看到它，特效卡片会从**检查中**直接变成**已上架**。只有替换别人特效的投稿还要等维护者处理，这时卡片显示**检查通过，等待审核**，原因见机器人的回复。\n- `Exit --market submit --wait` 会告诉你机器人已经合并了。\n\n装了 0.4.0 及以上版本的会自己更新到这个版本。其他情况：`brew upgrade --cask exit`（首次安装用 `brew install --cask kadaliao/tap/exit`），或下载下面的 DMG。需要 macOS 14 或更高版本。\n"
+   }
+  ]
+ },
+ "islander": {
+  "version": "0.5.0",
+  "date": "2026-12-28",
+  "published_at": "2026-12-28T02:44:41Z",
+  "download_count": 401,
+  "downloads": [
+   {
+    "version": "0.5.0",
+    "url": "https://github.com/kadaliao/islander/releases/download/v0.5.0/Islander-0.5.0.dmg",
+    "name": "Islander-0.5.0.dmg",
+    "size": 4800350,
+    "sha256": "3e40706223c12fde468a862b26c5cc9a0d7e527b3a60389948841bec7f32e149",
+    "date": "2026-12-28"
+   }
+  ],
+  "notes": [
+   {
+    "version": "0.5.0",
+    "date": "2026-12-28",
+    "url": "https://github.com/kadaliao/islander/releases/tag/v0.5.0",
+    "body": "**Install / 安装:** download `Islander-0.5.0.dmg`, open it, and drag Islander into Applications. / 下载 `Islander-0.5.0.dmg`，打开后把岛民拖进「应用程序」。\n\n**Homebrew:** `brew install --cask kadaliao/tap/islander` (upgrade: `brew upgrade --cask islander`)\n\nRequires macOS 14 or later. This release was tested on macOS 27.3 (a Mac mini without a notch). Signed with a Developer ID and notarized. The interface is in Simplified Chinese. Islander 0.2.0 and later install this update by themselves.\n\n**What's new**\n\nIslander now puts things on the island by itself, without another app having to send them. Each one has its own switch in Settings › 实时活动.\n\n- **Download progress.** A file that Safari or Chrome is downloading to your Downloads folder shows on the island with its size, speed and time left. When it finishes, the island says so, and a click shows the file in Finder. Downloads that finish together make one notice. Downloads that take about a second don't show at all. On by default.\n- **Headphones and speakers.** When Bluetooth headphones or a Bluetooth speaker connect, the island shows their name. On by default.\n- **Now playing.** The track playing in Music or Spotify, with buttons to pause and to skip. On by default.\n- **Microphone and camera in use.** Which app is using the microphone and for how long, and whether a camera is on. Off by default, because macOS already shows this in the menu bar.\n- **Upcoming events.** Ten minutes before an event in your calendar starts, the island shows a countdown, and it opens again when the event starts. If the event has a meeting link (Zoom, Google Meet, Teams, Webex, Tencent Meeting, Feishu, DingTalk, FaceTime), the card has a 加入 button. Off by default. macOS asks whether Islander may read your calendar when you turn it on.\n\nThe charging banner from 0.3.0 is in the same list and keeps the setting you had.\n\n**Performance**\n\nNone of these checks on a schedule. Each one waits for macOS to report a change. With all of them on and nothing happening, Islander used about 0.02 seconds of CPU time in 10 seconds on a Mac mini.\n\n**Other changes**\n\n- A card or banner that links to a file that has since been moved or renamed now opens the folder the file was in. It used to do nothing.\n\n**Good to know**\n\n- Download progress covers the Downloads folder only. If your browser saves somewhere else, Islander doesn't see it.\n- While Chrome is downloading, the card can say 正在下载 without the file name, because Chrome gives the unfinished file a placeholder name. The finished notice has the real name.\n- The pause and skip buttons press the Mac's media keys, so they control whichever player macOS treats as the current one.\n- For the camera, macOS doesn't say which app is using it. The card names apps for the microphone only.\n- Islander reads the calendar events of the next 24 hours on this Mac and sends them nowhere. All-day events, cancelled events and invitations you declined are skipped.\n- If you answered \"Don't Allow\" to the calendar question, Settings › 实时活动 shows a button that takes you to the right page of System Settings.\n\n**How this was tested**\n\n- Download progress was tested with real downloads in Safari and Chrome, including a Downloads folder that is a link to another disk and a download that broke off before the end. Cancelling was tested with a simulated download.\n- The other four were tested with simulated events only: no real Bluetooth or wired headphones, no real playback in Music or Spotify (so the pause and skip buttons were not pressed against a real player), no real recording or camera, and no real calendar. The system's calendar permission prompt and the \"Don't Allow\" path were tested for real. If one of these doesn't work on your Mac, please open an issue.\n\n**Known issues**\n\n- Wired headphones are reported on a Mac with Apple silicon only. Plugging headphones into an Intel Mac shows nothing.\n- System notifications from other apps don't appear on the island. macOS has no public way for an app to read them.\n\n---\n\n需要 macOS 14 或更新。这一版在 macOS 27.3（没有刘海的 Mac mini）上测试过。已用 Developer ID 签名并公证。界面是简体中文。岛民 0.2.0 及之后的版本会自己装上这个更新。\n\n**更新内容**\n\n岛民现在自己会往岛上放东西，不用别的 App 来发。每一种在「设置 › 实时活动」里有自己的开关。\n\n- **下载进度。** Safari、Chrome 正在往「下载」文件夹下的文件会挂在岛上，带大小、速度和剩余时间。下完时岛提示一下，点一下在访达里找到它。几个文件一起下完只提示一次。一秒左右就下完的不显示。默认打开。\n- **耳机、音箱连上。** 蓝牙耳机、蓝牙音箱连上时，岛报一下名字。默认打开。\n- **正在播放。** Music 和 Spotify 正在放的歌，带暂停和下一首按钮。默认打开。\n- **麦克风、摄像头使用中。** 哪个 App 在用麦克风、用了多久，摄像头有没有开着。默认关闭，因为系统自己也会在菜单栏提示。\n- **日程开始前提醒。** 日历里的日程开始前 10 分钟，岛上挂出倒计时，到点再弹一次。日程里有会议链接的（Zoom、Google Meet、Teams、Webex、腾讯会议、飞书、钉钉、FaceTime），卡片上带「加入」按钮。默认关闭，打开时系统会问是否允许岛民读取日历。\n\n0.3.0 的充电提示也在这个列表里，原来的设置保留。\n\n**性能**\n\n这些都不定时去查，都是等系统来通知。在 Mac mini 上实测，全部打开、什么都没发生时，岛民 10 秒里用了大约 0.02 秒 CPU。\n\n**其他改动**\n\n- 卡片或横幅上的链接指向的文件如果已经被挪走或改名，现在会打开它原来所在的文件夹。以前点了没反应。\n\n**需要知道的**\n\n- 下载进度只看「下载」文件夹。浏览器存到别处的文件，岛民看不到。\n- Chrome 下载中的卡片可能只写「正在下载」、没有文件名，因为 Chrome 给没下完的文件用的是占位名。下完的提示里是真名。\n- 暂停和下一首按的是键盘上的媒体键，所以控制的是系统当前认定的那个播放器。\n- 摄像头是哪个 App 在用，系统不提供。卡片上只有麦克风会写 App 的名字。\n- 岛民只在本机读取未来 24 小时的日程，不会发到任何地方。全天日程、已取消的日程和你拒绝的邀请不显示。\n- 如果在系统询问时点了「不允许」，「设置 › 实时活动」里会出现一个按钮，直接打开系统设置里对应的那一页。\n\n**测试情况**\n\n- 下载进度用 Safari 和 Chrome 的真实下载测过，包括「下载」文件夹是指向另一块硬盘的链接、下载中途断掉这两种情况。中途取消是用模拟的下载测的。\n- 另外四种只用模拟的事件测过：没有连真的蓝牙耳机或插线耳机，没有在 Music 或 Spotify 里真的放歌（所以暂停和下一首按钮没有对着真的播放器按过），没有真的录音或开摄像头，也没有读过真实的日历。系统的日历授权询问和点「不允许」之后的情况是真实测过的。哪一种在你的 Mac 上不工作，请提 issue。\n\n**已知问题**\n\n- 插线耳机只在 Apple 芯片的 Mac 上有提示。Intel 的 Mac 插上耳机没有反应。\n- 其他 App 的系统通知不会出现在岛上。macOS 没有公开的办法让一个 App 读到它们。\n"
+   },
+   {
+    "version": "0.4.0",
+    "date": "2026-12-27",
+    "url": "https://github.com/kadaliao/islander/releases/tag/v0.4.0",
+    "body": "**Install / 安装:** download `Islander-0.4.0.dmg`, open it, and drag Islander into Applications. / 下载 `Islander-0.4.0.dmg`，打开后把岛民拖进「应用程序」。\n\n**Homebrew:** `brew install --cask kadaliao/tap/islander` (upgrade: `brew upgrade --cask islander`)\n\nRequires macOS 14 or later. Signed with a Developer ID and notarized. The interface is in Simplified Chinese. Islander 0.2.0 and later install this update by themselves.\n\n**Changes**\n\n- **The island on external displays.** With a MacBook open and an external display connected, the island used to be on the built-in display only. Now you can point at the top center of the external display and the island opens there, with your hidden menu bar icons. Until you do, nothing is drawn on that display. (#9)\n- **A switch for it.** Settings › 灵动岛 › 在外接显示器上也显示岛. It is on by default and takes effect right away. On a Mac without a notch, the virtual notch on the main display is always there and this switch doesn't affect it.\n- **Live activities stay on the main island.** Ears, banners and effects don't appear on an external display while its island is closed. Open the island there to see the activity cards.\n- The menu command that expands the island now opens only the one on the display the pointer is on.\n\n**Fixes**\n\n- With two displays whose top edges line up, Islander could mix up their menu bars, so the island could take its light or dark look from the wrong display, or a menu could open on the other one. It now tells them apart.\n- On a Mac without a notch and with several displays, the virtual notch is now always on the main display. It could end up on whichever display had keyboard focus.\n\n**Good to know**\n\n- The external display support in this release hasn't been tested on real hardware yet. If something is off with your arrangement of displays, please open an issue. Turning the switch off removes the island from the additional displays.\n- If \"Displays have separate Spaces\" is off in System Settings, only the main display has a menu bar, so the other displays don't get an island, apart from a built-in display with a notch.\n- Banners open on the main island only. If you are looking at just the external display, you can miss one.\n\n---\n\n需要 macOS 14 或更新。已用 Developer ID 签名并公证。界面是简体中文。岛民 0.2.0 及之后的版本会自己装上这个更新。\n\n**改动**\n\n- **外接显示器上也有岛。** 以前 MacBook 开着盖子接外接显示器时，只有内置屏上有岛。现在把鼠标移到外接显示器顶部正中间，岛就在那里展开，藏起来的菜单栏图标都在里面。平时那块屏幕上什么都不画。（#9）\n- **可以关掉。** 开关是「设置 › 灵动岛」里的「在外接显示器上也显示岛」，默认打开，切换后立即生效。没有刘海的 Mac 上，主屏的虚拟刘海一直都在，不受这个开关影响。\n- **实时活动仍然显示在主岛上。** 外接显示器上的岛收起时，不露出两侧的状态，不弹横幅，也不放特效；展开后能看到活动卡片。\n- 菜单里的「展开灵动岛」现在只展开鼠标所在屏幕的岛。\n\n**修复**\n\n- 两块屏幕顶边对齐时，岛民可能把它们的菜单栏弄混，岛的深浅可能跟错屏幕，菜单也可能在另一块屏幕上弹出来。现在能分清了。\n- 没有刘海的 Mac 接多块屏幕时，虚拟刘海现在固定在主屏上。以前它可能出现在键盘焦点所在的那块屏幕上。\n\n**需要知道的**\n\n- 这一版的外接显示器支持还没有在真机上测试过。如果在你的屏幕排列下有问题，请提 issue。关掉上面的开关，其余显示器上就不会有岛。\n- 系统设置里关掉「显示器具有单独的空间」时，只有主屏有菜单栏，其他屏幕上不会有岛（带刘海的内置屏除外）。\n- 横幅只在主岛上弹。只盯着外接显示器时可能会错过。"
+   },
+   {
+    "version": "0.3.0",
+    "date": "2026-12-27",
+    "url": "https://github.com/kadaliao/islander/releases/tag/v0.3.0",
+    "body": "**Install / 安装:** download `Islander-0.3.0.dmg`, open it, and drag Islander into Applications. / 下载 `Islander-0.3.0.dmg`，打开后把岛民拖进「应用程序」。\n\n**Homebrew:** `brew install --cask kadaliao/tap/islander` (upgrade: `brew upgrade --cask islander`)\n\nRequires macOS 14 or later. This release was tested on macOS 26.7 (a MacBook Pro with a notch) and macOS 27.3 (a Mac mini without one). Signed with a Developer ID and notarized. The interface is in Simplified Chinese. Islander 0.2.0 and later install this update by themselves.\n\n**What's new**\n\n- **Live activities.** The island can now show what is going on, like the Dynamic Island on an iPhone. While an activity is on it, a small ear grows on each side of the notch with an icon and a status (a progress ring, a timer, a few characters). When something needs your attention the island opens by itself for a few seconds. Point at the island and every activity is a card with a progress bar and buttons, above your hidden menu bar icons.\n- **Other apps and scripts can put things on the island.** There are three ways in, and they can all do the same things:\n  - The command line. Islander's own executable is the command: `islander notify \"Build succeeded\" --effect confetti`, `islander run -- make build` (a stopwatch while it runs, then success or failure), `islander timer 5m`.\n  - IslanderKit, a Swift package in this repository, for Mac apps.\n  - A local socket that takes one JSON object per line, for any other language.\n\n  The [API documentation](https://github.com/kadaliao/islander/blob/main/docs/API.md) has the details.\n- **Effects.** An activity can make the island glow, run a light around its edge, cycle through the rainbow or shimmer. One-off effects make it bump, shake or throw confetti. A continuous effect stops after 24 seconds, and effects are off in Low Power Mode and with Reduce Motion.\n- **Charging banner.** On a MacBook, the island reports the battery level when you plug in.\n- **Settings › 实时活动.** Turn live activities, effects, access for other apps or the charging banner off. Every app that has connected is listed and can be turned off by itself. A row of buttons shows what each kind of activity looks like.\n\n**Performance**\n\nApps send data only and Islander does the drawing. Animations run in the system's render server at 30 frames a second. Measured on a Mac mini with a 144 Hz display, a spinning indicator adds 2 to 3 percent of one core to WindowServer. Without the frame rate cap the same spinner added 44 percent. With an activity on the island, Islander's own CPU use can't be told apart from its use with nothing on it. An app that sends 20 progress updates a second adds about 1 percent of a core. Memory stayed level through 2,200 activities.\n\n**Good to know**\n\n- Access for other apps is on by default. The socket accepts connections from your own user account only. An app says who it is, so the per-app switch is for hiding content you don't want, not a security boundary.\n- A link on a card that points to a file on this Mac shows the file in Finder and doesn't open it.\n- Islander waits until the island is empty before it installs an update by itself.\n- The charging banner was tested with a simulated plug-in, not with a charger. Turning effects off was tested with Islander's own switch, not with the Low Power Mode and Reduce Motion switches.\n\n**Known issues**\n\n- While an activity is showing, the two ears cover a little of the menu bar on each side of the island. An app menu or a system indicator that reaches that far is hidden behind them.\n- A sandboxed app, one from the Mac App Store for example, can't connect to the socket by default. The API documentation gives the entitlement that makes it work.\n\n---\n\n需要 macOS 14 或更新。这一版在 macOS 26.7（有刘海的 MacBook Pro）和 macOS 27.3（没有刘海的 Mac mini）上测试过。已用 Developer ID 签名并公证。界面是简体中文。岛民 0.2.0 及之后的版本会自己装上这个更新。\n\n**更新内容**\n\n- **实时活动。** 岛现在可以像 iPhone 的灵动岛那样显示正在发生的事。有活动时，刘海两侧各伸出一小块，放图标和状态（进度环、计时、一小段文字）。需要提醒时，岛自己弹出来几秒。鼠标移上去，每个活动是一张卡片，带进度条和按钮，下面还是藏起来的菜单栏图标。\n- **别的 App 和脚本可以往岛上放东西。** 有三种接法，能力一样：\n  - 命令行。岛民自己的可执行文件带上命令就是：`islander notify \"构建成功\" --effect confetti`、`islander run -- make build`（跑的时候挂着计时，跑完弹出成功或失败）、`islander timer 5m`。\n  - IslanderKit，本仓库里的 Swift 包，给 Mac App 用。\n  - 本机套接字，一行一条 JSON，任何语言都能接。\n\n  细节见[接口文档](https://github.com/kadaliao/islander/blob/main/docs/API.zh-CN.md)。\n- **特效。** 活动可以让岛发光、沿边跑一圈流光、彩虹变色、扫一道高光；一次性的特效有鼓一下、晃一晃、撒彩带。持续的特效播 24 秒后停下。低电量模式和「减弱动态效果」下不放特效。\n- **充电提示。** MacBook 接上电源时，岛报一下电量。\n- **「设置 › 实时活动」。** 可以关掉实时活动、特效、其他 App 的接入或充电提示。接进来过的 App 都列在这里，可以单独关掉某一个。还有一排按钮，演示各种活动的样子。\n\n**性能**\n\n接进来的 App 只给数据，画由岛民来画。动画交给系统的渲染服务，每秒 30 帧。在接 144 Hz 显示器的 Mac mini 上实测，一个转圈的指示器让 WindowServer 多用一个核的 2% 到 3%；不限帧率时，同一个转圈要多用 44%。岛上挂着活动时，岛民自己的 CPU 占用和岛上什么都没有时量不出差别；有 App 每秒发 20 次进度更新时，多用一个核的 1% 左右。连续放过 2200 个活动，内存占用没有上涨。\n\n**需要知道的**\n\n- 「允许其他 App 接入」默认开着。套接字只接受你自己这个用户的连接。App 是谁由它自己报，所以按 App 的开关是用来不看某个 App 的内容，不是安全边界。\n- 卡片上的链接如果指向本机的文件，只在访达里显示它，不会打开。\n- 岛上有活动时，岛民不会自己安装更新，等活动结束再装。\n- 充电提示是用模拟的\"接上电源\"测的，没有真的插拔充电器。关掉特效是用岛民自己的开关测的，没有用低电量模式和「减弱动态效果」这两个系统开关测。\n\n**已知问题**\n\n- 有活动时，两侧伸出的部分会盖住岛两边的一小段菜单栏。伸到那里的 App 菜单或系统提示会被挡在后面。\n- 沙盒里的 App（比如 Mac App Store 上架的）默认连不上套接字。接口文档里写了能让它连上的权利。\n"
+   }
+  ]
+ },
+ "kadaremote": {
+  "version": "0.5.0",
+  "date": "2026-12-27",
+  "published_at": "2026-12-27T05:49:01Z",
+  "download_count": 60,
+  "downloads": [
+   {
+    "version": "0.5.0",
+    "url": "https://github.com/kadaliao/kadaremote/releases/download/v0.5.0/KadaRemote-0.5.0.dmg",
+    "name": "KadaRemote-0.5.0.dmg",
+    "size": 5590938,
+    "sha256": "6241fccb73ae1fb2af8f0b5bfbdfafe00844390c1466dff09af696acd7b15166",
+    "date": "2026-12-27"
+   },
+   {
+    "version": "0.5.0",
+    "url": "https://github.com/kadaliao/kadaremote/releases/download/v0.5.0/KadaRemote-0.5.0.apk",
+    "name": "KadaRemote-0.5.0.apk",
+    "size": 4495061,
+    "sha256": "028399d9f5a17f8beb031ae8c6369c734f9b9f18830a7750fd5efb4bbe2e745b",
+    "date": "2026-12-27"
+   }
+  ],
+  "notes": [
+   {
+    "version": "0.5.0",
+    "date": "2026-12-27",
+    "url": "https://github.com/kadaliao/kadaremote/releases/tag/v0.5.0",
+    "body": "这一版多了 **Mac 之间的端口映射**：另一台 Mac 上的开发服务一启动，在自己的 Mac 上打开 `localhost` 就能用，不用敲 `ssh -L`。**手机版没有新功能**，可以不更新。\n\n**端口映射**\n\n- 先在被控的 Mac 上打开“本机”页里的“允许端口映射”，再到自己的 Mac 上点那台电脑的“端口映射”，打开“自动映射正在运行的开发服务”。两台 Mac 都要更新到这一版。\n- 对方启动一个服务，几秒内 `localhost` 上就有同一个端口，服务停了就撤掉。只监听 `127.0.0.1` 的服务也行。断网重连、关掉窗口、重新打开 KadaRemote 都会自动接上。\n- 菜单栏里列着所有映射过来的端口，可以直接在浏览器中打开。\n- 自动映射的是在某个文件夹里启动的程序，以及 Docker 和 OrbStack 的容器。其他端口可以单独打开，也可以直接输入端口号。\n- 自己的 Mac 上端口已经被占时，会换一个好记的号码，例如 5173 换成 15173。\n- 命令行也能用：`kadactl ports <地址>`。`kadactl` 不在安装包里，要[自己构建](https://github.com/kadaliao/kadaremote#构建)。\n\n**使用前请知道**\n\n- 这个开关默认是关的。打开以后，“本机”页里列出的设备在锁屏时也能连这台 Mac 的端口，包括没有密码的数据库和调试端口，**不用输密码**。只在需要的电脑上打开。\n- 只支持 TCP。映射过来的端口只有自己这台 Mac 能打开，局域网里的其他设备打不开。\n- 在局域网里试过，经 Tailscale 中转时还没有试过。\n\n**安装**\n\n- **Mac**：下载 `KadaRemote-0.5.0.dmg`，或者运行 `brew install --cask kadaliao/tap/kadaremote`（已经装过的用 `brew upgrade --cask kadaremote`）。需要 macOS 15 或更高版本，支持 Apple 芯片和 Intel，已签名并通过 Apple 公证。\n- **Android**（测试版）：在手机上下载 `KadaRemote-0.5.0.apk`，打开安装，可以直接覆盖旧版，配对过的电脑还在。这一版只改了版本号。\n- **iPhone / iPad**（iOS 18 起）：还没有上架，需要用 Xcode 自己装，步骤见 [README](https://github.com/kadaliao/kadaremote#构建)。\n\nAPK 的签名证书 SHA-256 指纹：`cc22f9f9b7195c2734fa42b8231316fe0081deb7650141ca95888be9a6ef5da2`。用到的第三方代码和许可证见 [third-party.md](https://github.com/kadaliao/kadaremote/blob/v0.5.0/docs/third-party.md)。\n"
+   },
+   {
+    "version": "0.4.3",
+    "date": "2026-12-25",
+    "url": "https://github.com/kadaliao/kadaremote/releases/tag/v0.4.3",
+    "body": "这一版多了 **Android 版**：手机和平板也能连自己的 Mac。电脑端修了一个安全问题，建议更新。\n\n**Android 版（测试版）**\n\n- 照着 iPhone 版的功能做：触屏操作、三种键盘、悬浮球和控制中心、虚拟屏幕、隐私屏、远程终端、文件传输、剪贴板同步。\n- 需要 Android 10 或更高版本。**目前只在模拟器里试过，还没有在真手机上用过。** 解码延迟、声音、各家输入法的中文组字、外接键盘和触控板、隐私屏、虚拟屏幕、远程开机都还没有在真机上验证。遇到问题请提 [issue](https://github.com/kadaliao/kadaremote/issues)。\n\n**电脑端修复**\n\n- 防重放：比最新的包早将近 2048 个的旧包，重放时可能会被再收一次。现在会拒绝。\n\n**安装**\n\n- **Mac**：下载 `KadaRemote-0.4.3.dmg`，或者运行 `brew install --cask kadaliao/tap/kadaremote`（已经装过的用 `brew upgrade --cask kadaremote`）。需要 macOS 15 或更高版本，支持 Apple 芯片和 Intel，已签名并通过 Apple 公证。\n- **Android**：在手机上下载 `KadaRemote-0.4.3.apk`，打开安装，系统会先问是否允许浏览器安装应用。以后的新版可以直接覆盖安装，配对过的电脑还在。\n- **iPhone / iPad**（iOS 18 起）：还没有上架，需要用 Xcode 自己装，步骤见 [README](https://github.com/kadaliao/kadaremote#构建)。\n\nAPK 的签名证书 SHA-256 指纹：`cc22f9f9b7195c2734fa42b8231316fe0081deb7650141ca95888be9a6ef5da2`。用到的第三方代码和许可证见 [third-party.md](https://github.com/kadaliao/kadaremote/blob/v0.4.3/docs/third-party.md)。\n"
+   },
+   {
+    "version": "0.4.2",
+    "date": "2026-12-25",
+    "url": "https://github.com/kadaliao/kadaremote/releases/tag/v0.4.2",
+    "body": "这一版让电脑上的 KadaRemote 在崩溃后自己重新打开。你在外面时，不用再等人回到电脑前去点开它。**只改了电脑端**，手机不用更新。\n\n**崩溃后自动重新打开**\n\n- 崩溃后几秒内重新打开，不弹窗口，也不抢焦点。手机会自己重新连接，配对过的设备不用再输配对码。\n- 只在开着“允许远程控制这台 Mac”时这样。从菜单里退出，它就不会再打开。\n- 强制退出也会被重新打开，因为卡死的 App 通常就是这样结束的。想真正关掉它，请从菜单里退出。\n- 如果短时间内接连崩溃，会越等越久再试，几次之后就不再试了。\n\n**使用前请知道**\n\n- 自动重新打开是用测试程序反复模拟崩溃验证的，真机上还用得不多。\n- 电脑重启后仍然要先在本机登录一次。想让 KadaRemote 登录后自动运行，在“本机”页里打开“登录时自动打开”。\n\n**网站**\n\n现在有网站了，可以在线试一试：https://kadaliao.github.io/kadaremote/\n\n**安装**\n\n下载 `KadaRemote-0.4.2.dmg`，或者运行 `brew install --cask kadaliao/tap/kadaremote`（已经装过的用 `brew upgrade --cask kadaremote`）。需要 macOS 15 或更高版本，支持 Apple 芯片和 Intel，已签名并通过 Apple 公证。iPhone / iPad 端（iOS 18 起）还没有上架，需要用 Xcode 自己装，步骤见 [README](https://github.com/kadaliao/kadaremote#构建)。\n"
+   }
+  ]
+ },
+ "kitfold": {
+  "version": "0.6.1",
+  "date": "2026-12-14",
+  "published_at": "2026-12-14T18:22:43Z",
+  "download_count": 41,
+  "downloads": [
+   {
+    "version": "0.6.1",
+    "url": "https://github.com/kadaliao/kitfold/releases/download/v0.6.1/Kitfold-0.6.1.dmg",
+    "name": "Kitfold-0.6.1.dmg",
+    "size": 7946251,
+    "sha256": "adccc2eb07cd27ed1b0e51005a9c8821c0cf80f3b4ed28e77019ee9e9f30a888",
+    "date": "2026-12-14"
+   }
+  ],
+  "notes": [
+   {
+    "version": "0.6.1",
+    "date": "2026-12-14",
+    "url": "https://github.com/kadaliao/kitfold/releases/tag/v0.6.1",
+    "body": "**Install:** on 0.5.0 or later, choose **Kitfold › Check for Updates…** (or wait for the toolbar to offer it). With Homebrew: `brew install --cask kadaliao/tap/kitfold`. Otherwise download `Kitfold-0.6.1.dmg` below and drag Kitfold to Applications.\n\n**安装：** 用 0.5.0 及以后的版本，选“Kitfold › 检查更新…”（或者等工具栏提示）。用 Homebrew：`brew install --cask kadaliao/tap/kitfold`。否则下载下面的 `Kitfold-0.6.1.dmg`，把 Kitfold 拖进“应用程序”。\n\n## Fixed / 修复\n\n- **Install and Reopen** no longer sits on “Installing…” forever: once the new version is in place, Kitfold quits and reopens. / **安装并重新打开**不会再一直停在“正在安装…”：新版本就位后，Kitfold 会退出并重新打开。\n- The version you update from does the quitting, so updating from 0.6.0 or earlier can still stop on “Installing…” this time. If it does, force-quit Kitfold and open it again: the new version is already in place. / 退出这一步由更新前的旧版本来做，所以这次从 0.6.0 或更早的版本更新，仍然可能停在“正在安装…”。遇到时强制退出 Kitfold 再打开就行：新版本已经就位。\n- An update step that gets stuck no longer hangs the update. If it doesn't finish within five minutes, the update stops, shows what the step printed, and leaves the old app in place. / 更新中的某一步卡住时，不会再让整个更新一直等下去。五分钟内没有结束，更新就会停止，显示这一步输出的内容，原来的 App 保持不动。\n- When macOS's notarization check can't run or doesn't finish, the update says so instead of claiming the download “isn't notarized by Apple”. Nothing is installed either way. / macOS 的公证检查无法运行或没有结束时，更新会如实说明，不再误报下载的 App“没有经过 Apple 公证”。两种情况下都不会安装。\n\nFull list / 完整更新：[CHANGELOG](https://github.com/kadaliao/kitfold/blob/v0.6.1/CHANGELOG.md)\n\nSHA-256 (`Kitfold-0.6.1.dmg`): `adccc2eb07cd27ed1b0e51005a9c8821c0cf80f3b4ed28e77019ee9e9f30a888`"
+   },
+   {
+    "version": "0.6.0",
+    "date": "2026-12-10",
+    "url": "https://github.com/kadaliao/kitfold/releases/tag/v0.6.0",
+    "body": "**Install:** on 0.5.0 or later, choose **Kitfold › Check for Updates…** (or wait for the toolbar to offer it). With Homebrew: `brew install --cask kadaliao/tap/kitfold`. Otherwise download `Kitfold-0.6.0.dmg` below and drag Kitfold to Applications.\n\n**安装：** 用 0.5.0 及以后的版本，选“Kitfold › 检查更新…”（或者等工具栏提示）。用 Homebrew：`brew install --cask kadaliao/tap/kitfold`。否则下载下面的 `Kitfold-0.6.0.dmg`，把 Kitfold 拖进“应用程序”。\n\n## Added / 新增\n\n- **Visibility levels for skills.** Besides on and off, a skill can be loaded in a reduced form to keep an agent's context small: **name only** (the model sees just the name and can still use it) or **only when you invoke it** (the model doesn't see it; it loads when you type `/name`). Only Claude Code supports these levels today; other agents load the skill in full, and the review says so. / **技能的可见级别。** 除了开和关，技能还可以用精简方式加载，给 agent 的上下文省地方：**只给名字**（模型只看到名字，仍然可以用它），或者**只在你调用时加载**（模型看不到它，你输入 `/名字` 时才加载）。目前只有 Claude Code 支持这两个级别；其他 agent 仍然完整加载，预览里会说明。\n- In the app, right-click a cell in the matrix, an agent's page or a skill's grid to pick a level; a tag marks name only and a hand marks invoke-only. On the command line: `kitfold assign <skill> claude-code --name-only` or `--user-invocable-only`; `kitfold skills` marks them `N` and `U`. / 在应用里，右键点矩阵、agent 页面或技能页网格里的格子来选级别；“只给名字”显示一个标签，“只在调用时加载”显示一只手。命令行：`kitfold assign <技能> claude-code --name-only` 或 `--user-invocable-only`；`kitfold skills` 用 `N` 和 `U` 标出它们。\n- The context estimate (dashboard, agent page, `kitfold status`) counts each skill by its level. / 上下文估算（概览、agent 页面、`kitfold status`）按每个技能的级别计算。\n- Kitfold 0.5.2 and earlier can't read a `kitfold.json` that uses these levels. If you sync it between Macs, update Kitfold on all of them first. / Kitfold 0.5.2 及更早的版本读不了用了这两个级别的 `kitfold.json`。如果你在几台 Mac 之间同步它，先把每台的 Kitfold 都升级。\n\n## Changed / 变更\n\n- Switching a skill on for Claude Code alone now means on in full: if Claude's settings load it as name only or invoke-only, the review offers to remove that entry (marked caution, and undoable). Switching it on for every agent or from a profile leaves such an entry as it is. / 只对 Claude Code 打开一个技能，现在表示完整打开：如果 Claude 的设置里它是“只给名字”或“只在调用时加载”，预览会提出删掉那一条（标为需留意，可以撤销）。对所有 agent 打开或通过配置文件打开时，这类条目保持不动。\n\n## Fixed / 修复\n\n- Clicking or right-clicking in the middle of an empty cell in the matrix, an agent's page or a skill's grids now works. Before, only its border responded. / 在矩阵、agent 页面或技能页网格里，点击或右键点空格子的中间现在有反应了。以前只有点到边框才有用。\n\nFull list / 完整更新：[CHANGELOG](https://github.com/kadaliao/kitfold/blob/v0.6.0/CHANGELOG.md)\n\nSHA-256 (`Kitfold-0.6.0.dmg`): `d1c7ae92f7879733ce82d4d48a894c9d2bffaa9d5b21da338c123476ac3546bf`"
+   },
+   {
+    "version": "0.5.2",
+    "date": "2026-11-10",
+    "url": "https://github.com/kadaliao/kitfold/releases/tag/v0.5.2",
+    "body": "**Install:** on 0.5.0 or later, choose **Kitfold › Check for Updates…** (or wait for the toolbar to offer it). With Homebrew: `brew install --cask kadaliao/tap/kitfold`. Otherwise download `Kitfold-0.5.2.dmg` below and drag Kitfold to Applications.\n\n**安装：** 用 0.5.0 及以后的版本，选“Kitfold › 检查更新…”（或者等工具栏提示）。用 Homebrew：`brew install --cask kadaliao/tap/kitfold`。否则下载下面的 `Kitfold-0.5.2.dmg`，把 Kitfold 拖进“应用程序”。\n\n## Added / 新增\n\n- **Homebrew.** `brew install --cask kadaliao/tap/kitfold` installs Kitfold and links the `kitfold` command into your `PATH`. / 用 `brew install --cask kadaliao/tap/kitfold` 安装 Kitfold，同时把 `kitfold` 命令链接进 `PATH`。\n\n## Fixed / 修复\n\n- Deleting, moving or editing a skill in `~/.agents/skills` that isn't on the skills CLI's list no longer warns that the skills CLI may bring it back or overwrite it: the skills CLI only touches the skills it installed. / 删除、移动或编辑 `~/.agents/skills` 里不在 skills CLI 清单上的技能时，不再提醒“skills CLI 下次更新可能会把它带回来或覆盖修改”：skills CLI 只管它自己装的技能。\n- Deleting a skill the skills CLI installed finds its list entry the way `npx skills remove` does: in `$XDG_STATE_HOME/skills/.skill-lock.json` when `XDG_STATE_HOME` is set, and under the name it was installed as when that differs from the folder name (`ce:review` in the folder `ce-review`). Before, such a skill stayed on the list and `npx skills update` brought it back. / 删除 skills CLI 装的技能时，按 `npx skills remove` 的方式找清单里那一条：设了 `XDG_STATE_HOME` 就去 `$XDG_STATE_HOME/skills/.skill-lock.json`；安装名和目录名不同时（目录 `ce-review` 对应 `ce:review`）也能对上。以前这类技能会留在清单上，`npx skills update` 又把它装回来。\n\nFull list / 完整更新：[CHANGELOG](https://github.com/kadaliao/kitfold/blob/v0.5.2/CHANGELOG.md)\n\nSHA-256 (`Kitfold-0.5.2.dmg`): `129adde0435b1cf647074babcf68003aaeb743316586793362209d6e374351eb`\n"
+   }
+  ]
+ },
+ "ngm": {
+  "version": "0.1.0",
+  "date": "2026-12-11",
+  "published_at": "2026-12-11T04:57:51Z",
+  "download_count": 1,
+  "downloads": [
+   {
+    "version": "0.1.0",
+    "url": "https://github.com/kadaliao/ngm/releases/download/v0.1.0/ngm-v0.1.0-macos-arm64.tar.gz",
+    "name": "ngm-v0.1.0-macos-arm64.tar.gz",
+    "size": 9932742,
+    "sha256": "bbec6a4b88f722e5da018b7e7cd20569a8d088302ebcd83cdb5a6f5c6e2ddddf",
+    "date": "2026-12-11"
+   }
+  ],
+  "notes": [
+   {
+    "version": "0.1.0",
+    "date": "2026-12-11",
+    "url": "https://github.com/kadaliao/ngm/releases/tag/v0.1.0",
+    "body": "The first release. ngm renders videos written as web pages are: React\ncomponents styled with CSS, drawn with SVG and canvas, each frame a\nfunction of its number. It draws them on the GPU and encodes them in the\nsame process, with no browser. The frame API is Remotion's core API, so a\nvideo written for Remotion renders too.\n\n## Install\n\n```sh\nbrew install kadaliao/tap/ngm\n```\n\nIt needs a Mac with Apple silicon and macOS 26 or later. Homebrew installs\nthe binary below: one file, `ngm`, that needs nothing else. It is signed\nwith a Developer ID and notarized, so downloaded by hand it runs too. ffmpeg is\nneeded only for WebM, MKV, Ogg, Opus and FLAC files (`brew install ffmpeg`).\n\n```sh\ncurl -O https://raw.githubusercontent.com/kadaliao/ngm/main/examples/hello.tsx\nngm render hello.tsx -o hello.mp4\nngm preview hello.tsx\n```\n\nWhat it renders, how fast, and what stops a render:\n[README](https://github.com/kadaliao/ngm#readme),\n[guide](https://github.com/kadaliao/ngm/blob/main/docs/guide.md),\n[support](https://github.com/kadaliao/ngm/blob/main/docs/support.md),\n[benchmark](https://github.com/kadaliao/ngm/blob/main/docs/benchmark.md).\n\n## License\n\nngm's source is MIT or Apache-2.0. The binary links x264\n(GPL-2.0-or-later), so it is covered by the GPL as a whole; x264's source\nis attached (`x264-<commit>.tar.bz2`), and `NOTICE.md` in the archive\nlists the licenses of what it holds.\n\n---\n\n第一个发布版。ngm 渲染像网页一样写的视频：React 组件、CSS 样式、SVG 和\ncanvas 画图，每一帧都由帧号算出来。它在 GPU 上画，在同一个进程里编码，不用浏览器。\n帧 API 用的是 Remotion 的核心 API，按 Remotion 写的视频也能渲染。\n\n```sh\nbrew install kadaliao/tap/ngm\n```\n\n需要 Apple 芯片的 Mac，系统是 macOS 26 或更新的版本。Homebrew 装的就是下面这个预编译程序，只有一个\n`ngm`，不依赖别的东西。程序用 Developer ID 签了名、经过苹果公证，手动下载也能直接运行。只有用到 WebM、MKV、Ogg、Opus、FLAC 文件时才需要 ffmpeg。\n程序链接了 x264，整体按 GPL 发布，x264 的源码附在下面。\n详见[中文说明](https://github.com/kadaliao/ngm/blob/main/README.zh-CN.md)。\n"
+   }
+  ]
+ },
+ "notchfax": {
+  "version": "0.5.0",
+  "date": "2026-12-26",
+  "published_at": "2026-12-26T04:48:13Z",
+  "download_count": 65,
+  "downloads": [
+   {
+    "version": "0.5.0",
+    "url": "https://github.com/kadaliao/notchfax/releases/download/v0.5.0/Notchfax-0.5.0.dmg",
+    "name": "Notchfax-0.5.0.dmg",
+    "size": 3945645,
+    "sha256": "ad14fc7215e1b0c7711f92bc24f2f533947872c456966c8afc25fe496947ed6c",
+    "date": "2026-12-26"
+   }
+  ],
+  "notes": [
+   {
+    "version": "0.5.0",
+    "date": "2026-12-26",
+    "url": "https://github.com/kadaliao/notchfax/releases/tag/v0.5.0",
+    "body": "## 新增\n\n- **一句话**：点「打印一句话」，刘海里吐出一张小票，印着一句话：大多是 AI 圈的人最近说过的（Altman、Amodei、Hassabis、Karpathy、Sutskever、李飞飞、梁文锋……），也有一些经典的老话。外文的话，中文下面印着原文，票尾写着是谁、在哪儿、什么时候说的。纸下面的「出处」能打开原文页面，「拷贝」把这句话放进剪贴板，「换一句」收回再打一张。每一句都对照过出处，所有句子轮完一遍之前不会重复，菜单「内容」里可以只留「AI 圈」或「经典」。也能每天定时打一张：默认关着，勾上「每天自动打印」、选个时间（默认 10:00）就行。新的句子不用等发新版，Notchfax 每天最多去仓库取一次句子文件，请求里只有这个文件的地址。\n\n## 改动\n\n- **那年今日一天只自动印一张**：以前到点会连着吐出最多三张往年的照片，现在只印第一张，后面的要你点了才印。别的年份也有照片时，白边上会多一个「1/3」；鼠标移到照片上可以点「下一张 · 2019」或「今天就到这」。把照片拽下来、扔掉或者拖到桌面以后，出纸口会吐一张小票「还有 2 张」，点一下印下一张，撕掉或者不理它这一天就不会再打扰你；照片自己缩回去的话连小票也没有。菜单里新加「继续那年今日（还有 N 张）」，重启 App 也记得今天看到哪了。\n- **没人在电脑前就先不出纸**：收到的传真、自动检查到的更新小票和各种每日打印，在屏幕睡着、锁屏或者两分钟没动过鼠标键盘时先留在机器里，等你回来再吐。以前会照常打出来、十几秒后自己缩回去，传真还被记成已收到。你自己点的打印不受影响。\n- 那年今日的打印时间可以选到分钟了，和今日 AI 花费、一句话用同一个「打印时间」菜单（多了「其他时间…」）。\n\n## 修正\n\n- **传真会话签名绑定服务器**：打开会话时签的内容里带上了服务器的主机名。以前只签时间戳，而所有服务器看到的是同一把设备密钥，换用别的中继的人，会话请求可以被那台中继拿到另一台服务器上冒充。服务器暂时仍接受旧版 App 的签名。\n- **举报要对方发过内容才算数**：以前发起人可以举报一个随机配到、还没回过一个字的人，三次举报就会让对方被暂停。现在只有对方在这条线路上发过东西，举报才记。\n- **AI 会话小票合计印成 $0.00**：Claude Code 的价目表补上了 Opus 5.6 和 Sonnet 5.6，以前用这两个模型的会话算不出价，却照样印「合计 $0.00」。现在一个价都查不到时，模型那行写「未知价格」，不再印合计；同一个模型只有部分请求查不到价时，算得出的照常计入合计，其余单独列出。DeepSeek Harness 的小票也补了这两个模型，新型号不再套用旧型号的价。这些脚本是单独安装的，更新 App 不会替换：装的是复制出去的一份时，要用 `integrations/` 里的新版换掉。\n- 那年今日换了时区以后，「今天」跟着系统走，不再停在启动时的时区。\n- 出纸口下面正开着大头贴或写传真时，排在后面的纸不会抢在它上面打出来。\n\n## 安装与升级\n\n装着的 0.4.x 会自己更新，6 小时内就会换上；等不及的话点菜单里的「检查更新…」。\n\n```sh\nbrew install --cask kadaliao/tap/notchfax   # 新装\n```\n\n或下载下面的 `Notchfax-0.5.0.dmg`。需要 macOS 14 以上，Apple Silicon 和 Intel 通用，已签名并公证。\n"
+   },
+   {
+    "version": "0.4.0",
+    "date": "2026-11-25",
+    "url": "https://github.com/kadaliao/notchfax/releases/tag/v0.4.0",
+    "body": "## 新增\n\n- **今日 AI 花费**：每天到点从刘海里打一张小票，算这台 Mac 当天在 AI 模型上花了多少：每个模型的 token 和金额，各个编程助手的花费，再加合计。票头只写电脑名、机型和芯片。默认关着，在菜单里勾上「每天打印 AI 花费」、选个打印时间（默认 18:30）就行；到点时没人在电脑前，就等你回来再打。也能随时点「打印今日 AI 花费」打一张。用量取自本机 [magpie](https://usemagpie.ai) 的记录，没装 magpie 的 Mac 上不出现这组菜单。\n\n## 改动\n\n- **照片和小票一样能扔掉**：那年今日的照片、大头贴和 `notchfax print --photo` 印的照片，从出纸口拽下来以后松手或者甩出去，就会飘落消失，和撕下来的小票一样。以前松手会飘回出纸口。拽下来的手势也和撕小票一样（横着扯，或者往下用力拉），晃一晃不会误拽下来。想留着的照片照旧拿到远处放下，会存到桌面，也可以拖进别的 App。\n\n## 安装与升级\n\n装着的 0.3.x 会自己更新，6 小时内就会换上；等不及的话点菜单里的「检查更新…」。\n\n```sh\nbrew install --cask kadaliao/tap/notchfax   # 新装\n```\n\n或下载下面的 `Notchfax-0.4.0.dmg`。需要 macOS 14 以上，Apple Silicon 和 Intel 通用，已签名并公证。\n"
+   },
+   {
+    "version": "0.3.1",
+    "date": "2026-11-16",
+    "url": "https://github.com/kadaliao/notchfax/releases/tag/v0.3.1",
+    "body": "## 修正\n\n- **Claude Code 会话小票不再多算钱**：分叉出来的会话不再把从原会话复制过来的历史再算一遍，以前一个只问了一句的分叉会话，会把原会话几十次调用的钱也印上。续接的会话只列这次新增的用量、开始和结束时间，票头写「会话小票 · 续」。\n- **Claude Code 会话小票的价格重新对过官方价目表**：模型名要完全对上，价目表上没有的型号不再按名字前缀套用别的型号的价；快速模式只给官方列了价的模型算，美国境内推理加 1.1 倍；查不到价的照样列出 token，但不写金额、不算进合计。\n\n## 改动\n\n- **Claude Code 会话小票换成统一格式**：和 [`integrations/README.md`](https://github.com/kadaliao/notchfax/blob/main/integrations/README.md) 里其他几家一样，输入、输出两行总是印出来，不再列标题、工具和子代理次数。\n- **Claude Code 会话小票更好装**：直接调用 `/Applications/Notchfax.app` 里的命令，不用先装命令行工具；几个会话同时结束时记账加了锁。设 `NOTCHFAX_RECEIPT=0` 可以关掉，手动打的加 `--sample` 印成「样票」。\n\n## 安装与升级\n\n这次 App 本身没有变化，装着的 0.3.0 会自己更新。已经装了 Claude Code 会话小票的，要用仓库里新的 [`integrations/claude-code/notchfax-receipt.py`](https://github.com/kadaliao/notchfax/blob/main/integrations/claude-code/notchfax-receipt.py) 换掉原来那份，或者在菜单「AI 会话小票…」里把提示词再发给 AI 一次。\n\n```sh\nbrew install --cask kadaliao/tap/notchfax   # 新装\n```\n\n或下载下面的 `Notchfax-0.3.1.dmg`。需要 macOS 14 以上，Apple Silicon 和 Intel 通用，已签名并公证。\n"
+   }
+  ]
+ },
+ "open-agent-artifacts": {
+  "version": "0.8.0",
+  "date": "2026-12-25",
+  "published_at": "2026-12-25T10:05:37Z",
+  "download_count": 292,
+  "downloads": [
+   {
+    "version": "0.8.0",
+    "url": "https://github.com/kadaliao/open-agent-artifacts/releases/download/v0.8.0/open-agent-artifacts-v0.8.0-aarch64-apple-darwin.tar.gz",
+    "name": "open-agent-artifacts-v0.8.0-aarch64-apple-darwin.tar.gz",
+    "size": 18928529,
+    "sha256": "a71289f56064d074363ee4ef76a1d1dbf561d093b8d50e5e6065fe3fdf377be3",
+    "date": "2026-12-25"
+   },
+   {
+    "version": "0.8.0",
+    "url": "https://github.com/kadaliao/open-agent-artifacts/releases/download/v0.8.0/open-agent-artifacts-v0.8.0-x86_64-apple-darwin.tar.gz",
+    "name": "open-agent-artifacts-v0.8.0-x86_64-apple-darwin.tar.gz",
+    "size": 20163675,
+    "sha256": "898a2a6b808adabc9e2dab936f0bd4080099b57b8c027af993b980a37c929515",
+    "date": "2026-12-25"
+   },
+   {
+    "version": "0.8.0",
+    "url": "https://github.com/kadaliao/open-agent-artifacts/releases/download/v0.8.0/open-agent-artifacts-v0.8.0-x86_64-unknown-linux-gnu.tar.gz",
+    "name": "open-agent-artifacts-v0.8.0-x86_64-unknown-linux-gnu.tar.gz",
+    "size": 20049546,
+    "sha256": "18b0d87962fb92e75c18240886652d1e203a3baaf55d08fbffd69fe999eac2b6",
+    "date": "2026-12-25"
+   },
+   {
+    "version": "0.8.0",
+    "url": "https://github.com/kadaliao/open-agent-artifacts/releases/download/v0.8.0/open-agent-artifacts-v0.8.0-aarch64-unknown-linux-gnu.tar.gz",
+    "name": "open-agent-artifacts-v0.8.0-aarch64-unknown-linux-gnu.tar.gz",
+    "size": 19075118,
+    "sha256": "04eed51b4145559338e602dc1bc2b7216338a683ea1a8a72aa010ab6f18b2471",
+    "date": "2026-12-25"
+   }
+  ],
+  "notes": [
+   {
+    "version": "0.8.0",
+    "date": "2026-12-25",
+    "url": "https://github.com/kadaliao/open-agent-artifacts/releases/tag/v0.8.0",
+    "body": "**English** | [简体中文](#简体中文)\n\n## 0.8.0\n\nRun several nodes on one database: put them behind a load balancer, connect to any of them, and when one goes away another\ntakes over. Cluster mode is optional and off by default. If you run a single node, nothing changes: no configuration to\nupdate and no database migration; upgrade by replacing the binary or the image tag.\n\nLive demo: open the public links without signing in, [English](https://oaa.cclsp.top/s/f2794929dd0b3ca426c1901214f9cf54)\nor [中文](https://oaa.cclsp.top/s/1ffc132fc1529c3e42dcb37e69c09d15), or open [oaa.cclsp.top](https://oaa.cclsp.top) and\nclick **Try the demo (read-only)** to see the whole app.\n\n### Several nodes (cluster)\n\n- Nodes share one Postgres database and one S3 bucket. People and agents on different nodes see each other's edits, cursors\n  and presence on the same page in real time.\n- One node at a time is the leader and does the reading and writing; the others pass their connections (web app, API, MCP,\n  live events) to it. If the leader goes away, another node takes over.\n- **Takeover** takes about a second or two after a clean shutdown or a crash, and about 15 seconds if the host loses power,\n  the network drops or the process stalls. Meanwhile new connections wait up to 10 seconds, then get a 503. Browsers\n  reconnect on their own, and text typed while disconnected is kept.\n- **Confirmed document edits are already saved.** In a cluster, edits to a page's body are written to the database before\n  other people see them and before an agent is told the write succeeded. If an edit can't be saved, the agent gets a 503\n  with the code `not_saved`. If an agent gets no success response, read the page before retrying: the edit may or may not\n  have been saved.\n- Nodes can be upgraded one at a time. Replace the remaining nodes soon after the first; don't keep mixed versions running.\n\n### Turning it on\n\nStop the existing server first, then start every node with the same settings, except `OAA_CLUSTER_ADVERTISE`, which is the\nnode's own address:\n\n```sh\nOAA_HOST=0.0.0.0 OAA_DATA_DIR=/var/lib/oad \\\nOAA_DATABASE_URL=postgres://user:pass@db:5432/oad \\\nOAA_BLOB_URL='s3://bucket/oad?region=us-east-1' AWS_ACCESS_KEY_ID=… AWS_SECRET_ACCESS_KEY=… \\\nOAA_CLUSTER_ADVERTISE=10.0.0.1:8849 \\\n  open-agent-artifacts serve\n```\n\n- `OAA_CLUSTER_ADVERTISE` (`host:port`) turns on cluster mode. `OAA_CLUSTER_LISTEN` changes the address the cluster port\n  listens on; the default is `0.0.0.0` with the same port.\n- You need Postgres (14 or later recommended; earlier versions can't detect a stalled leader) and S3-compatible storage for\n  uploads. The server refuses to start a cluster on SQLite or local file storage. pgbouncer in transaction pooling mode\n  doesn't work.\n- Traffic on the cluster port is not encrypted. Open it to the other nodes only, not to the public, and don't point the load\n  balancer at it.\n- Run each node under a service manager that restarts it (systemd, Kubernetes): a leader that loses its role exits. Use\n  `/healthz` for the load balancer's health check.\n\n### Limits\n\n- A cluster gives you high availability, not more throughput: the leader still handles every request. In multi-tenant mode\n  one leader serves all tenants.\n- High availability of Postgres and S3 themselves is up to you. Nothing can be written while the database is down.\n- Servers started in-process from Node or Python don't support clusters.\n- Without cluster mode, one database still takes only one server process.\n\nSee [Deployment · Several nodes (cluster)](https://github.com/kadaliao/open-agent-artifacts/blob/main/docs/en/deployment.md#several-nodes-cluster)\nfor the full setup.\n\n## 简体中文\n\n## 0.8.0\n\n可以用几个节点跑同一个库了：前面放负载均衡，连到哪个节点都行，一个节点没了，别的节点接替。集群是可选的，默认不开。\n只跑一个节点的话什么都不变：不用改配置，数据库不用升级，换掉二进制或镜像的版本号就行。\n\n在线演示：不用登录，直接打开公开链接（[中文](https://oaa.cclsp.top/s/1ffc132fc1529c3e42dcb37e69c09d15)、\n[English](https://oaa.cclsp.top/s/f2794929dd0b3ca426c1901214f9cf54)）；或者打开 [oaa.cclsp.top](https://oaa.cclsp.top)，\n点“进入演示（只读）”看完整的应用。\n\n### 多个节点（集群）\n\n- 几个节点共用一个 Postgres 和一个 S3。同一页在不同节点上的人和 Agent，实时看到彼此的改动、光标和在线状态。\n- 同一时刻有一个主节点负责读写，别的节点把收到的连接（网页、API、MCP、实时事件）转给它。主节点没了，别的节点接替。\n- **接替要多久**：正常关机或进程崩溃，大约一两秒；主机断电、断网或进程卡住，大约 15 秒。这期间新来的连接最多等 10 秒，\n  等不到回 503。浏览器自动重连，断开时打的字不会丢。\n- **确认过的正文改动已经存好了。** 集群模式下，页面正文的改动先存进数据库，别人才看到，Agent 才收到成功。存不进去时 Agent 收到\n  503，错误码 `not_saved`。没收到成功的写入可能存进去了也可能没有，重试前先读一遍页面。\n- 升级可以一次换一个节点。换了第一个以后尽快把别的也换完，不要长期混跑两个版本。\n\n### 怎么开\n\n先停掉现在的服务器，再启动各个节点。配置都一样，只有 `OAA_CLUSTER_ADVERTISE` 写每个节点自己的地址：\n\n```sh\nOAA_HOST=0.0.0.0 OAA_DATA_DIR=/var/lib/oad \\\nOAA_DATABASE_URL=postgres://user:pass@db:5432/oad \\\nOAA_BLOB_URL='s3://bucket/oad?region=us-east-1' AWS_ACCESS_KEY_ID=… AWS_SECRET_ACCESS_KEY=… \\\nOAA_CLUSTER_ADVERTISE=10.0.0.1:8849 \\\n  open-agent-artifacts serve\n```\n\n- 设了 `OAA_CLUSTER_ADVERTISE`（`主机:端口`）就是集群模式。`OAA_CLUSTER_LISTEN` 改集群端口监听的地址，默认是 `0.0.0.0` 加同一个端口。\n- 要用 Postgres（建议 14 以上，更早的版本发现不了卡住的主节点），上传的文件要放 S3 兼容的存储。用 SQLite 或本地文件存储开集群，\n  启动时会报错。不能经过事务池模式的 pgbouncer。\n- 集群端口上的内容不加密：只开给别的节点，不要对外，也不要让负载均衡指向它。\n- 用会自动重启的守护进程（systemd、Kubernetes）运行：主节点不再是主节点时会退出。负载均衡的健康检查用 `/healthz`。\n\n### 限制\n\n- 集群给的是高可用，不提高处理能力：所有请求最后还是由主节点处理。多租户时也是一个主节点服务所有租户。\n- Postgres 和 S3 自己的高可用要另外做。数据库断开期间不能写。\n- Node、Python 进程内启动的服务器不支持集群。\n- 不开集群时，一个数据库仍然只能给一个服务器进程用。\n\n完整的说明见[部署 · 多个节点（集群）](https://github.com/kadaliao/open-agent-artifacts/blob/main/docs/zh/deployment.md#多个节点集群)。\n\n**Full Changelog**: https://github.com/kadaliao/open-agent-artifacts/compare/v0.7.0...v0.8.0\n"
+   },
+   {
+    "version": "0.7.0",
+    "date": "2026-12-09",
+    "url": "https://github.com/kadaliao/open-agent-artifacts/releases/tag/v0.7.0",
+    "body": "**English** | [简体中文](#简体中文)\n\n## 0.7.0\n\nPublic links are easier to browse: a page tree on the left, and shared databases with all their views. No database\nmigration; upgrade by replacing the binary or the image tag.\n\n> [!IMPORTANT]\n> **A public link now shows every view of a shared database.** Before, visitors only saw the first view as a table. Now\n> every view is a tab, and each one shows the rows and columns that view shows. If you hid a column or filtered rows out of\n> the default view to keep them away from visitors, they may now show up in another view. Hiding and filtering are display\n> settings, not access control. Before upgrading, check the databases you share publicly (including databases inside a\n> page shared with its subpages). To keep something off a public link, move it to a separate database, or give that\n> database (or a parent page) its own access settings so it leaves the share. See\n> [Access · Public links](https://github.com/kadaliao/open-agent-artifacts/blob/main/docs/en/access.md).\n\nLive demo: open the public links without signing in, [English](https://oaa.cclsp.top/s/f2794929dd0b3ca426c1901214f9cf54)\nor [中文](https://oaa.cclsp.top/s/1ffc132fc1529c3e42dcb37e69c09d15), or open [oaa.cclsp.top](https://oaa.cclsp.top) and\nclick **Try the demo (read-only)** to see the whole app.\n\n### Page tree\n\n- When a page is shared with its subpages, the public page lists the pages in the share on the left: the shared page at\n  the top, then its subpages. The current page is highlighted and its parents are expanded; other branches start\n  collapsed. Pages with their own access settings and the pages under them aren't listed, nor are database rows.\n- On narrow screens the tree folds into a **Pages** button above the page. Artifacts get the same button in their title bar.\n- Long trees list the first 500 pages and say how many more there are. No script is needed.\n- The subpage list at the bottom of a page uses the same icons as the tree, so databases and artifacts no longer look\n  like plain pages.\n\n### Database views\n\n- A shared database shows its views as tabs. Each view is drawn the way it looks in the app, from the server, without\n  loading the editor:\n  - **Table**: as before, with more rows loading as you scroll.\n  - **Board**: one column per value of the view's group property, with its color and count; the first 50 cards per\n    column, then \"N more\".\n  - **Calendar**: one month, with previous and next month links (`?month=2026-12`). It opens on the current month if it\n    has entries, otherwise on the nearest month that does. Entries that span days show on each day; past three a day, the\n    rest are counted.\n  - **Gallery**: cards in a grid. If the view uses a files property as the cover, the first image is the cover (and the\n    file name isn't repeated on the card). More cards load as you scroll.\n  - **List**: the title and the view's properties on one line. More rows load as you scroll.\n- Cards show the view's visible properties that have a value. Numbers, dates, checkboxes and the like are labeled with\n  the property name, as in the app.\n- A database embedded in a page is drawn with the view it was embedded with, without tabs. The same database can be\n  embedded several times with different views.\n- A database page is wider than a text page, so boards and calendars have room.\n- Tables now follow the view's column order.\n- Properties that relate to databases outside the share still show \"No access\".\n\n### Fixes\n\n- The \"load more\" rows on a public table use the visitor's language for \"Untitled\".\n\n## 简体中文\n\n## 0.7.0\n\n公开链接更好逛了：左边有页面树，分享的库能切换全部视图。数据库不用升级，换掉二进制或镜像的版本号就行。\n\n> [!IMPORTANT]\n> **公开链接现在会列出分享的库的全部视图。** 以前访客只能看到第一个视图（画成表格）。现在每个视图都是一个标签，\n> 各自显示自己的行和列。如果你靠在默认视图里隐藏某一列、筛掉某些行来不让访客看到，这些内容可能会在另一个视图里露出来。\n> 隐藏和筛选只是显示设置，不是权限。升级前请检查公开分享的库（也包括带子页面分享的页面下面的库）。不想让公开链接看到的内容，\n> 放进另一个库，或者给那个库（或它的上级页面）单独设访问权限，让它不在分享范围里。见\n> [访问权限 · 公开链接](https://github.com/kadaliao/open-agent-artifacts/blob/main/docs/zh/access.md)。\n\n在线演示：不用登录，直接打开公开链接（[中文](https://oaa.cclsp.top/s/1ffc132fc1529c3e42dcb37e69c09d15)、\n[English](https://oaa.cclsp.top/s/f2794929dd0b3ca426c1901214f9cf54)）；或者打开 [oaa.cclsp.top](https://oaa.cclsp.top)，\n点“进入演示（只读）”看完整的应用。\n\n### 页面树\n\n- 带子页面分享的页面，公开页左边列出分享范围里的页面：分享的那页在最上面，下面是子页面。当前这页高亮，它的上级都展开，\n  别的分支先收起。单独设了访问权限的页面和它下面的不列，库里的行也不列。\n- 窄屏上收成页面顶上的“目录”按钮。作品页的标题栏里也有同样的按钮。\n- 页面太多时只列前 500 个，最后写还有几页。不用脚本。\n- 页面底下的子页面列表用和页面树一样的图标，库和作品不再显示成普通页面。\n\n### 数据库视图\n\n- 分享的库上面一排视图标签。每种视图都在服务器端画成和应用里差不多的样子，不加载编辑器：\n  - **表格**：和以前一样，往下翻继续取。\n  - **看板**：按视图的分组属性分列，每列带颜色和条数；每列先放 50 张卡片，多的写“还有 N 张”。\n  - **日历**：一个月，有上个月、下个月（`?month=2026-12`）。这个月有条目就从这个月开始，没有就打开最近有条目的月。\n    跨几天的条目每天都出现；一天超过三条的，后面的只写条数。\n  - **画廊**：卡片网格。视图用文件属性做封面时，第一张图就是封面（卡片上不再重复写文件名）。往下翻继续取。\n  - **列表**：每行一个标题，后面跟视图里的属性。往下翻继续取。\n- 卡片上显示视图里没隐藏、有值的属性；数字、日期、勾选这类前面带属性名，和应用里一样。\n- 正文里嵌入的库按嵌入时选的视图画，不带标签。同一个库可以按不同的视图嵌几次。\n- 库页面比文字页面宽，看板和日历放得开。\n- 表格按视图里的列顺序排。\n- 关联到分享范围外的库的属性，照旧显示“无权查看”。\n\n### 修复\n\n- 公开表格往下翻出来的行，“无标题”按访客的语言显示。\n"
+   },
+   {
+    "version": "0.6.1",
+    "date": "2026-12-09",
+    "url": "https://github.com/kadaliao/open-agent-artifacts/releases/tag/v0.6.1",
+    "body": "**English** | [简体中文](#简体中文)\n\n## 0.6.1\n\nTwo web app fixes. No database migration; upgrade by replacing the binary or the image tag.\n\nLive demo: open [oaa.cclsp.top](https://oaa.cclsp.top) and click **Try the demo (read-only)**.\n\n- **People who can only look start on a page.** Viewers and the demo account used to land on an empty \"Pick a page, or\n  create one\" screen the first time they signed in. They now open the first page in the sidebar; after that they come back\n  to the page they had open last, like everyone else. People who can edit still start on the home screen.\n- **Signing in from a page link works without a reload.** Opening a link to a page while signed out and then signing in\n  (with a password or the demo button) showed \"No access\" on that page until it was reloaded. The page now connects with\n  the new sign-in.\n\n## 简体中文\n\n## 0.6.1\n\n网页端的两个修复。数据库不用升级，换掉二进制或镜像的版本号就行。\n\n在线演示：打开 [oaa.cclsp.top](https://oaa.cclsp.top)，点“进入演示（只读）”。\n\n- **只能看的人一进来就有页面看。** 查看者和演示账号第一次登录时，原来停在空白的“选一页开始，或者新建一页”上；现在直接打开侧栏里的第一页，\n  之后和别人一样回到上次看的那页。能编辑的人照旧从首页开始。\n- **从页面链接登录后不用刷新。** 没登录时打开某个页面的链接、再登录（用密码或演示按钮），那一页会一直显示“没有权限”，要刷新才好。\n  现在登录以后会按新的身份重新连上。\n"
+   }
+  ]
+ },
+ "open-super-agent": {
+  "version": "0.31.0",
+  "date": "2026-12-22",
+  "published_at": "2026-12-22T11:24:01Z",
+  "download_count": 412,
+  "downloads": [
+   {
+    "version": "0.31.0",
+    "url": "https://github.com/kadaliao/open-super-agent/releases/download/v0.31.0/OpenSuperAgent-0.31.0-arm64.dmg",
+    "name": "OpenSuperAgent-0.31.0-arm64.dmg",
+    "size": 41198239,
+    "sha256": "17b11b8f7eb655492ae94c4278501d61bf2aeef54c73bf75dafeb97bb7e46017",
+    "date": "2026-12-22"
+   },
+   {
+    "version": "0.31.0",
+    "url": "https://github.com/kadaliao/open-super-agent/releases/download/v0.31.0/OpenSuperAgent-0.31.0-x64.dmg",
+    "name": "OpenSuperAgent-0.31.0-x64.dmg",
+    "size": 43665803,
+    "sha256": "af57c36c64e2a155c297e596308a34e6a72f03c418413cac4e51db02c771f4d9",
+    "date": "2026-12-22"
+   }
+  ],
+  "notes": [
+   {
+    "version": "0.31.0",
+    "date": "2026-12-22",
+    "url": "https://github.com/kadaliao/open-super-agent/releases/tag/v0.31.0",
+    "body": "对话里可以直接读 PDF、Word、Excel、PPT 等文件，按 `⌘K` 全局搜索所有对话、文件、资料库和需求卡；新增停止回复、引用、草稿、Mermaid 画图、朗读和从回复起草技能或定时任务，以及需求卡到期提醒和每日简报。同时加入备用模型、每个 Bot 单独选模型、自动发现本机模型服务、密钥保险库卡片、应用（MCP）提问与提示词模板、网络代理、对外通知和更多平台的事件 Webhook 验签；云电脑（Instabox）改成应用市场里的应用。\n\n使用本机服务时，在 macOS 桌面 App 的菜单栏点「检查更新」。连接自部署服务器时（网页、手机 App、飞书等聊天软件，以及连到服务器的桌面 App），**升级服务器后才会生效**；手机 App 不用更新（iPhone App 0.30.0 的隐私说明与举报功能通过 TestFlight 更新）。本次升级无需手动迁移数据库（老消息的搜索索引会在启动后于后台自动建立），`compose.yaml` 和 `Dockerfile.rust` 没有需要调整的变化。**注意**：以前在用云电脑（Instabox）的，升级后会换回默认的电脑（服务器上是 Docker 沙盒，平时没起电脑容器的要先 `docker compose up -d computer`），想接着用请在应用市场里加上「云电脑（Instabox）」再到 设置 → 电脑 里切换；另外 macOS 上未设代理环境变量时默认改为跟随系统代理，不需要可在 设置 → 网络代理 里选“不用代理”。\n\n### 新增\n- 对话里直接读文件：发 PDF、Word、Excel、PPT、CSV、网页、文本（GBK 也行）给 Bot，它直接看内容回答，不用派任务、不用开电脑。\n  长文件先给开头和目录，要哪页再翻哪页；扫描件、加密的、打不开的会照实说\n- 全局搜索：按 `⌘K`（Windows 是 `Ctrl+K`，手机点侧栏顶上的放大镜），搜所有对话、文件里的字、资料库、需求卡、Bot 和设置页，点了跳到那条消息。\n  Bot 也能翻以前的对话原文了（只翻它自己参加的）。老消息在后台慢慢建索引，不用配置\n- 停止回复：Bot 说话时点停止键（输入框空着时按 Esc 也行），已经写出来的留下，派出去的任务不受影响；聊天软件里发 `/stop`\n- 引用：选中消息里的一段文字点“引用”，Bot 知道你说的是哪句，点引用能跳回原消息\n- 每个对话没发出去的字各自留着，切走、刷新都在；粘贴超过 8000 字自动变成附件，能还原\n- 回复里的 Mermaid 代码画成图，能看源码、放大、下载；Bot 的回复能朗读；从一条回复起草技能或定时任务，你看过再保存\n- 需求卡能设到期日和提醒：对 Bot 说“明天上午十点提醒我跟进合同”就记成一张卡，到点发卡片和推送，能点“完成”“开始做”“过会儿提醒”。\n  看板上标出到期和过期的，能按它筛\n- 每日简报（默认关）：主 Bot 右栏“定时”里打开，每天告诉你什么在等你处理、今天到期什么、昨天做完和失败了什么、今天要跑哪些定时任务、花了多少；\n  没什么要说的那天不发\n- 备用模型：设置 → 模型 里给对话、后台任务各排几个备用的，主模型限流、额度用完、连不上、密钥失效时自动换下一个，恢复后换回来；回复下面写着换了谁、为什么\n- 每个 Bot 能单独选模型（Bot 详情 → 模型），不选就跟着设置走\n- 自动找到本机在跑的模型服务（Ollama、LM Studio、llama.cpp、vLLM 等），点一下添加；模型服务商的预设从 8 家加到 43 家，分国内、国际、聚合平台、本机，能搜索\n- Bot 要密钥时弹一张卡片让你填，值直接进保险库，不进聊天记录，模型也看不到；Bot 跑命令、跑代码时能用保险库里的密钥（每次都问你，写明哪个密钥、哪条命令）\n- 往输入框里粘贴密钥会提醒你存进保险库；工具结果、任务过程里出现保险库里的值，自动换成 `[保险库:名字]`\n- 应用（MCP）做到一半能问你：要填的表单、要打开的网页变成对话里的卡片；应用自带的提示词模板出现在 `/` 菜单里\n- 设置 → 网络代理：跟随系统、手动填、不用代理三种，支持 HTTP、HTTPS、SOCKS5 和用户名密码，改了马上生效；保存前能测试，能找到本机已有的代理\n- 设置 → 对外通知：任务做完、失败、等你处理、定时任务跑完、需求卡完成时，往你填的网址发带签名的 JSON，能接 n8n、Zapier 或自己的程序；失败自动重试，有投递记录，能重发\n- 事件的 webhook 能验签：除了 GitHub，还认 GitLab、Stripe、Linear、Sentry、通用 HMAC-SHA256 和 Bearer 令牌；验过签的拒绝 5 分钟以前的旧请求，同一个投递只处理一次\n- iPhone App 0.30.0：第一次连服务器之前先看“AI 和你的数据”说明（消息由服务器设置的模型处理），同意了才连；\n  连接页和对话顶栏新加的 ⓘ 菜单里有隐私政策；Bot 的每条回复下面能“举报”，发邮件给开发者，24 小时内处理。见 [iPhone App](docs/mobile.md)\n\n### 改动\n- macOS 上没设代理环境变量时，默认跟着系统设置里的代理走（以前只认环境变量）；不想走代理的在 设置 → 网络代理 里选“不用代理”\n- 界面某一块出错时只有那一块显示错误和“重新加载”，不再整页白屏\n- 云电脑（Instabox）改成应用市场里的应用「云电脑（Instabox）」：加上并启用了，设置 → 电脑 里才有“云电脑”可选，API Key 在应用里填。\n  默认的电脑不变：桌面 App 是本机，服务器是 Docker 沙盒；`computer.backend: auto` 不再因为有 `INSTABOX_API_KEY` 就用云电脑。\n  **以前在用云电脑的，升级后会换回默认的电脑**（服务器上是 Docker 沙盒，用 Docker Compose 部署、平时没起电脑容器的要先 `docker compose up -d computer`）；\n  想接着用就在应用市场里加上它（服务器设了 `INSTABOX_API_KEY` 的不用再填 Key），再到 设置 → 电脑 里选“云电脑”。删掉这个应用会换回默认的电脑，云端的机器不删\n\n**完整对比**：https://github.com/kadaliao/open-super-agent/compare/v0.30.0...v0.31.0"
+   },
+   {
+    "version": "0.30.0",
+    "date": "2026-12-04",
+    "url": "https://github.com/kadaliao/open-super-agent/releases/tag/v0.30.0",
+    "body": "应用市场新增推荐应用 Open Artifact：Bot 做幻灯片、设计稿、白板、表格和文档，你在页面上直接改、评论，还能导出成 PPTX、PDF、Word、Excel。原来内置的文档（Open Agent Docs）改成应用市场里的推荐应用，要用时加上，不用就删掉。\n\n使用本机服务时，在 macOS 桌面 App 的菜单栏点「检查更新」。连接自部署服务器时（网页、手机 App、飞书等聊天软件，以及连到服务器的桌面 App），**升级服务器后才会生效**；手机 App 不用更新。本次升级无需迁移数据库，`compose.yaml` 和 `Dockerfile.rust` 没有变化。以前用过文档的，升级后会自动加上「Open Agent Docs」应用，文档都在。\n\n### 新增\n- 应用市场加上推荐应用 [Open Artifact](https://github.com/JimLiu/open-artifact)：Bot 做幻灯片、设计稿、白板、表格和文档，你在页面上直接改、评论，\n  导出成 PPTX、PDF、Word、Excel。桌面 App 里直接添加（要装 Node.js 22.18 以上），页面上的评论会叫醒做它的 Bot 接着改；\n  服务器上添加「Open Artifact（站点）」，填你自己部署的 Open Artifact 站点地址再登录（评论不会自动叫醒 Bot）\n\n### 改动\n- 文档（Open Agent Docs）改成应用市场里的推荐应用：加上了资料库里才有“文档”，删掉应用文档服务就停，文档留着，再加回来还在。\n  以前用过文档的，升级后自动加上，不用动手\n\n**完整对比**：https://github.com/kadaliao/open-super-agent/compare/v0.29.5...v0.30.0\n"
+   },
+   {
+    "version": "0.29.5",
+    "date": "2026-11-30",
+    "url": "https://github.com/kadaliao/open-super-agent/releases/tag/v0.29.5",
+    "body": "让一个 Bot 把图片交给另一个 Bot 时，图片会一起带过去，能看图的模型直接看，不用再派后台任务识图。带图请求报 400 时，也不会再轻易把模型记成“不能看图”。另外删掉了早已不用的 Python 版服务。\n\n使用本机服务时，在 macOS 桌面 App 的菜单栏点「检查更新」。连接自部署服务器时（网页、手机 App、飞书等聊天软件，以及连到服务器的桌面 App），这次的修复都在服务端，**升级服务器后才会生效**；手机 App 不用更新。本次升级无需迁移数据库。\n\n如果以前误记过模型“不能看图”，升级后在设置里对这个模型点一次「测试」，测出能看图就会恢复。自己用旧 `Dockerfile` 构建镜像，或直接运行 Python 版的，升级前先看下面的「改动」。\n\n### 改动\n- 去掉了退役的 Python 版服务。桌面 App（0.25.0 起）和 `compose.yaml`（0.27.0 起）用的早就是 Rust 版，不受影响，数据也不用动；\n  自己用 `Dockerfile` 构建镜像的换成 `docker build -f Dockerfile.rust .`，\n  之前用 `uv run uvicorn osa.server:app` 直接跑的，换成自己编译的 `osa-server`（见 [README](https://github.com/kadaliao/open-super-agent/blob/v0.29.5/README.md#快速开始)）。\n  命令行的 `python -m osa.backup` 换成 `osa-server backup export`（恢复在网页的 设置 → 备份与迁移），\n  检查应用清单和内置模板换成 `osa-server check`\n\n### 修复\n- 让一个 Bot 把图片交给另一个 Bot 处理（如在飞书里说“把上面的图片让文档整理员整理一下”）时，私信只带了图片的路径，没带图片。\n  收信的 Bot 看不到图，只能派后台任务去识图，哪怕对话模型本来就能看图。现在私信里提到的图片、文件会一起带过去，\n  收信的 Bot 能直接看图，再转给下一个 Bot 也还在；私信卡片里也能看到带了哪些（[#10](https://github.com/kadaliao/open-super-agent/issues/10)）\n- 带图片的请求报 400 时，不再马上把模型记成“不能看图”：去掉图片重试、完整收到回复后才记。\n  原来因为别的原因报 400 也会记错，之后一直不给它发图。已经记错的，在设置里对这个模型点一次“测试”，测出能看图就会恢复\n\n**完整对比**：https://github.com/kadaliao/open-super-agent/compare/v0.29.4...v0.29.5\n"
+   }
+  ]
+ },
+ "opentodo": {
+  "version": "0.12.0",
+  "date": "2026-12-27",
+  "published_at": "2026-12-27T17:13:10Z",
+  "download_count": 1317,
+  "downloads": [
+   {
+    "version": "0.12.0",
+    "url": "https://github.com/kadaliao/opentodo/releases/download/v0.12.0/OpenTodo-0.12.0.dmg",
+    "name": "OpenTodo-0.12.0.dmg",
+    "size": 42108114,
+    "sha256": "8c6f686d2dc660fa815742103f8a192d48fb915d45dc8c67bf015b7c97cee173",
+    "date": "2026-12-27"
+   },
+   {
+    "version": "0.12.0",
+    "url": "https://github.com/kadaliao/opentodo/releases/download/v0.12.0/opentodo-setup-0.12.0-amd64.exe",
+    "name": "opentodo-setup-0.12.0-amd64.exe",
+    "size": 9786012,
+    "sha256": "6925ce6d1a3771270c3b8a89db215e9332234b2391bf41b939ccfa2bb2369461",
+    "date": "2026-12-27"
+   },
+   {
+    "version": "0.12.0",
+    "url": "https://github.com/kadaliao/opentodo/releases/download/v0.12.0/opentodo-0.12.0-windows-amd64-portable.zip",
+    "name": "opentodo-0.12.0-windows-amd64-portable.zip",
+    "size": 12804351,
+    "sha256": "1e598a82f3417fc300a10600c0ac331ac327f978108d198c5d2aa99892615c70",
+    "date": "2026-12-27"
+   },
+   {
+    "version": "0.12.0",
+    "url": "https://github.com/kadaliao/opentodo/releases/download/v0.12.0/opentodo_0.12.0_amd64.deb",
+    "name": "opentodo_0.12.0_amd64.deb",
+    "size": 14451996,
+    "sha256": "571633bbd77acb0de64d35da77d8ec87c2bf053c509164fe5eccda94d474cab5",
+    "date": "2026-12-27"
+   },
+   {
+    "version": "0.12.0",
+    "url": "https://github.com/kadaliao/opentodo/releases/download/v0.12.0/opentodo-0.12.0-1.x86_64.rpm",
+    "name": "opentodo-0.12.0-1.x86_64.rpm",
+    "size": 14456446,
+    "sha256": "4b31f20063949fdf6b72fa58e33e93d4bdec56a0edd3d174bcee20977d4eb9ba",
+    "date": "2026-12-27"
+   },
+   {
+    "version": "0.12.0",
+    "url": "https://github.com/kadaliao/opentodo/releases/download/v0.12.0/opentodo-0.12.0-linux-amd64.tar.gz",
+    "name": "opentodo-0.12.0-linux-amd64.tar.gz",
+    "size": 14680744,
+    "sha256": "5ae0acc53938f0dce2bbfe976db7dbe90eec8bbebf8c4d63d05843da36ff8e74",
+    "date": "2026-12-27"
+   },
+   {
+    "version": "0.12.0",
+    "url": "https://github.com/kadaliao/opentodo/releases/download/v0.12.0/opentodo-0.12.0-arm64-v8a.apk",
+    "name": "opentodo-0.12.0-arm64-v8a.apk",
+    "size": 35196323,
+    "sha256": "8962999d7c80064fdd82fd90c970d1fa4cabbfe65d577614ea6a7e42ad108d6d",
+    "date": "2026-12-27"
+   },
+   {
+    "version": "0.12.0",
+    "url": "https://github.com/kadaliao/opentodo/releases/download/v0.12.0/opentodo-0.12.0-armeabi-v7a.apk",
+    "name": "opentodo-0.12.0-armeabi-v7a.apk",
+    "size": 33698669,
+    "sha256": "5e5f9e599350b2013de473b25a110afe58fa774f6a8ed6ea22efa400e84fedfb",
+    "date": "2026-12-27"
+   }
+  ],
+  "notes": [
+   {
+    "version": "0.12.0",
+    "date": "2026-12-27",
+    "url": "https://github.com/kadaliao/opentodo/releases/tag/v0.12.0",
+    "body": "专注时的声音重做了：四种新的背景音，在专注页上直接选，循环听不出接头；iPhone 的灵动岛更醒目；Android 多了三种桌面小组件。\n\n### 新增\n\n- Android 桌面小组件多了三种，和 iPhone 上的一样：“快速添加”（点一下就能打字加任务，可以缩到一格只留 `+`）、“倒数日”（大数字，底色是它自己的颜色；默认显示倒数日页的第一个，长按小组件可以选别的）、“习惯”（今天打卡了几个，拉宽后列出每个习惯的进度）。长按桌面 → 微件（小部件）→ OpenTodo 添加\n- 专注页上直接选背景音（全平台）：计时器下面排出全部背景音，点一下就换、马上听到，旁边能调音量，不用再进专注设置；正在放的时候会显示“正在播放”\n- 四种新的背景音（全平台）：“和弦”（缓慢化开的暖和弦）、“琴声”（安静的慢速钢琴）、“雨夜”（窗外的雨加琴声）、“深空”（独自坐在飞往几光年外的飞船里：引擎的低鸣、远处缓缓变化的和声、偶尔一点星光）。没有旋律要跟，也没有突然的声音\n\n### 改进\n\n- 背景音和提示音更有存在感（全平台）：响度按人耳重新配平，换一种声音不会忽大忽小；棕噪音和篝火以前在手机和笔记本自带的喇叭上几乎听不见，现在听得清；时钟更清楚，海浪的起伏小了一些；没调过音量的，默认音量从 50% 提高到 60%\n- iPhone 灵动岛更醒目：收起时倒计时旁边多一个跟着走的进度环；展开后倒计时更大。放着背景音时，展开的灵动岛和锁屏上会写明是哪一种\n\n### 修复\n\n- 背景音每循环一遍，接头处可能有一声轻微的“咔”（iPhone、Mac）\n- 篝火每循环一遍，噼啪声的疏密会突然变一下（全平台）；雨声、溪流、海浪、篝火、棕噪音的一圈也从 30 秒加长到 60 秒，更不容易听出重复\n- 没在专注时选背景音，试听刚开始就停了（Windows、Linux、Android）\n- Android：点“今天”小组件右上角的 `+`，打开应用后没有弹出键盘\n\n"
+   },
+   {
+    "version": "0.11.0",
+    "date": "2026-12-25",
+    "url": "https://github.com/kadaliao/opentodo/releases/tag/v0.11.0",
+    "body": "任务可以加附件了；Android 版和 Linux 的 .deb、.rpm 也能在应用里自动更新；标签可以重命名。\n\n### 新增\n\n- Android 版能自己更新了：每天看一次有没有新版本，有就在应用里提示；在设置 → 软件更新里下载，点“安装”交给系统装上，装好后点通知重新打开，不用再去发布页找 APK。系统第一次会问要不要允许 OpenTodo 安装应用。更新包有签名，对不上就不装。0.10.0 和更早的版本没有这个功能，要最后手动装一次新的 APK\n- Linux 的 .deb、.rpm 装的也能在应用里更新了：设置 → 关于 → 软件更新里点“下载并安装”，输入管理员密码后由系统的包管理器装上，重新启动就是新版本。以前显示“由软件包管理器更新”，但没有软件源，其实等不到更新。同样要最后手动装一次新版本\n- 重命名标签（全平台）：在侧栏（手机在任务首页）的标签上点右键或长按选择“重命名标签”可以修改标签名称；新名字与已有标签重名（或只差大小写）时自动合并两个标签下的任务，用到旧标签的过滤器和本机视图设置会跟着更新（合并后无法撤销）\n- 任务支持上传附件（macOS、iOS、Windows、Linux、Android）：在任务详情的“附件”一节可以添加文件和图片（macOS / Windows / Linux 支持直接拖入），点击预览或打开，也可以导出和删除；默认单个文件最大 20 MB、每个任务最多 20 个、每个账号共 200 MB（自建服务可通过环境变量调整）。没网时可以先存在本机，联网后在后台自动上传，不阻塞任务同步；其他设备点开时按需下载并校验文件完整性。注意：服务端附件存放在磁盘的单独目录，不在现有的数据库每日备份里（自建服务需单独备份），且文件在服务器上没有端到端加密；自建同步服务需先升级服务端再使用附件同步\n\n### 修复\n\n- 专注关联的任务完成（或标为不做）后，空闲和休息时不再继续关联它，下一个番茄不会记到已完成的任务上；专注中或暂停中完成的任务仍会保留到这一段结束、照常记在它名下，结束后自动回到“选择任务”；重复任务完成一次后本身仍是未完成，关联保留（全平台）\n\n### 改进\n\n- 专注圆环已关联任务时，在任务名后加上下拉箭头和“更换任务”提示，进行中也能更清楚地看出可以点它切换关联任务（全平台）\n\n"
+   },
+   {
+    "version": "0.10.0",
+    "date": "2026-12-22",
+    "url": "https://github.com/kadaliao/opentodo/releases/tag/v0.10.0",
+    "body": "Mac 版能自己更新了，以后不用再手动下载新版本。\n\n### 新增\n\n- Mac 版能自己更新了：每天看一次有没有新版本，有就弹出更新内容，点一下就下载、换成新版本并重新打开。设置 → 关于 → 软件更新里能手动检查、关掉自动检查，或者让它在后台下好、退出时装上；菜单栏 OpenTodo 菜单里也有“检查更新…”。平时只下载改动的部分，更新包有签名，对不上就不装。0.9.0 和更早的版本没有这个功能，要最后手动升级一次（用 Homebrew 装的：`brew upgrade --cask opentodo`）\n\n"
+   }
+  ]
+ },
+ "quickedit": {
+  "version": "0.7.0",
+  "date": "2026-12-24",
+  "published_at": "2026-12-24T03:45:31Z",
+  "download_count": 104,
+  "downloads": [
+   {
+    "version": "0.7.0",
+    "url": "https://github.com/kadaliao/quickedit/releases/download/v0.7.0/quickedit-0.7.0-arm64.dmg",
+    "name": "quickedit-0.7.0-arm64.dmg",
+    "size": 4988934,
+    "sha256": "4f0349670083115478627fb698c83cc42a6bfff04423de56af0fb5d1302f74e6",
+    "date": "2026-12-24"
+   }
+  ],
+  "notes": [
+   {
+    "version": "0.7.0",
+    "date": "2026-12-24",
+    "url": "https://github.com/kadaliao/quickedit/releases/tag/v0.7.0",
+    "body": "- **没有文件名也认得 Markdown**：往新建的空白文档里粘贴 Markdown，直接显示渲染结果，⌘E 切回源码。自己打字写出来的，只在右下角出现「源码 / 预览 / 并排」，不打断输入。\n- **右下角能换格式**：点状态栏里的格式名，可以选自动、纯文本、Markdown 或其他语言，有文件名的文件也能用。\n- **线条画的表格**：从终端复制来的、用 `┌─┬─┐` 画的表格，在预览、打印和导出的 PDF 里显示成真正的表格，单元格里折行的字会接回去。原文不变。\n\n新文档存成 `.txt` 后，当前窗口保留原来的格式；重新打开时按文件名算纯文本。\n\n## 安装\n\n```sh\nbrew install --cask kadaliao/tap/quickedit    # 已安装的：brew update && brew upgrade --cask quickedit\n```\n\n或者下载下面的 DMG，把 QuickEdit 拖进「应用程序」。需要 macOS 13+、Apple 芯片。\n"
+   },
+   {
+    "version": "0.6.1",
+    "date": "2026-12-22",
+    "url": "https://github.com/kadaliao/quickedit/releases/tag/v0.6.1",
+    "body": "- **Developer ID 签名与 Apple 公证**：从这个版本起，QuickEdit 使用 Developer ID 签名并经过 Apple 公证。下载安装后第一次打开不会被系统拦截，不需要再到「系统设置 › 隐私与安全性」里点「仍要打开」，也不用手动运行 `xattr` 清除隔离属性。\n\n功能与 0.6.0 一致，没有其他改动。\n\n## 安装\n\n```sh\nbrew install --cask kadaliao/tap/quickedit    # 已安装的：brew update && brew upgrade --cask quickedit\n```\n\n或者下载下面的 DMG，把 QuickEdit 拖进「应用程序」。需要 macOS 13+、Apple 芯片。"
+   },
+   {
+    "version": "0.6.0",
+    "date": "2026-11-19",
+    "url": "https://github.com/kadaliao/quickedit/releases/tag/v0.6.0",
+    "body": "- **打印**：⌘P 在窗口上弹出系统打印面板，可以直接打印，也能在面板左下角的「PDF」菜单里存成 PDF。\n- **导出为 PDF**：文件菜单新增「导出为 PDF…」，默认存在原文件旁边。纸张用 A4，系统地区是美国、加拿大等地时用 Letter。\n  导出的 PDF 里中文能正常复制和搜索。\n- **代码**：按编辑器的配色高亮（浅色），带行号，长行自动折行并缩在代码那一列下面，第一页顶上印文件名。\n- **Markdown**：预览和并排模式下按预览的样式排版，本地图片一起放进 PDF；切到源码时打印源码。\n  文档里的 HTML 不执行脚本、不联网，远程图片和预览一样不加载。\n- **大文件**：超过 2 万行的文件会先告诉你大约多少页，确认后才开始；排版期间状态栏会显示进度。\n\n排版交给系统的 WebKit，第一次打印时才启动它，平时的显示仍是原生绘制。数学公式暂时印成 TeX 源码，也还没有页眉、页脚和页码。\n\n## 安装\n\n```sh\nbrew install --cask kadaliao/tap/quickedit    # 已安装的：brew update && brew upgrade --cask quickedit\n```\n\n或者下载下面的 DMG，把 QuickEdit 拖进「应用程序」。需要 macOS 13+、Apple 芯片。\n应用只做了 ad-hoc 签名，没有经过 Apple 公证：第一次打开如果被拦，到「系统设置 › 隐私与安全性」点「仍要打开」，\n或者运行 `xattr -dr com.apple.quarantine /Applications/QuickEdit.app`。\n"
+   }
+  ]
+ },
+ "sessift": {
+  "version": "0.6.3",
+  "date": "2026-12-14",
+  "published_at": "2026-12-14T11:16:08Z",
+  "download_count": 64,
+  "downloads": [
+   {
+    "version": "0.6.3",
+    "url": "https://github.com/kadaliao/sessift/releases/download/v0.6.3/Sessift-0.6.3.dmg",
+    "name": "Sessift-0.6.3.dmg",
+    "size": 9817321,
+    "sha256": "d015c19c314d64c7727b582363ae94a9b273b2e7eea662eeacb268ed4c9a7bf4",
+    "date": "2026-12-14"
+   },
+   {
+    "version": "0.6.3",
+    "url": "https://github.com/kadaliao/sessift/releases/download/v0.6.3/sessift-v0.6.3-aarch64-apple-darwin.tar.gz",
+    "name": "sessift-v0.6.3-aarch64-apple-darwin.tar.gz",
+    "size": 5341087,
+    "sha256": "998984a3a93cae365400955b573a606beafaba80d1e9e3b3094b4a4a1f0a85ef",
+    "date": "2026-12-14"
+   }
+  ],
+  "notes": [
+   {
+    "version": "0.6.3",
+    "date": "2026-12-14",
+    "url": "https://github.com/kadaliao/sessift/releases/tag/v0.6.3",
+    "body": "## 新功能\n\n- **App 里高亮搜到的词**：\n  - 在会话里查找（⌘F）时，找到的词都标成黄色，当前停在的那一处是橙色。换关键词，高亮跟着换；清空关键词、按 Esc 或点“完成”，高亮就消失。\n  - 左侧搜索框（⌘K）里的词，在打开的会话里也会标出来。从搜索结果打开会话时，直接停在第一个匹配的词上。\n\n## 改进\n\n- **查找按每一处算**：原来一条消息里有几处匹配也只算一处，而且只跳到消息开头。现在上一个、下一个会直接滚到那个词，长消息里也找得到。\n- 匹配在折叠的工具调用里，或者在长输出没显示出来的部分时，会自动展开再跳过去。\n\n## 安装和升级\n\n```sh\nbrew upgrade sessift                 # 命令行\nbrew upgrade --cask sessift-gui      # App\n```\n\n这一版只改了 App，远端机器不用更新。命令行和 App 一起升级，保持同一个版本。\n\n也可以下载下面的 `Sessift-0.6.3.dmg`，把 App 拖进「应用程序」。App 只有 Apple Silicon 的版本，经过了苹果公证。\n\n升级后不用重建索引。\n"
+   },
+   {
+    "version": "0.6.2",
+    "date": "2026-12-10",
+    "url": "https://github.com/kadaliao/sessift/releases/tag/v0.6.2",
+    "body": "## 修复\n\n- **App 里放大图片后，方向键换图片**：原来放大图片时按方向键会切到别的会话。现在 ↑ 或 ← 是上一张，↓ 或 → 是下一张，按图片在会话里出现的顺序走，到头就停。换到另一条消息里的图时，后面的会话跟着滚过去，关掉放大图就停在那里。\n  - 放大图下方显示这是第几张、一共几张，也可以点前后箭头换。\n  - 换到还没加载的图时先显示加载中，读取失败会显示原因（原来放大图会直接关掉）。\n  - 空格关掉放大图时，不再顺带把会话往下翻一页。\n\n## 安装和升级\n\n```sh\nbrew upgrade sessift                 # 命令行\nbrew upgrade --cask sessift-gui      # App\n```\n\n这一版只改了 App，远端机器不用更新。命令行和 App 一起升级，保持同一个版本。\n\n也可以下载下面的 `Sessift-0.6.2.dmg`，把 App 拖进「应用程序」。App 只有 Apple Silicon 的版本，经过了苹果公证。\n\n升级后不用重建索引。\n"
+   },
+   {
+    "version": "0.6.1",
+    "date": "2026-12-10",
+    "url": "https://github.com/kadaliao/sessift/releases/tag/v0.6.1",
+    "body": "## 新功能\n\n- **会话标题也能搜**：agent 自己起的标题（Claude 的 AI 标题、Codex 的线程名、Antigravity 的会话摘要等）常常不在对话里出现，原来按标题里的词搜不到这个会话。现在标题里有全部的词，这个会话就算命中，结果显示它的第一句话。\n  - 命令行、交互界面、App 都一样，边打字边搜时没打完的词也能匹配标题。\n  - 标题改了（比如 Codex 里重命名）下一次搜索就生效，不用重建索引。\n  - 用 `--role` 只搜某种消息时不搜标题，其他筛选照常。\n\n## 安装和升级\n\n```sh\nbrew upgrade sessift                 # 命令行\nbrew upgrade --cask sessift-gui      # App\nsessift remote install <机器…>        # 远端机器也要更新，搜那台机器时才会匹配标题\nsessift skill install                # 更新 agent skill 里的说明\n```\n\n也可以下载下面的 `Sessift-0.6.1.dmg`，把 App 拖进「应用程序」。App 只有 Apple Silicon 的版本，经过了苹果公证。\n\n升级后不用重建索引。\n"
+   }
+  ]
+ },
+ "suckmydisk": {
+  "version": "0.13.0",
+  "date": "2026-12-25",
+  "published_at": "2026-12-25T16:30:22Z",
+  "download_count": 1059,
+  "downloads": [
+   {
+    "version": "0.13.0",
+    "url": "https://github.com/kadaliao/suck-my-disk/releases/download/v0.13.0/SuckMyDisk-0.13.0.dmg",
+    "name": "SuckMyDisk-0.13.0.dmg",
+    "size": 6911049,
+    "sha256": "c6fc4dc7e641565da3d4d4dc99874f35daf82c9e788f0145ef5c922aef557a33",
+    "date": "2026-12-25"
+   },
+   {
+    "version": "0.13.0",
+    "url": "https://github.com/kadaliao/suck-my-disk/releases/download/v0.13.0/smd-0.13.0-macos.zip",
+    "name": "smd-0.13.0-macos.zip",
+    "size": 1475919,
+    "sha256": "e5d1bd81c8213a1281077d191970414c3d3d23eb5c330cfad39c07a77bf21244",
+    "date": "2026-12-25"
+   }
+  ],
+  "notes": [
+   {
+    "version": "0.13.0",
+    "date": "2026-12-25",
+    "url": "https://github.com/kadaliao/suck-my-disk/releases/tag/v0.13.0",
+    "body": "**Install / 安装**\n\nDownload `SuckMyDisk-0.13.0.dmg`, open it, and drag SuckMyDisk into Applications.  \n下载 `SuckMyDisk-0.13.0.dmg`，打开后将 SuckMyDisk 拖入「应用程序」。\n\nRequires macOS 15 or later on Apple silicon or Intel. Signed with Developer ID and notarized by Apple. The index format changed, so the first launch after upgrading does one full scan.\n\n**Added**\n\n- **.NET build output and NuGet caches** ([#15](https://github.com/kadaliao/suck-my-disk/issues/15)). In Projects, `bin` and `obj` next to a `.csproj`, `.fsproj` or `.vbproj` are listed when the project is in a git repository, git ignores the folder and tracks nothing in it; `dotnet build` brings them back. In Dev caches, NuGet's global packages (`~/.nuget/packages`) and download cache are cleared with `dotnet nuget locals … --clear`, only when dotnet names the same folder the list shows; without dotnet installed the folder is deleted. The global packages are never preselected: every project needs them to build, and packages gone from a private feed can't be downloaded again.\n\n---\n\n需要 macOS 15 或更高版本，支持 Apple 芯片和 Intel。已用 Developer ID 签名并通过 Apple 公证。索引格式变了，所以升级后第一次启动会做一次全盘扫描。\n\n**新增**\n\n- **.NET 的编译输出和 NuGet 缓存**（[#15](https://github.com/kadaliao/suck-my-disk/issues/15)）。「项目」里会列出 `.csproj`、`.fsproj`、`.vbproj` 旁边的 `bin` 和 `obj`，条件是项目在 git 仓库里、git 忽略了这个文件夹、里面也没有 git 跟踪的文件；用 `dotnet build` 就能重新生成。「开发缓存」里会列出 NuGet 的全局包（`~/.nuget/packages`）和下载缓存，用 `dotnet nuget locals … --clear` 清，而且只在 dotnet 指出的目录和列出的一致时才清；没装 dotnet 就直接删文件夹。全局包永不预选：所有项目编译都要用它，私有源上已经下架的包也下载不回来。"
+   },
+   {
+    "version": "0.12.0",
+    "date": "2026-12-22",
+    "url": "https://github.com/kadaliao/suck-my-disk/releases/tag/v0.12.0",
+    "body": "**Install / 安装**\n\nDownload `SuckMyDisk-0.12.0.dmg`, open it, and drag SuckMyDisk into Applications.  \n下载 `SuckMyDisk-0.12.0.dmg`，打开后将 SuckMyDisk 拖入「应用程序」。\n\nRequires macOS 15 or later on Apple silicon or Intel. Signed with Developer ID and notarized by Apple. Upgrading from 0.11.1 keeps your existing index and needs no full scan.\n\n**Added**\n\n- **Dev caches show the space developer tools take up, for guidance only**: Gradle (`~/.gradle`), Maven (`~/.m2/repository`), each JDK in `/Library/Java/JavaVirtualMachines` and `~/Library/Java/JavaVirtualMachines`, each Android SDK component and each Android virtual device. Every item says how to clean it in that tool (SDK Manager, Device Manager, `brew uninstall --cask`…); none can be ticked or counts toward what can be freed. A folder moved elsewhere behind a symlink, such as an SDK on an external disk, is shown with where it points and no size. Guidance items now show their size in the app too, as `smd things` already did ([#13](https://github.com/kadaliao/suck-my-disk/issues/13)).\n\n---\n\n需要 macOS 15 或更高版本，支持 Apple 芯片和 Intel。已用 Developer ID 签名并通过 Apple 公证。从 0.11.1 升级会沿用现有索引，无需全盘重扫。\n\n**新增**\n\n- **「开发缓存」里能看到开发工具占了多少空间（只给指引）**：Gradle（`~/.gradle`）、Maven（`~/.m2/repository`）、`/Library/Java/JavaVirtualMachines` 和 `~/Library/Java/JavaVirtualMachines` 下的每个 JDK、Android SDK 的每个组件和每台 Android 虚拟设备。每一项都写明在对应工具里怎么清（SDK Manager、Device Manager、`brew uninstall --cask`……），不能勾选，也不算进能腾出的空间。用符号链接挪到别处的文件夹（比如放在外接盘上的 SDK）会写明指向哪里，不显示大小。只给指引的条目现在在 App 里也显示大小，和 `smd things` 一致（[#13](https://github.com/kadaliao/suck-my-disk/issues/13)）。"
+   },
+   {
+    "version": "0.11.1",
+    "date": "2026-12-15",
+    "url": "https://github.com/kadaliao/suck-my-disk/releases/tag/v0.11.1",
+    "body": "**Install / 安装**\n\nDownload `SuckMyDisk-0.11.1.dmg`, open it, and drag SuckMyDisk into Applications.  \n下载 `SuckMyDisk-0.11.1.dmg`，打开后将 SuckMyDisk 拖入「应用程序」。\n\nRequires macOS 15 or later on Apple silicon or Intel. Signed with Developer ID and notarized by Apple. Upgrading from 0.11.0 keeps your existing index and needs no full scan.\n\n**Fixed**\n\n- **The first scan no longer stops at permission dialogs.** Without Full Disk Access, macOS asked whether SuckMyDisk may access Apple Music, your photo library and files on a network volume, and the scan waited for an answer. Photo, music and TV libraries and network volumes are now left out until Full Disk Access is on, like Downloads and Documents already were. With Full Disk Access nothing changes.\n\n---\n\n需要 macOS 15 或更高版本，支持 Apple 芯片和 Intel。已用 Developer ID 签名并通过 Apple 公证。从 0.11.0 升级会沿用现有索引，无需全盘重扫。\n\n**修复**\n\n- **首次扫描不再被授权弹窗卡住。** 没开「完全磁盘访问」时，macOS 会询问是否允许 SuckMyDisk 访问 Apple Music、照片图库和网络卷上的文件，不回答扫描就一直停着。现在照片、音乐和视频的资料库以及网络卷会和「下载」「文稿」一样先跳过，等你开启完全磁盘访问后再计入。已经开启的不受影响。\n"
+   }
+  ]
+ }
+}

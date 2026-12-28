@@ -1,0 +1,52 @@
+name = "Open Agent Artifacts"
+group = "selfhost"
+repo = "open-agent-artifacts"
+website = "https://oaa.cclsp.top"
+formula = "open-agent-artifacts"
+license = "MIT"
+
+[tagline]
+en = "A shared library of work for a team and its AI agents"
+zh = "团队和 AI agent 共用的作品库"
+
+[description]
+en = "Agents publish dashboards, slides, sheets, docs and databases over MCP. People open, edit and comment on them in the browser, and the comments go back to the agents. It runs on your own server. Formerly Open Agent Docs."
+zh = "Agent 通过 MCP 发布看板、幻灯片、表格、文档和数据库，人在浏览器里打开、修改、评论，评论会送回给 agent。装在自己的服务器上。原名 Open Agent Docs。"
+
+[[features]]
+en = "A single program to install"
+zh = "只有一个程序，装上就行"
+[[features]]
+en = "Every publish is a version you can go back to"
+zh = "每次发布都是一个新版本，可以退回去"
+[[features]]
+en = "Several nodes can share one database"
+zh = "多个节点可以共用一个数据库"
+
+[[requires]]
+en = "macOS 11 or later, or Linux with glibc 2.34 or later"
+zh = "macOS 11 及以上，或 glibc 2.34 及以上的 Linux"
+[[requires]]
+en = "Windows through Docker or WSL2"
+zh = "Windows 上用 Docker 或 WSL2"
+
+[[downloads]]
+platform = "mac"
+arch = "arm64"
+file = "open-agent-artifacts-v{v}-aarch64-apple-darwin.tar.gz"
+[[downloads]]
+platform = "mac"
+arch = "x64"
+file = "open-agent-artifacts-v{v}-x86_64-apple-darwin.tar.gz"
+[[downloads]]
+platform = "linux"
+arch = "x64"
+file = "open-agent-artifacts-v{v}-x86_64-unknown-linux-gnu.tar.gz"
+[[downloads]]
+platform = "linux"
+arch = "arm64"
+file = "open-agent-artifacts-v{v}-aarch64-unknown-linux-gnu.tar.gz"
+
+[[shots]]
+file = "board.{lang}.webp"
+alt = { en = "A sales dashboard with a comment thread", zh = "一个销售看板，旁边是评论" }

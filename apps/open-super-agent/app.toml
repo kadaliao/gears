@@ -1,0 +1,56 @@
+name = "Open Super Agent"
+group = "selfhost"
+repo = "open-super-agent"
+website = "https://kadaliao.github.io/open-super-agent/"
+bundle_id = "com.kadaliao.opensuperagent"
+cask = "open-super-agent"
+license = "MIT"
+support = "https://kadaliao.github.io/apps/osa/support/"
+privacy = "https://kadaliao.github.io/apps/osa/privacy/"
+
+[tagline]
+en = "An AI teammate that is always on and has its own computer"
+zh = "常驻的 AI 队友，有一台自己的电脑"
+
+[description]
+en = "Hand it work and watch how far it got. Add a word in the middle of a task, answer when it stops to ask, or take over its computer. It runs on your machine and you choose the model."
+zh = "把事交出去，看得见做到哪了：任务做到一半能补一句，它会停下来问你，它的电脑你也能随时接手。跑在你自己的机器上，模型自选。"
+
+[[features]]
+en = "Reads PDF, Word, Excel and PowerPoint files in the chat"
+zh = "PDF、Word、Excel、PPT 发给它就能直接读"
+[[features]]
+en = "Reachable from Feishu, DingTalk, WeCom and Telegram"
+zh = "飞书、钉钉、企业微信、Telegram 里都能找它"
+[[features]]
+en = "A board that follows every request"
+zh = "需求看板跟进每件事"
+[[features]]
+en = "The Mac app needs no Docker; for a server there is Docker Compose"
+zh = "Mac 版不用装 Docker；放服务器上用 Docker Compose"
+
+[[requires]]
+en = "macOS 12 or later, Apple silicon or Intel"
+zh = "macOS 12 及以上，Apple 芯片或 Intel"
+[[requires]]
+en = "8 GB of memory, 16 GB recommended"
+zh = "8 GB 内存，建议 16 GB"
+[[requires]]
+en = "An API key for a model, or a model on your own machine"
+zh = "一个模型的 API key，或者本机跑的模型"
+
+[[downloads]]
+platform = "mac"
+arch = "arm64"
+file = "OpenSuperAgent-{v}-arm64.dmg"
+[[downloads]]
+platform = "mac"
+arch = "x64"
+file = "OpenSuperAgent-{v}-x64.dmg"
+
+[[shots]]
+file = "mac.webp"
+alt = { en = "A bot asking for approval, with its computer on the right", zh = "Bot 停下来请求确认，右边是它的电脑" }
+[[shots]]
+file = "board.webp"
+alt = { en = "The request board", zh = "需求看板" }

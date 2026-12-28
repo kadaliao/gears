@@ -1,0 +1,55 @@
+name = "SuckMyDisk"
+group = "daily"
+repo = "suck-my-disk"
+bundle_id = "com.kadaliao.SuckMyDisk"
+cask = "suck-my-disk"
+formula = "smd"
+license = "MIT"
+
+[tagline]
+en = "Shows what fills your disk, and what is safe to delete"
+zh = "看清磁盘被谁占了，哪些能放心删"
+
+[description]
+en = "It recognizes projects, render frames, dev caches, local models, large files and browser data, then tells you what can safely go, how much space you will really get back and how to recover it."
+zh = "认得出项目、渲染帧、开发缓存、本地模型、大文件和浏览器数据，告诉你哪些能放心删、删了实际能腾出多少、怎么找回来。"
+
+[[features]]
+en = "Never touches iCloud or .git"
+zh = "iCloud、.git 永远不碰"
+[[features]]
+en = "Uninstalls apps, or clears just their caches"
+zh = "能卸载应用，也能只清它的缓存"
+[[features]]
+en = "Shows what grew from one day to the next"
+zh = "看得到每天多了什么"
+[[features]]
+en = "Nothing about your disk leaves the Mac"
+zh = "磁盘信息只留在本机，不上传"
+[[features]]
+en = "Includes smd, the same scan for the terminal and for scripts"
+zh = "自带命令行 smd，终端和脚本里也能用"
+
+[[requires]]
+en = "macOS 15 or later"
+zh = "macOS 15 及以上"
+[[requires]]
+en = "Apple silicon or Intel"
+zh = "Apple 芯片或 Intel"
+
+[[downloads]]
+platform = "mac"
+arch = "universal"
+file = "SuckMyDisk-{v}.dmg"
+[[downloads]]
+platform = "mac"
+arch = "universal"
+file = "smd-{v}-macos.zip"
+label = { en = "Command line only", zh = "只要命令行" }
+
+[[shots]]
+file = "disk.{lang}.webp"
+alt = { en = "The whole disk as a treemap", zh = "整块磁盘的方块图" }
+[[shots]]
+file = "overview.{lang}.webp"
+alt = { en = "Overview: free space and how much can be reclaimed", zh = "概览：剩余空间，以及能腾出多少" }

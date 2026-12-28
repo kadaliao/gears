@@ -1,0 +1,45 @@
+name = "Sessift"
+group = "agents"
+repo = "sessift"
+bundle_id = "com.kadaliao.sessift"
+cask = "sessift-gui"
+formula = "sessift"
+
+[tagline]
+en = "Search your past AI coding sessions, on every machine at once"
+zh = "一次搜遍所有机器上的 AI 编程会话"
+
+[description]
+en = "Search, read and resume sessions from this machine and your others. Nothing is synced: each search runs on the other machine over SSH and only the results come back."
+zh = "搜索、阅读、恢复本机和其他机器上的会话。数据不同步，查询时用 SSH 到对方机器上现场查，只把结果传回来。"
+
+[[features]]
+en = "Reads 17 tools, including Claude Code, Codex, Gemini CLI and Cursor CLI"
+zh = "认得 17 种工具，包括 Claude Code、Codex、Gemini CLI、Cursor CLI"
+[[features]]
+en = "The app folds tool calls to one line and shows images"
+zh = "桌面版把工具调用折叠成一行，图片直接显示"
+[[features]]
+en = "Or stay in the terminal with the sessift command"
+zh = "也可以只用终端里的 sessift 命令"
+
+[[requires]]
+en = "macOS 11 or later"
+zh = "macOS 11 及以上"
+[[requires]]
+en = "Apple silicon only"
+zh = "只支持 Apple 芯片"
+
+[[downloads]]
+platform = "mac"
+arch = "arm64"
+file = "Sessift-{v}.dmg"
+[[downloads]]
+platform = "mac"
+arch = "arm64"
+file = "sessift-v{v}-aarch64-apple-darwin.tar.gz"
+label = { en = "Command line only", zh = "只要命令行" }
+
+[[shots]]
+file = "app.webp"
+alt = { en = "A long session open in the app, with search on the left", zh = "桌面版里打开的一个长会话，左侧是搜索" }

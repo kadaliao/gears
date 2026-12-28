@@ -1,0 +1,119 @@
+# 页面上的固定文字。app 自己的介绍在 apps/<id>/app.toml。
+
+[en]
+title = "Gears: apps and tools by Kada Liao"
+headline = "Every tool I make, in one place"
+intro = "{n} apps and command-line tools by Kada Liao, free to download."
+hint = "Drag a gear. The more an app has been downloaded, the bigger its gear."
+train_label = "All apps, as a set of meshed gears"
+other_lang = "中文"
+home = "All apps"
+latest = "Latest releases"
+download_for = "Download for {platform}"
+also = "Also for {platforms}"
+other_arch = "Or: {arch}"
+or_brew = "Or install with Homebrew:"
+with_brew = "Install with Homebrew:"
+cli_only = "Command line only:"
+copy_it = "Copy"
+copied = "Copied"
+requires = "What you need"
+good_to_know = "Good to know"
+downloads = "All downloads"
+file = "File"
+size = "Size"
+checksum = "SHA-256"
+copy_checksum = "Copy checksum"
+whats_new = "What's new"
+notes_other_lang = "These notes are in Chinese."
+all_releases = "All releases on GitHub"
+source = "Source code"
+website = "Website"
+support = "Support"
+privacy = "Privacy"
+issues = "Report a problem"
+license = "License: {license}"
+siblings = "{name} and the other apps in its group"
+brew_footer = "Everything here is on Homebrew too. Add the tap once, then install by name:"
+about = "About Kada Liao"
+not_found = "There is no page at this address."
+not_found_action = "See all apps"
+
+[zh]
+title = "Gears：Kada Liao 做的应用和工具"
+headline = "我做的工具，都在这儿"
+intro = "{n} 个应用和命令行工具，都可以免费下载。"
+hint = "拖一下齿轮试试。下载次数越多，齿轮越大。"
+train_label = "全部应用，排成一组咬合的齿轮"
+other_lang = "English"
+home = "全部应用"
+latest = "最近更新"
+download_for = "下载 {platform} 版"
+also = "也有 {platforms} 版"
+other_arch = "或者：{arch}"
+or_brew = "或者用 Homebrew 安装："
+with_brew = "用 Homebrew 安装："
+cli_only = "只要命令行："
+copy_it = "复制"
+copied = "已复制"
+requires = "系统要求"
+good_to_know = "使用前请知道"
+downloads = "全部下载"
+file = "文件"
+size = "大小"
+checksum = "SHA-256"
+copy_checksum = "复制校验值"
+whats_new = "更新内容"
+notes_other_lang = "这几版的说明只有英文。"
+all_releases = "GitHub 上的全部版本"
+source = "源代码"
+website = "官网"
+support = "使用帮助"
+privacy = "隐私说明"
+issues = "反馈问题"
+license = "许可证：{license}"
+siblings = "{name} 和同组的其他应用"
+brew_footer = "这里的东西在 Homebrew 里也都有。先加一次 tap，之后按名字装："
+about = "关于 Kada Liao"
+not_found = "这个地址没有页面。"
+not_found_action = "看全部应用"
+
+[groups.daily]
+en = "Every day"
+zh = "每天用"
+[groups.desktop]
+en = "Fun for the desktop"
+zh = "桌面上的乐子"
+[groups.agents]
+en = "For people who build with AI"
+zh = "和 AI 一起写代码"
+[groups.selfhost]
+en = "Run it yourself"
+zh = "自己部署"
+
+[platforms.mac]
+en = "Mac"
+zh = "Mac"
+[platforms.windows]
+en = "Windows"
+zh = "Windows"
+[platforms.linux]
+en = "Linux"
+zh = "Linux"
+[platforms.android]
+en = "Android"
+zh = "Android"
+
+[arch.mac]
+universal = { en = "Apple silicon and Intel", zh = "Apple 芯片和 Intel 通用" }
+arm64 = { en = "Apple silicon", zh = "Apple 芯片" }
+x64 = { en = "Intel", zh = "Intel" }
+[arch.windows]
+x64 = { en = "64-bit", zh = "64 位" }
+[arch.linux]
+x64 = { en = "x86-64", zh = "x86-64" }
+arm64 = { en = "ARM64", zh = "ARM64" }
+[arch.android]
+arm64 = { en = "64-bit, most phones", zh = "64 位，大多数手机" }
+arm32 = { en = "32-bit, older phones", zh = "32 位，老手机" }
+any = { en = "Phones and tablets", zh = "手机和平板" }

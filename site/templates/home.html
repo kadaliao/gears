@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% import "ui.html" as ui with context %}
+{% block early %}
+{% if lang == 'en' %}
+<script>
+// 没选过语言时跟随浏览器；选过就按上次的来（和主页共用同一个记录）
+try{var l=localStorage.getItem('kada:lang')||(/^zh/i.test(navigator.language)?'zh':'en');if(l==='zh')location.replace('zh/'+location.hash)}catch(e){}
+</script>
+{% endif %}
+{% endblock %}
+{% block body %}
+<header class="field">
+  {{ ui.bar(false) }}
+  <div class="wrap opening">
+    <h1>{{ t.headline }}</h1>
+    <p class="plate" data-plate><b>{{ t.intro.format(n=count) }}</b><span>{{ t.hint }}</span></p>
+  </div>
+  <div class="bed">
+    {% macro to(a) %}{{ a.id }}/{% endmacro %}
+    {{ ui.train(trains.wide, 'wide', t.train_label, name, to) }}
+    {{ ui.train(trains.tall, 'tall', t.train_label, name, to) }}
+  </div>
+</header>
+<main class="wrap">
+  {% for id, items in groups %}
+  <section class="group">
+    <h2>{{ S.groups[id][lang] }}</h2>
+    <ul class="shelf">
+      {% for a in items %}
+      <li><a href="{{ a.id }}/">
+        <img src="{{ root }}assets/{{ a.id }}/icon.webp" alt="" width="72" height="72" loading="lazy">
+        <span class="what"><b>{{ name(a) }}</b><span>{{ a.tagline[lang] }}</span></span>
+        <span class="runs">{% for p in a.downloads | map(attribute='platform') | unique %}{{ S.platforms[p][lang] }}{{ '' if loop.last else (', ' if lang == 'en' else '、') }}{% endfor %}</span>
+      </a></li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endfor %}
+  <section class="group">
+    <h2>{{ t.latest }}</h2>
+    <ul class="log">
+      {% for a in latest %}
+      <li><a href="{{ a.id }}/#new"><time datetime="{{ a.release.date }}">{{ a.release.date | date(lang, false) }}</time><b>{{ name(a) }}</b><span>{{ a.release.version }}</span></a></li>
+      {% endfor %}
+    </ul>
+  </section>
+</main>
+{% endblock %}

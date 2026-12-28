@@ -1,0 +1,43 @@
+name = "Notchfax"
+group = "desktop"
+repo = "notchfax"
+bundle_id = "com.kadaliao.notchfax"
+cask = "notchfax"
+license = "MIT"
+
+[tagline]
+en = "A tiny printer that lives in the notch"
+zh = "住在刘海里的小打印机"
+
+[description]
+en = "Paper rolls out of the top of the screen. You can shake it, tear it off sideways, or drag it out to save it as an image."
+zh = "纸从屏幕顶部正中吐出来，可以抓着晃、横着撕，也可以拖出去存成图片。"
+
+[[features]]
+en = "Prints photos taken on this day in past years"
+zh = "印那年今日的照片"
+[[features]]
+en = "Photo-booth strips from the camera"
+zh = "用摄像头拍大头贴"
+[[features]]
+en = "Anonymous faxes to and from strangers"
+zh = "和陌生人互发匿名传真"
+[[features]]
+en = "notchfax print turns terminal output into a receipt"
+zh = "notchfax print 把终端输出印成小票"
+
+[[requires]]
+en = "macOS 14 or later"
+zh = "macOS 14 及以上"
+[[requires]]
+en = "Apple silicon or Intel"
+zh = "Apple 芯片或 Intel"
+
+[[downloads]]
+platform = "mac"
+arch = "universal"
+file = "Notchfax-{v}.dmg"
+
+[[shots]]
+file = "receipt.webp"
+alt = { en = "A receipt for a coding session hanging from the notch", zh = "从刘海里吐出来的一张编程会话小票" }

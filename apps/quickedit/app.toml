@@ -1,0 +1,46 @@
+name = "QuickEdit"
+group = "daily"
+repo = "quickedit"
+bundle_id = "com.kadaliao.quickedit"
+cask = "quickedit"
+license = "MIT"
+
+[tagline]
+en = "A small, fast text editor for a quick look or a quick change"
+zh = "又小又快的编辑器，打开就用，用完就走"
+
+[description]
+en = "For reading code, changing a config, reading Markdown or scanning a log. It draws on the GPU: a Go file of 108,000 lines opens in half a second from cold, or in 68 ms when a window is already open."
+zh = "看代码、改配置、读 Markdown、翻日志。界面用 GPU 绘制：打开 10.8 万行的 Go 文件，冷启动 0.5 秒，已经开着窗口时 68 毫秒。"
+
+[[features]]
+en = "Markdown source and preview side by side"
+zh = "Markdown 源码和预览并排"
+[[features]]
+en = "Recognizes Markdown pasted into a new document"
+zh = "往新文档里粘贴 Markdown，会自动认出来"
+[[features]]
+en = "File tree, printing and PDF export"
+zh = "文件树、打印、导出 PDF"
+[[features]]
+en = "Installs with a qe command for the terminal when you use Homebrew"
+zh = "用 Homebrew 安装会同时装好 qe 命令"
+
+[[requires]]
+en = "macOS 13 or later"
+zh = "macOS 13 及以上"
+[[requires]]
+en = "Apple silicon only"
+zh = "只支持 Apple 芯片"
+
+[[downloads]]
+platform = "mac"
+arch = "arm64"
+file = "quickedit-{v}-arm64.dmg"
+
+[[shots]]
+file = "markdown.webp"
+alt = { en = "Markdown source on the left, the rendered page on the right", zh = "左边是 Markdown 源码，右边是渲染结果" }
+[[shots]]
+file = "code.webp"
+alt = { en = "A code file with the file tree open", zh = "打开着文件树的代码文件" }
