@@ -79,6 +79,30 @@
    }
   ]
  },
+ "gears": {
+  "version": "0.1.0",
+  "date": "2026-12-28",
+  "published_at": "2026-12-28T15:21:35Z",
+  "download_count": 0,
+  "downloads": [
+   {
+    "version": "0.1.0",
+    "url": "https://github.com/kadaliao/gears/releases/download/v0.1.0/Gears-0.1.0.dmg",
+    "name": "Gears-0.1.0.dmg",
+    "size": 1559103,
+    "sha256": "fec4c20e066fdf5ca8e42b5dcd592fa0eba0d10a84becfee3833e6871ceaa361",
+    "date": "2026-12-28"
+   }
+  ],
+  "notes": [
+   {
+    "version": "0.1.0",
+    "date": "2026-12-28",
+    "url": "https://github.com/kadaliao/gears/releases/tag/v0.1.0",
+    "body": "**Install / 安装**\n\nDownload `Gears-0.1.0.dmg`, open it, and drag Gears into Applications.  \n下载 `Gears-0.1.0.dmg`，打开后将 Gears 拖入「应用程序」。\n\nRequires macOS 14 or later on Apple silicon or Intel. Signed with Developer ID and notarized by Apple.\n\nThe first version of Gears for Mac: every app from the [Gears store](https://kadaliao.github.io/gears/) in one window.\n\n- **Install and update** any of the Mac apps, one at a time or all at once. Each download is checked against its SHA-256, the developer's signature and Apple's notarization before it replaces anything. An app that is running is asked to quit first, and reopened afterwards. If it won't quit, it is left as it was.\n- **Uninstall** moves the app to the Trash and keeps its settings and data. If Homebrew installed it, Homebrew's record goes too, so `brew upgrade` won't bring it back.\n- **Command-line tools** show the version you have and the `brew` command to copy. Homebrew still installs them.\n- Gears updates itself the same way.\n- In English and Chinese, light and dark.\n\n---\n\n需要 macOS 14 或更高版本，支持 Apple 芯片和 Intel。已用 Developer ID 签名并通过 Apple 公证。\n\nGears Mac 客户端的第一版：[Gears 商店](https://kadaliao.github.io/gears/zh/)里的应用，都在一个窗口里。\n\n- **安装和更新**：可以一个一个来，也可以一次全部更新。每个下载都先核对 SHA-256、开发者签名和 Apple 公证，再替换旧版。正在运行的应用会先请它退出，换好后重新打开；它不肯退出就原样不动。\n- **卸载**：移到废纸篓，设置和数据留着。用 Homebrew 装的会顺带清掉 Homebrew 的记录，`brew upgrade` 不会再把它装回来。\n- **命令行工具**：显示装了哪一版，并给出可以拷贝的 `brew` 命令，仍由 Homebrew 安装。\n- Gears 用同样的办法更新自己。\n- 支持中文和英文、浅色和深色。\n"
+   }
+  ]
+ },
  "islander": {
   "version": "0.5.2",
   "date": "2026-12-28",
