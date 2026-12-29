@@ -3,7 +3,7 @@
   "version": "0.9.1",
   "date": "2026-12-15",
   "published_at": "2026-12-15T03:43:20Z",
-  "download_count": 233,
+  "download_count": 236,
   "downloads": [
    {
     "version": "0.9.1",
@@ -83,7 +83,7 @@
   "version": "0.1.0",
   "date": "2026-12-28",
   "published_at": "2026-12-28T15:21:35Z",
-  "download_count": 0,
+  "download_count": 4,
   "downloads": [
    {
     "version": "0.1.0",
@@ -104,21 +104,27 @@
   ]
  },
  "islander": {
-  "version": "0.5.2",
-  "date": "2026-12-28",
-  "published_at": "2026-12-28T14:57:43Z",
-  "download_count": 426,
+  "version": "0.5.3",
+  "date": "2026-12-29",
+  "published_at": "2026-12-29T03:19:21Z",
+  "download_count": 441,
   "downloads": [
    {
-    "version": "0.5.2",
-    "url": "https://github.com/kadaliao/islander/releases/download/v0.5.2/Islander-0.5.2.dmg",
-    "name": "Islander-0.5.2.dmg",
-    "size": 4935350,
-    "sha256": "ff9058cf59fc26a6a95d34c2458c8f5fe36284c63aeb46e4eb3f345726a71c14",
-    "date": "2026-12-28"
+    "version": "0.5.3",
+    "url": "https://github.com/kadaliao/islander/releases/download/v0.5.3/Islander-0.5.3.dmg",
+    "name": "Islander-0.5.3.dmg",
+    "size": 4940572,
+    "sha256": "3eda2fb77227d81e9a6e204809cf5a87a2064db82023251850d287abdd4a2f81",
+    "date": "2026-12-29"
    }
   ],
   "notes": [
+   {
+    "version": "0.5.3",
+    "date": "2026-12-29",
+    "url": "https://github.com/kadaliao/islander/releases/tag/v0.5.3",
+    "body": "**Install / 安装:** download `Islander-0.5.3.dmg`, open it, and drag Islander into Applications. / 下载 `Islander-0.5.3.dmg`，打开后把岛民拖进「应用程序」。\n\n**Homebrew:** `brew install --cask kadaliao/tap/islander` (upgrade: `brew upgrade --cask islander`)\n\nRequires macOS 14 or later. Signed with a Developer ID and notarized. The interface is in Simplified Chinese. Islander 0.2.0 and later install this update by themselves.\n\n**Fixed on macOS 27, on displays without a notch**\n\n- **The system's `«` button and status pills** (screen sharing and similar) **sat to the left of the island, far from your other icons.** They now sit on the right, with the icons that stay in the menu bar.\n- **After the display changed** (for example when a remote session switched to a virtual display), they could move even further left, next to the app's menus.\n- **When an app had just opened, or a system alert was in front,** Islander measured the wrong menus and could put them in the wrong place.\n\nNothing changes on macOS 26 and earlier.\n\n**Known issues**\n\n- When the app in front has very short menus (ending within about 310 points of the left edge on a 1920-point-wide display), `«` and the pills still sit left of the island. macOS limits how much space Islander can fill.\n- After you switch apps they can take about a second to move into place.\n- On macOS 27, Neat Download Manager doesn't respond to clicks on the island.\n- The other known issues listed for 0.5.1 still apply.\n\n**How this was tested**\n\n- On macOS 27.3, on a Mac mini with one 1920-point-wide display, with Chrome, Music, Finder, Herdr and SuckMyDisk in front. Hidden icons stayed hidden in all of them.\n- Not tested: the display change fix, and Macs with a notch on macOS 27. Clicks on the island were not tested again; nothing about them changed since 0.5.1.\n\n---\n\n需要 macOS 14 或更新。已用 Developer ID 签名并公证。界面是简体中文。岛民 0.2.0 及之后的版本会自己装上这个更新。\n\n**修复（macOS 27，没有刘海的屏幕）**\n\n- **系统的 `«` 按钮和提示胶囊**（屏幕共享之类）**挂在岛的左边，离其他图标很远。** 现在放在右边，和留在菜单栏上的图标排在一起。\n- **换显示器以后**（比如远程连接换成了虚拟屏），它们可能跑到更左边，挨着 App 的菜单。\n- **App 刚打开，或者前台是系统弹窗时**，岛民量错了菜单的长度，可能把它们放错位置。\n\nmacOS 26 及更早的系统上没有变化。\n\n**已知问题**\n\n- 前台 App 的菜单很短时（1920 点宽的屏幕上，菜单不超过约 310 点），`«` 和胶囊仍然在岛左边。macOS 限制了岛民能占的宽度。\n- 切换 App 以后，它们可能要过一秒左右才移到位。\n- 在 macOS 27 上，点岛上的 Neat Download Manager 没有反应。\n- 0.5.1 列出的其他已知问题仍然存在。\n\n**测试情况**\n\n- macOS 27.3，Mac mini 接一块 1920 点宽的屏幕，前台分别是 Chrome、音乐、访达、Herdr 和 SuckMyDisk。藏起来的图标都没有漏出来。\n- 没有测试：换显示器的修复，以及 macOS 27 上带刘海的 Mac。这一版也没有重新测岛上的点击，这部分从 0.5.1 起没有改动。\n"
+   },
    {
     "version": "0.5.2",
     "date": "2026-12-28",
@@ -130,12 +136,6 @@
     "date": "2026-12-28",
     "url": "https://github.com/kadaliao/islander/releases/tag/v0.5.1",
     "body": "**Install / 安装:** download `Islander-0.5.1.dmg`, open it, and drag Islander into Applications. / 下载 `Islander-0.5.1.dmg`，打开后把岛民拖进「应用程序」。\n\n**Homebrew:** `brew install --cask kadaliao/tap/islander` (upgrade: `brew upgrade --cask islander`)\n\nRequires macOS 14 or later. This release was tested on macOS 26.7 and 27.3. Signed with a Developer ID and notarized. The interface is in Simplified Chinese. Islander 0.2.0 and later install this update by themselves.\n\n**Fixed on macOS 26**\n\n- **Right-clicking an icon on the island did nothing, or only flickered.** Its menu now opens on the island. This affected apps whose menu Islander can't read ahead of time, such as Neat Download Manager and pap.er.\n- **Apps without a right-click menu** (many show a small window instead, such as SuckMyDisk) now open that window when you right-click them. After two right-clicks Islander remembers this and opens the window right away.\n- **Two displays:** an app's window or menu could open on the other display, or off screen. It now opens on the display whose island you clicked.\n- **Command stayed \"pressed\" after Islander moved an icon.** Esc could stop closing menus, and clicks could act as ⌘-clicks, until you next pressed a modifier key.\n- **Moving icons in Menu Bar Layout:** an icon could land one place off, or get stuck under the notch.\n\n**Known issues**\n\n- The first right-click after an app starts can take 1 to 5 seconds, and the pointer may jump away for a second or two. Later ones are quick.\n- On a Mac with a notch, if the icons that stay in the menu bar already reach the notch, a right-click on some island icons still acts as a left-click.\n- A menu-bar-only app that has just started can take up to a minute to appear on the island.\n- On macOS 27, Neat Download Manager doesn't respond to clicks on the island. This was already so in 0.5.0.\n\n**How this was tested**\n\n- On macOS 26.7, on a MacBook Pro with a notch and an iPad as a second display: all 15 icons on the notched display's island and a few of them on the iPad's, with the pointer on the island. WeChat and QQ were not tested with this version.\n- On macOS 27.3, on a Mac mini: right-clicks on eight icons. The fixes above are for macOS 26, and nothing got worse on 27 in this check.\n\n---\n\n需要 macOS 14 或更新。这一版在 macOS 26.7 和 27.3 上测试过。已用 Developer ID 签名并公证。界面是简体中文。岛民 0.2.0 及之后的版本会自己装上这个更新。\n\n**修复（macOS 26）**\n\n- **右键岛上的图标没反应，或者只闪一下。** 现在菜单会在岛上弹出来。受影响的是岛民没法提前读到菜单的 App，比如 Neat Download Manager、pap.er。\n- **没有右键菜单的 App**（很多是弹一个小窗口，比如 SuckMyDisk），现在右键会打开它的窗口。右键过两次以后岛民就记住了，之后马上打开。\n- **接了两块屏幕时**，App 的窗口或菜单可能开在另一块屏幕上，甚至开到屏幕外。现在点哪块屏幕的岛，就开在哪块屏幕上。\n- **岛民移动图标以后，⌘ 一直处于「按着」的状态。** 在你下次按修饰键之前，Esc 可能关不掉菜单，点击也可能变成 ⌘ 点击。\n- **在菜单栏布局里移动图标**，可能会错一格，或者卡在刘海底下。\n\n**已知问题**\n\n- App 启动后第一次右键它，可能要等 1 到 5 秒，光标也可能跳开一两秒。之后就快了。\n- 有刘海的 Mac 上，如果留在菜单栏上的图标已经排到刘海边上，右键岛上的某些图标仍然等于左键。\n- 刚启动的纯菜单栏 App，最多要一分钟才出现在岛上。\n- 在 macOS 27 上，点岛上的 Neat Download Manager 没有反应。0.5.0 就是这样。\n\n**测试情况**\n\n- macOS 26.7，带刘海的 MacBook Pro 接 iPad 当第二块屏幕：刘海屏的岛上 15 个图标全部测过，iPad 的岛上测了其中几个，都是光标放在岛上点的。微信和 QQ 没有用这一版测过。\n- macOS 27.3，Mac mini：右键了 8 个图标。上面的修复针对 macOS 26，这次检查里 27 上没有变差的地方。\n"
-   },
-   {
-    "version": "0.5.0",
-    "date": "2026-12-28",
-    "url": "https://github.com/kadaliao/islander/releases/tag/v0.5.0",
-    "body": "**Install / 安装:** download `Islander-0.5.0.dmg`, open it, and drag Islander into Applications. / 下载 `Islander-0.5.0.dmg`，打开后把岛民拖进「应用程序」。\n\n**Homebrew:** `brew install --cask kadaliao/tap/islander` (upgrade: `brew upgrade --cask islander`)\n\nRequires macOS 14 or later. This release was tested on macOS 27.3 (a Mac mini without a notch). Signed with a Developer ID and notarized. The interface is in Simplified Chinese. Islander 0.2.0 and later install this update by themselves.\n\n**What's new**\n\nIslander now puts things on the island by itself, without another app having to send them. Each one has its own switch in Settings › 实时活动.\n\n- **Download progress.** A file that Safari or Chrome is downloading to your Downloads folder shows on the island with its size, speed and time left. When it finishes, the island says so, and a click shows the file in Finder. Downloads that finish together make one notice. Downloads that take about a second don't show at all. On by default.\n- **Headphones and speakers.** When Bluetooth headphones or a Bluetooth speaker connect, the island shows their name. On by default.\n- **Now playing.** The track playing in Music or Spotify, with buttons to pause and to skip. On by default.\n- **Microphone and camera in use.** Which app is using the microphone and for how long, and whether a camera is on. Off by default, because macOS already shows this in the menu bar.\n- **Upcoming events.** Ten minutes before an event in your calendar starts, the island shows a countdown, and it opens again when the event starts. If the event has a meeting link (Zoom, Google Meet, Teams, Webex, Tencent Meeting, Feishu, DingTalk, FaceTime), the card has a 加入 button. Off by default. macOS asks whether Islander may read your calendar when you turn it on.\n\nThe charging banner from 0.3.0 is in the same list and keeps the setting you had.\n\n**Performance**\n\nNone of these checks on a schedule. Each one waits for macOS to report a change. With all of them on and nothing happening, Islander used about 0.02 seconds of CPU time in 10 seconds on a Mac mini.\n\n**Other changes**\n\n- A card or banner that links to a file that has since been moved or renamed now opens the folder the file was in. It used to do nothing.\n\n**Good to know**\n\n- Download progress covers the Downloads folder only. If your browser saves somewhere else, Islander doesn't see it.\n- While Chrome is downloading, the card can say 正在下载 without the file name, because Chrome gives the unfinished file a placeholder name. The finished notice has the real name.\n- The pause and skip buttons press the Mac's media keys, so they control whichever player macOS treats as the current one.\n- For the camera, macOS doesn't say which app is using it. The card names apps for the microphone only.\n- Islander reads the calendar events of the next 24 hours on this Mac and sends them nowhere. All-day events, cancelled events and invitations you declined are skipped.\n- If you answered \"Don't Allow\" to the calendar question, Settings › 实时活动 shows a button that takes you to the right page of System Settings.\n\n**How this was tested**\n\n- Download progress was tested with real downloads in Safari and Chrome, including a Downloads folder that is a link to another disk and a download that broke off before the end. Cancelling was tested with a simulated download.\n- The other four were tested with simulated events only: no real Bluetooth or wired headphones, no real playback in Music or Spotify (so the pause and skip buttons were not pressed against a real player), no real recording or camera, and no real calendar. The system's calendar permission prompt and the \"Don't Allow\" path were tested for real. If one of these doesn't work on your Mac, please open an issue.\n\n**Known issues**\n\n- Wired headphones are reported on a Mac with Apple silicon only. Plugging headphones into an Intel Mac shows nothing.\n- System notifications from other apps don't appear on the island. macOS has no public way for an app to read them.\n\n---\n\n需要 macOS 14 或更新。这一版在 macOS 27.3（没有刘海的 Mac mini）上测试过。已用 Developer ID 签名并公证。界面是简体中文。岛民 0.2.0 及之后的版本会自己装上这个更新。\n\n**更新内容**\n\n岛民现在自己会往岛上放东西，不用别的 App 来发。每一种在「设置 › 实时活动」里有自己的开关。\n\n- **下载进度。** Safari、Chrome 正在往「下载」文件夹下的文件会挂在岛上，带大小、速度和剩余时间。下完时岛提示一下，点一下在访达里找到它。几个文件一起下完只提示一次。一秒左右就下完的不显示。默认打开。\n- **耳机、音箱连上。** 蓝牙耳机、蓝牙音箱连上时，岛报一下名字。默认打开。\n- **正在播放。** Music 和 Spotify 正在放的歌，带暂停和下一首按钮。默认打开。\n- **麦克风、摄像头使用中。** 哪个 App 在用麦克风、用了多久，摄像头有没有开着。默认关闭，因为系统自己也会在菜单栏提示。\n- **日程开始前提醒。** 日历里的日程开始前 10 分钟，岛上挂出倒计时，到点再弹一次。日程里有会议链接的（Zoom、Google Meet、Teams、Webex、腾讯会议、飞书、钉钉、FaceTime），卡片上带「加入」按钮。默认关闭，打开时系统会问是否允许岛民读取日历。\n\n0.3.0 的充电提示也在这个列表里，原来的设置保留。\n\n**性能**\n\n这些都不定时去查，都是等系统来通知。在 Mac mini 上实测，全部打开、什么都没发生时，岛民 10 秒里用了大约 0.02 秒 CPU。\n\n**其他改动**\n\n- 卡片或横幅上的链接指向的文件如果已经被挪走或改名，现在会打开它原来所在的文件夹。以前点了没反应。\n\n**需要知道的**\n\n- 下载进度只看「下载」文件夹。浏览器存到别处的文件，岛民看不到。\n- Chrome 下载中的卡片可能只写「正在下载」、没有文件名，因为 Chrome 给没下完的文件用的是占位名。下完的提示里是真名。\n- 暂停和下一首按的是键盘上的媒体键，所以控制的是系统当前认定的那个播放器。\n- 摄像头是哪个 App 在用，系统不提供。卡片上只有麦克风会写 App 的名字。\n- 岛民只在本机读取未来 24 小时的日程，不会发到任何地方。全天日程、已取消的日程和你拒绝的邀请不显示。\n- 如果在系统询问时点了「不允许」，「设置 › 实时活动」里会出现一个按钮，直接打开系统设置里对应的那一页。\n\n**测试情况**\n\n- 下载进度用 Safari 和 Chrome 的真实下载测过，包括「下载」文件夹是指向另一块硬盘的链接、下载中途断掉这两种情况。中途取消是用模拟的下载测的。\n- 另外四种只用模拟的事件测过：没有连真的蓝牙耳机或插线耳机，没有在 Music 或 Spotify 里真的放歌（所以暂停和下一首按钮没有对着真的播放器按过），没有真的录音或开摄像头，也没有读过真实的日历。系统的日历授权询问和点「不允许」之后的情况是真实测过的。哪一种在你的 Mac 上不工作，请提 issue。\n\n**已知问题**\n\n- 插线耳机只在 Apple 芯片的 Mac 上有提示。Intel 的 Mac 插上耳机没有反应。\n- 其他 App 的系统通知不会出现在岛上。macOS 没有公开的办法让一个 App 读到它们。\n"
    }
   ]
  },
@@ -143,7 +143,7 @@
   "version": "0.5.0",
   "date": "2026-12-27",
   "published_at": "2026-12-27T05:49:01Z",
-  "download_count": 71,
+  "download_count": 75,
   "downloads": [
    {
     "version": "0.5.0",
@@ -187,7 +187,7 @@
   "version": "0.6.1",
   "date": "2026-12-14",
   "published_at": "2026-12-14T18:22:43Z",
-  "download_count": 47,
+  "download_count": 48,
   "downloads": [
    {
     "version": "0.6.1",
@@ -343,7 +343,7 @@
   "version": "0.31.0",
   "date": "2026-12-22",
   "published_at": "2026-12-22T11:24:01Z",
-  "download_count": 421,
+  "download_count": 423,
   "downloads": [
    {
     "version": "0.31.0",
@@ -384,77 +384,83 @@
   ]
  },
  "opentodo": {
-  "version": "0.12.0",
-  "date": "2026-12-27",
-  "published_at": "2026-12-27T17:13:10Z",
-  "download_count": 1356,
+  "version": "0.13.0",
+  "date": "2026-12-29",
+  "published_at": "2026-12-29T05:08:48Z",
+  "download_count": 1426,
   "downloads": [
    {
-    "version": "0.12.0",
-    "url": "https://github.com/kadaliao/opentodo/releases/download/v0.12.0/OpenTodo-0.12.0.dmg",
-    "name": "OpenTodo-0.12.0.dmg",
-    "size": 42108114,
-    "sha256": "8c6f686d2dc660fa815742103f8a192d48fb915d45dc8c67bf015b7c97cee173",
-    "date": "2026-12-27"
+    "version": "0.13.0",
+    "url": "https://github.com/kadaliao/opentodo/releases/download/v0.13.0/OpenTodo-0.13.0.dmg",
+    "name": "OpenTodo-0.13.0.dmg",
+    "size": 42971970,
+    "sha256": "a48136784c91ff1b7fae83ac6dc18a0b8c42dff70f8a48935ba0b697c4ec301c",
+    "date": "2026-12-29"
    },
    {
-    "version": "0.12.0",
-    "url": "https://github.com/kadaliao/opentodo/releases/download/v0.12.0/opentodo-setup-0.12.0-amd64.exe",
-    "name": "opentodo-setup-0.12.0-amd64.exe",
-    "size": 9786012,
-    "sha256": "6925ce6d1a3771270c3b8a89db215e9332234b2391bf41b939ccfa2bb2369461",
-    "date": "2026-12-27"
+    "version": "0.13.0",
+    "url": "https://github.com/kadaliao/opentodo/releases/download/v0.13.0/opentodo-setup-0.13.0-amd64.exe",
+    "name": "opentodo-setup-0.13.0-amd64.exe",
+    "size": 10007843,
+    "sha256": "56b4e5dbe2c13d54ce06541c6afb9f953b3e95b534e15c6180aff79fbf8d59b3",
+    "date": "2026-12-29"
    },
    {
-    "version": "0.12.0",
-    "url": "https://github.com/kadaliao/opentodo/releases/download/v0.12.0/opentodo-0.12.0-windows-amd64-portable.zip",
-    "name": "opentodo-0.12.0-windows-amd64-portable.zip",
-    "size": 12804351,
-    "sha256": "1e598a82f3417fc300a10600c0ac331ac327f978108d198c5d2aa99892615c70",
-    "date": "2026-12-27"
+    "version": "0.13.0",
+    "url": "https://github.com/kadaliao/opentodo/releases/download/v0.13.0/opentodo-0.13.0-windows-amd64-portable.zip",
+    "name": "opentodo-0.13.0-windows-amd64-portable.zip",
+    "size": 13125801,
+    "sha256": "0454a8177fb3d6eb3a7208e9fe60a76124525e6f8803109c59a7b6de7a189f8f",
+    "date": "2026-12-29"
    },
    {
-    "version": "0.12.0",
-    "url": "https://github.com/kadaliao/opentodo/releases/download/v0.12.0/opentodo_0.12.0_amd64.deb",
-    "name": "opentodo_0.12.0_amd64.deb",
-    "size": 14451996,
-    "sha256": "571633bbd77acb0de64d35da77d8ec87c2bf053c509164fe5eccda94d474cab5",
-    "date": "2026-12-27"
+    "version": "0.13.0",
+    "url": "https://github.com/kadaliao/opentodo/releases/download/v0.13.0/opentodo_0.13.0_amd64.deb",
+    "name": "opentodo_0.13.0_amd64.deb",
+    "size": 14767474,
+    "sha256": "65f1a219c77fb310737274100b5d451525af8d9c92b066b6b5b1155c0cdfaf34",
+    "date": "2026-12-29"
    },
    {
-    "version": "0.12.0",
-    "url": "https://github.com/kadaliao/opentodo/releases/download/v0.12.0/opentodo-0.12.0-1.x86_64.rpm",
-    "name": "opentodo-0.12.0-1.x86_64.rpm",
-    "size": 14456446,
-    "sha256": "4b31f20063949fdf6b72fa58e33e93d4bdec56a0edd3d174bcee20977d4eb9ba",
-    "date": "2026-12-27"
+    "version": "0.13.0",
+    "url": "https://github.com/kadaliao/opentodo/releases/download/v0.13.0/opentodo-0.13.0-1.x86_64.rpm",
+    "name": "opentodo-0.13.0-1.x86_64.rpm",
+    "size": 14772111,
+    "sha256": "f02f7f66ce7bb3448238114a7dd26c3362089dd1a73d15b825c5ac6b2447854b",
+    "date": "2026-12-29"
    },
    {
-    "version": "0.12.0",
-    "url": "https://github.com/kadaliao/opentodo/releases/download/v0.12.0/opentodo-0.12.0-linux-amd64.tar.gz",
-    "name": "opentodo-0.12.0-linux-amd64.tar.gz",
-    "size": 14680744,
-    "sha256": "5ae0acc53938f0dce2bbfe976db7dbe90eec8bbebf8c4d63d05843da36ff8e74",
-    "date": "2026-12-27"
+    "version": "0.13.0",
+    "url": "https://github.com/kadaliao/opentodo/releases/download/v0.13.0/opentodo-0.13.0-linux-amd64.tar.gz",
+    "name": "opentodo-0.13.0-linux-amd64.tar.gz",
+    "size": 14996767,
+    "sha256": "e904fd01fc7c01d6e6174b31722aa5281ab3b80764f063c5d483184ec57ccefd",
+    "date": "2026-12-29"
    },
    {
-    "version": "0.12.0",
-    "url": "https://github.com/kadaliao/opentodo/releases/download/v0.12.0/opentodo-0.12.0-arm64-v8a.apk",
-    "name": "opentodo-0.12.0-arm64-v8a.apk",
-    "size": 35196323,
-    "sha256": "8962999d7c80064fdd82fd90c970d1fa4cabbfe65d577614ea6a7e42ad108d6d",
-    "date": "2026-12-27"
+    "version": "0.13.0",
+    "url": "https://github.com/kadaliao/opentodo/releases/download/v0.13.0/opentodo-0.13.0-arm64-v8a.apk",
+    "name": "opentodo-0.13.0-arm64-v8a.apk",
+    "size": 36125699,
+    "sha256": "dba7bd268f2181f1db99b88ee734e4e32afb6ecfed9448713cf605181d5f4bef",
+    "date": "2026-12-29"
    },
    {
-    "version": "0.12.0",
-    "url": "https://github.com/kadaliao/opentodo/releases/download/v0.12.0/opentodo-0.12.0-armeabi-v7a.apk",
-    "name": "opentodo-0.12.0-armeabi-v7a.apk",
-    "size": 33698669,
-    "sha256": "5e5f9e599350b2013de473b25a110afe58fa774f6a8ed6ea22efa400e84fedfb",
-    "date": "2026-12-27"
+    "version": "0.13.0",
+    "url": "https://github.com/kadaliao/opentodo/releases/download/v0.13.0/opentodo-0.13.0-armeabi-v7a.apk",
+    "name": "opentodo-0.13.0-armeabi-v7a.apk",
+    "size": 34554669,
+    "sha256": "5d6f019a0c7ea3bc752aa3094b971a34dce632ab07c750308a1d83a5800de7d7",
+    "date": "2026-12-29"
    }
   ],
   "notes": [
+   {
+    "version": "0.13.0",
+    "date": "2026-12-29",
+    "url": "https://github.com/kadaliao/opentodo/releases/tag/v0.13.0",
+    "body": "可以按天写工作记录了，回顾页能把一段时间做的事复制成文字，写周报、月报用；电脑上的外部 agent 可以连进来帮你整理任务；Windows、Linux 版的日历、设置弹窗和托盘图标更顺手。\n\n### 新增\n\n- 让外部 agent 读写任务（Mac、Windows、Linux）：在设置 → AI 助手 →“外部 agent（MCP）”里打开后，这台电脑上支持 MCP 的 agent（Claude Code、Codex、Cursor 等）可以查任务、清单、日程和统计，帮你整理。默认关着，打开后也只能读；再打开“允许修改”，它才能新建、修改、完成任务或放进垃圾桶，清单、习惯和倒数日它删不掉。只有带着令牌的本机程序连得上，令牌存在系统的钥匙串 / 凭据库里，可以随时重新生成。注意 agent 读到的任务可能会发给它所用的模型服务。应用开着（包括缩在菜单栏或托盘里）时才能连。怎么连见 [docs/mcp.md](https://github.com/kadaliao/opentodo/blob/main/docs/mcp.md)（#14）\n- 工作记录：按天记下做了什么（全平台）。任务详情里多了“进度记录”，给还没做完的任务记今天推进了什么；回顾页多了“工作记录”，按天列出记录和当天完成的任务，也能直接记一条不属于任何任务的。日期默认今天，忘了记可以点“昨天”“前天”或选别的日子补上，之后随时能改、能删（可撤销）。任务删掉以后记录还在；重复任务完成一次以后，记录仍跟着这个任务，不会丢。登录后各设备同步\n- 回顾页的“复制为文字”（全平台）：把这段时间完成的任务和工作记录按天拼成一份 Markdown，直接贴进周报、月报，或者贴给别的 AI 助手去写\n- 回顾页可以看上月（全平台）\n\n### 改进\n\n- 设置弹窗的高度固定了，切换标签时标签栏不再上下跳；点弹窗外面不再关掉设置，填到一半的登录信息不会丢，用“完成”或 Esc 关（Windows、Linux）（#18）\n- 登录、注册的密码框右边多了一个眼睛按钮，点一下显示输入的密码，再点一下隐藏；默认隐藏（全平台）（#20）\n- 日历的月视图能用鼠标滚轮翻月：向下滚到下个月，向上滚到上个月；触控板上下滑一次翻一个月（Windows、Linux）（#24）\n- 日历里点开任务，窗口放不下并排时，详情改成右侧的抽屉，日历留在原处，不再整个换掉；点旁边的遮罩、关闭按钮或按 Esc 回到日历，改到一半的标题、描述和子任务会自动保存（Windows、Linux）（#25）\n- 日历里鼠标停在任务上，显示完整的标题、时间、清单、优先级和描述的开头，长标题不用点开也能看全（Mac、Windows、Linux）（#25）\n\n### 修复\n\n- 关闭窗口留在托盘后，单击、双击托盘图标没有反应，只能从右键菜单里打开（Windows）；现在点一下图标就打开主窗口，右键菜单不变。Linux 上左键点图标也改成打开主窗口（原来是弹出菜单），GNOME 上是双击（#22）\n\n自己部署同步服务的：要先更新服务端再更新客户端。服务端没更新时别的数据照常同步，工作记录只留在本机，界面上会提示；服务端更新以后自动补传。"
+   },
    {
     "version": "0.12.0",
     "date": "2026-12-27",
@@ -466,12 +472,6 @@
     "date": "2026-12-25",
     "url": "https://github.com/kadaliao/opentodo/releases/tag/v0.11.0",
     "body": "任务可以加附件了；Android 版和 Linux 的 .deb、.rpm 也能在应用里自动更新；标签可以重命名。\n\n### 新增\n\n- Android 版能自己更新了：每天看一次有没有新版本，有就在应用里提示；在设置 → 软件更新里下载，点“安装”交给系统装上，装好后点通知重新打开，不用再去发布页找 APK。系统第一次会问要不要允许 OpenTodo 安装应用。更新包有签名，对不上就不装。0.10.0 和更早的版本没有这个功能，要最后手动装一次新的 APK\n- Linux 的 .deb、.rpm 装的也能在应用里更新了：设置 → 关于 → 软件更新里点“下载并安装”，输入管理员密码后由系统的包管理器装上，重新启动就是新版本。以前显示“由软件包管理器更新”，但没有软件源，其实等不到更新。同样要最后手动装一次新版本\n- 重命名标签（全平台）：在侧栏（手机在任务首页）的标签上点右键或长按选择“重命名标签”可以修改标签名称；新名字与已有标签重名（或只差大小写）时自动合并两个标签下的任务，用到旧标签的过滤器和本机视图设置会跟着更新（合并后无法撤销）\n- 任务支持上传附件（macOS、iOS、Windows、Linux、Android）：在任务详情的“附件”一节可以添加文件和图片（macOS / Windows / Linux 支持直接拖入），点击预览或打开，也可以导出和删除；默认单个文件最大 20 MB、每个任务最多 20 个、每个账号共 200 MB（自建服务可通过环境变量调整）。没网时可以先存在本机，联网后在后台自动上传，不阻塞任务同步；其他设备点开时按需下载并校验文件完整性。注意：服务端附件存放在磁盘的单独目录，不在现有的数据库每日备份里（自建服务需单独备份），且文件在服务器上没有端到端加密；自建同步服务需先升级服务端再使用附件同步\n\n### 修复\n\n- 专注关联的任务完成（或标为不做）后，空闲和休息时不再继续关联它，下一个番茄不会记到已完成的任务上；专注中或暂停中完成的任务仍会保留到这一段结束、照常记在它名下，结束后自动回到“选择任务”；重复任务完成一次后本身仍是未完成，关联保留（全平台）\n\n### 改进\n\n- 专注圆环已关联任务时，在任务名后加上下拉箭头和“更换任务”提示，进行中也能更清楚地看出可以点它切换关联任务（全平台）\n\n"
-   },
-   {
-    "version": "0.10.0",
-    "date": "2026-12-22",
-    "url": "https://github.com/kadaliao/opentodo/releases/tag/v0.10.0",
-    "body": "Mac 版能自己更新了，以后不用再手动下载新版本。\n\n### 新增\n\n- Mac 版能自己更新了：每天看一次有没有新版本，有就弹出更新内容，点一下就下载、换成新版本并重新打开。设置 → 关于 → 软件更新里能手动检查、关掉自动检查，或者让它在后台下好、退出时装上；菜单栏 OpenTodo 菜单里也有“检查更新…”。平时只下载改动的部分，更新包有签名，对不上就不装。0.9.0 和更早的版本没有这个功能，要最后手动升级一次（用 Homebrew 装的：`brew upgrade --cask opentodo`）\n\n"
    }
   ]
  },
@@ -479,7 +479,7 @@
   "version": "0.7.0",
   "date": "2026-12-24",
   "published_at": "2026-12-24T03:45:31Z",
-  "download_count": 112,
+  "download_count": 113,
   "downloads": [
    {
     "version": "0.7.0",
@@ -559,7 +559,7 @@
   "version": "0.14.0",
   "date": "2026-12-28",
   "published_at": "2026-12-28T12:30:29Z",
-  "download_count": 1091,
+  "download_count": 1131,
   "downloads": [
    {
     "version": "0.14.0",
