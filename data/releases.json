@@ -3,7 +3,7 @@
   "version": "0.9.1",
   "date": "2026-12-15",
   "published_at": "2026-12-15T03:43:20Z",
-  "download_count": 238,
+  "download_count": 245,
   "downloads": [
    {
     "version": "0.9.1",
@@ -47,7 +47,7 @@
   "version": "0.4.4",
   "date": "2026-11-28",
   "published_at": "2026-11-28T11:59:13Z",
-  "download_count": 602,
+  "download_count": 603,
   "downloads": [
    {
     "version": "0.4.4",
@@ -107,7 +107,7 @@
   "version": "0.5.3",
   "date": "2026-12-29",
   "published_at": "2026-12-29T03:19:21Z",
-  "download_count": 442,
+  "download_count": 451,
   "downloads": [
    {
     "version": "0.5.3",
@@ -143,7 +143,7 @@
   "version": "0.5.0",
   "date": "2026-12-27",
   "published_at": "2026-12-27T05:49:01Z",
-  "download_count": 75,
+  "download_count": 79,
   "downloads": [
    {
     "version": "0.5.0",
@@ -187,7 +187,7 @@
   "version": "0.6.1",
   "date": "2026-12-14",
   "published_at": "2026-12-14T18:22:43Z",
-  "download_count": 48,
+  "download_count": 49,
   "downloads": [
    {
     "version": "0.6.1",
@@ -343,7 +343,7 @@
   "version": "0.31.0",
   "date": "2026-12-22",
   "published_at": "2026-12-22T11:24:01Z",
-  "download_count": 423,
+  "download_count": 425,
   "downloads": [
    {
     "version": "0.31.0",
@@ -384,94 +384,94 @@
   ]
  },
  "opentodo": {
-  "version": "0.14.0",
+  "version": "0.16.0",
   "date": "2026-12-29",
-  "published_at": "2026-12-29T07:31:14Z",
-  "download_count": 1439,
+  "published_at": "2026-12-29T17:06:44Z",
+  "download_count": 1536,
   "downloads": [
    {
-    "version": "0.14.0",
-    "url": "https://github.com/kadaliao/opentodo/releases/download/v0.14.0/OpenTodo-0.14.0.dmg",
-    "name": "OpenTodo-0.14.0.dmg",
-    "size": 42972094,
-    "sha256": "fc6daaefd2d8de7431df4e731c156fb8b57fdf61dcbfac7259f3aec1424f315a",
+    "version": "0.16.0",
+    "url": "https://github.com/kadaliao/opentodo/releases/download/v0.16.0/OpenTodo-0.16.0.dmg",
+    "name": "OpenTodo-0.16.0.dmg",
+    "size": 42987037,
+    "sha256": "0f85b3493efbb90a05decbc02415d5077ec0f9220d1ee6aa91f22304402e9185",
     "date": "2026-12-29"
    },
    {
-    "version": "0.14.0",
-    "url": "https://github.com/kadaliao/opentodo/releases/download/v0.14.0/opentodo-setup-0.14.0-amd64.exe",
-    "name": "opentodo-setup-0.14.0-amd64.exe",
-    "size": 10017972,
-    "sha256": "59ee55c09c377d2efe3e1b9602b4066d53e32518e848263f7d22ea52eb0f05fd",
+    "version": "0.16.0",
+    "url": "https://github.com/kadaliao/opentodo/releases/download/v0.16.0/opentodo-setup-0.16.0-amd64.exe",
+    "name": "opentodo-setup-0.16.0-amd64.exe",
+    "size": 10021585,
+    "sha256": "6a9bcf107200f94e239e700ed6674f5821b29ba9044fd6ab939c6187dcd6ad15",
     "date": "2026-12-29"
    },
    {
-    "version": "0.14.0",
-    "url": "https://github.com/kadaliao/opentodo/releases/download/v0.14.0/opentodo-0.14.0-windows-amd64-portable.zip",
-    "name": "opentodo-0.14.0-windows-amd64-portable.zip",
-    "size": 13141873,
-    "sha256": "8fb08914fa9e876ab6eb03f3b5b42289dcef59fb999c556991ccc523c7238bfa",
+    "version": "0.16.0",
+    "url": "https://github.com/kadaliao/opentodo/releases/download/v0.16.0/opentodo-0.16.0-windows-amd64-portable.zip",
+    "name": "opentodo-0.16.0-windows-amd64-portable.zip",
+    "size": 13152920,
+    "sha256": "7badb2d2388a0da2d6394519a19b288a1b9ae53c021c5175c35f881012bce2e5",
     "date": "2026-12-29"
    },
    {
-    "version": "0.14.0",
-    "url": "https://github.com/kadaliao/opentodo/releases/download/v0.14.0/opentodo_0.14.0_amd64.deb",
-    "name": "opentodo_0.14.0_amd64.deb",
-    "size": 14788882,
-    "sha256": "0cad72ac3dd4350986ce3b788a7aac8fbd0430f129d5d0f37e8207549c379d3a",
+    "version": "0.16.0",
+    "url": "https://github.com/kadaliao/opentodo/releases/download/v0.16.0/opentodo_0.16.0_amd64.deb",
+    "name": "opentodo_0.16.0_amd64.deb",
+    "size": 14797844,
+    "sha256": "aeaf936467678aec47319f685cf54fc192c1987ed277fafe35a4e3171c291dd7",
     "date": "2026-12-29"
    },
    {
-    "version": "0.14.0",
-    "url": "https://github.com/kadaliao/opentodo/releases/download/v0.14.0/opentodo-0.14.0-1.x86_64.rpm",
-    "name": "opentodo-0.14.0-1.x86_64.rpm",
-    "size": 14793249,
-    "sha256": "be6637ca2e940ce5a6004a07779bd7fe1858eb701545ba09e1876362140744ac",
+    "version": "0.16.0",
+    "url": "https://github.com/kadaliao/opentodo/releases/download/v0.16.0/opentodo-0.16.0-1.x86_64.rpm",
+    "name": "opentodo-0.16.0-1.x86_64.rpm",
+    "size": 14801754,
+    "sha256": "50318597860e4f97a1d5f7617399bc18ea12d0495b429c06ba14fddcf13baea2",
     "date": "2026-12-29"
    },
    {
-    "version": "0.14.0",
-    "url": "https://github.com/kadaliao/opentodo/releases/download/v0.14.0/opentodo-0.14.0-linux-amd64.tar.gz",
-    "name": "opentodo-0.14.0-linux-amd64.tar.gz",
-    "size": 15017582,
-    "sha256": "887380c69005f05a69d186cc789b74f2d072daa8a66b2ddd7f55542c1ed289d4",
+    "version": "0.16.0",
+    "url": "https://github.com/kadaliao/opentodo/releases/download/v0.16.0/opentodo-0.16.0-linux-amd64.tar.gz",
+    "name": "opentodo-0.16.0-linux-amd64.tar.gz",
+    "size": 15026463,
+    "sha256": "190ecc283e57c8ed84805716bccd09e437d66e745b691b727aea7f6dee6d2768",
     "date": "2026-12-29"
    },
    {
-    "version": "0.14.0",
-    "url": "https://github.com/kadaliao/opentodo/releases/download/v0.14.0/opentodo-0.14.0-arm64-v8a.apk",
-    "name": "opentodo-0.14.0-arm64-v8a.apk",
-    "size": 36167523,
-    "sha256": "57c21fcb495b49a88a71fe91044299d3ce6048c1d8e2cbab0170627842129a20",
+    "version": "0.16.0",
+    "url": "https://github.com/kadaliao/opentodo/releases/download/v0.16.0/opentodo-0.16.0-arm64-v8a.apk",
+    "name": "opentodo-0.16.0-arm64-v8a.apk",
+    "size": 36202051,
+    "sha256": "6aeb0a82566dec7e669acc9dd75f1112db07045d0183ea7047645340110bd41d",
     "date": "2026-12-29"
    },
    {
-    "version": "0.14.0",
-    "url": "https://github.com/kadaliao/opentodo/releases/download/v0.14.0/opentodo-0.14.0-armeabi-v7a.apk",
-    "name": "opentodo-0.14.0-armeabi-v7a.apk",
-    "size": 34595517,
-    "sha256": "946c76e376148cf063cfeb31fd6eb37e1d7f3e7568bfaf0effc8540ab60f5b14",
+    "version": "0.16.0",
+    "url": "https://github.com/kadaliao/opentodo/releases/download/v0.16.0/opentodo-0.16.0-armeabi-v7a.apk",
+    "name": "opentodo-0.16.0-armeabi-v7a.apk",
+    "size": 34626821,
+    "sha256": "497022bc4a6d21a8ce14b9b78b144748de3c44c74217c662e9f2836858151c1a",
     "date": "2026-12-29"
    }
   ],
   "notes": [
    {
+    "version": "0.16.0",
+    "date": "2026-12-29",
+    "url": "https://github.com/kadaliao/opentodo/releases/tag/v0.16.0",
+    "body": "Windows、Linux、Android 版选日期时可以直接选年份和月份，选生日这种很多年前的日期，不用再一个月一个月往前翻。\n\n### 改进\n\n- 选日期时可以直接选年份和月份：点月历顶上的“2026年12月”选月份，再点年份选年，选生日这种很多年前的日期不用一个月一个月往前翻；倒数日、习惯、任务日期等用到月历的地方都一样（Windows、Linux、Android）（#37）"
+   },
+   {
+    "version": "0.15.0",
+    "date": "2026-12-29",
+    "url": "https://github.com/kadaliao/opentodo/releases/tag/v0.15.0",
+    "body": "可以直接把任务复制成文字了：在右键菜单（手机上长按）或详情的“更多”里点“复制”；选中多个任务时，可以一次复制所有标题。\n\n### 新增\n\n- 任务的右键菜单（手机上长按）和详情的“更多”里有“复制”：把标题复制成文字，写了描述的话接在下一行，不用再打开详情框选；选中多个任务时，菜单里是“复制标题”，每行一个（全平台）（#31）"
+   },
+   {
     "version": "0.14.0",
     "date": "2026-12-29",
     "url": "https://github.com/kadaliao/opentodo/releases/tag/v0.14.0",
     "body": "Windows、Linux、Android 版在任务详情里加标签更顺手：就在原处输入，可以一次加好几个；Windows、Linux 版收起日期面板时，日历的任务抽屉不再跟着关掉。\n\n### 改进\n\n- 在任务详情里加标签不再弹窗：点“添加标签”就在原处输入，回车加上后可以接着输下一个，用过的标签列在下面，点一下就加上；没按回车就去点别处或关掉详情，输好的标签也会保存，按 Esc 放弃（Windows、Linux、Android）（#28）\n\n### 修复\n\n- 日历的任务抽屉里打开日期面板，点旁边的空白处想收起面板，结果整个抽屉一起关了；现在只收起面板，再点一下才关抽屉（Windows、Linux）（#28）"
-   },
-   {
-    "version": "0.13.0",
-    "date": "2026-12-29",
-    "url": "https://github.com/kadaliao/opentodo/releases/tag/v0.13.0",
-    "body": "可以按天写工作记录了，回顾页能把一段时间做的事复制成文字，写周报、月报用；电脑上的外部 agent 可以连进来帮你整理任务；Windows、Linux 版的日历、设置弹窗和托盘图标更顺手。\n\n### 新增\n\n- 让外部 agent 读写任务（Mac、Windows、Linux）：在设置 → AI 助手 →“外部 agent（MCP）”里打开后，这台电脑上支持 MCP 的 agent（Claude Code、Codex、Cursor 等）可以查任务、清单、日程和统计，帮你整理。默认关着，打开后也只能读；再打开“允许修改”，它才能新建、修改、完成任务或放进垃圾桶，清单、习惯和倒数日它删不掉。只有带着令牌的本机程序连得上，令牌存在系统的钥匙串 / 凭据库里，可以随时重新生成。注意 agent 读到的任务可能会发给它所用的模型服务。应用开着（包括缩在菜单栏或托盘里）时才能连。怎么连见 [docs/mcp.md](https://github.com/kadaliao/opentodo/blob/main/docs/mcp.md)（#14）\n- 工作记录：按天记下做了什么（全平台）。任务详情里多了“进度记录”，给还没做完的任务记今天推进了什么；回顾页多了“工作记录”，按天列出记录和当天完成的任务，也能直接记一条不属于任何任务的。日期默认今天，忘了记可以点“昨天”“前天”或选别的日子补上，之后随时能改、能删（可撤销）。任务删掉以后记录还在；重复任务完成一次以后，记录仍跟着这个任务，不会丢。登录后各设备同步\n- 回顾页的“复制为文字”（全平台）：把这段时间完成的任务和工作记录按天拼成一份 Markdown，直接贴进周报、月报，或者贴给别的 AI 助手去写\n- 回顾页可以看上月（全平台）\n\n### 改进\n\n- 设置弹窗的高度固定了，切换标签时标签栏不再上下跳；点弹窗外面不再关掉设置，填到一半的登录信息不会丢，用“完成”或 Esc 关（Windows、Linux）（#18）\n- 登录、注册的密码框右边多了一个眼睛按钮，点一下显示输入的密码，再点一下隐藏；默认隐藏（全平台）（#20）\n- 日历的月视图能用鼠标滚轮翻月：向下滚到下个月，向上滚到上个月；触控板上下滑一次翻一个月（Windows、Linux）（#24）\n- 日历里点开任务，窗口放不下并排时，详情改成右侧的抽屉，日历留在原处，不再整个换掉；点旁边的遮罩、关闭按钮或按 Esc 回到日历，改到一半的标题、描述和子任务会自动保存（Windows、Linux）（#25）\n- 日历里鼠标停在任务上，显示完整的标题、时间、清单、优先级和描述的开头，长标题不用点开也能看全（Mac、Windows、Linux）（#25）\n\n### 修复\n\n- 关闭窗口留在托盘后，单击、双击托盘图标没有反应，只能从右键菜单里打开（Windows）；现在点一下图标就打开主窗口，右键菜单不变。Linux 上左键点图标也改成打开主窗口（原来是弹出菜单），GNOME 上是双击（#22）\n\n自己部署同步服务的：要先更新服务端再更新客户端。服务端没更新时别的数据照常同步，工作记录只留在本机，界面上会提示；服务端更新以后自动补传。"
-   },
-   {
-    "version": "0.12.0",
-    "date": "2026-12-27",
-    "url": "https://github.com/kadaliao/opentodo/releases/tag/v0.12.0",
-    "body": "专注时的声音重做了：四种新的背景音，在专注页上直接选，循环听不出接头；iPhone 的灵动岛更醒目；Android 多了三种桌面小组件。\n\n### 新增\n\n- Android 桌面小组件多了三种，和 iPhone 上的一样：“快速添加”（点一下就能打字加任务，可以缩到一格只留 `+`）、“倒数日”（大数字，底色是它自己的颜色；默认显示倒数日页的第一个，长按小组件可以选别的）、“习惯”（今天打卡了几个，拉宽后列出每个习惯的进度）。长按桌面 → 微件（小部件）→ OpenTodo 添加\n- 专注页上直接选背景音（全平台）：计时器下面排出全部背景音，点一下就换、马上听到，旁边能调音量，不用再进专注设置；正在放的时候会显示“正在播放”\n- 四种新的背景音（全平台）：“和弦”（缓慢化开的暖和弦）、“琴声”（安静的慢速钢琴）、“雨夜”（窗外的雨加琴声）、“深空”（独自坐在飞往几光年外的飞船里：引擎的低鸣、远处缓缓变化的和声、偶尔一点星光）。没有旋律要跟，也没有突然的声音\n\n### 改进\n\n- 背景音和提示音更有存在感（全平台）：响度按人耳重新配平，换一种声音不会忽大忽小；棕噪音和篝火以前在手机和笔记本自带的喇叭上几乎听不见，现在听得清；时钟更清楚，海浪的起伏小了一些；没调过音量的，默认音量从 50% 提高到 60%\n- iPhone 灵动岛更醒目：收起时倒计时旁边多一个跟着走的进度环；展开后倒计时更大。放着背景音时，展开的灵动岛和锁屏上会写明是哪一种\n\n### 修复\n\n- 背景音每循环一遍，接头处可能有一声轻微的“咔”（iPhone、Mac）\n- 篝火每循环一遍，噼啪声的疏密会突然变一下（全平台）；雨声、溪流、海浪、篝火、棕噪音的一圈也从 30 秒加长到 60 秒，更不容易听出重复\n- 没在专注时选背景音，试听刚开始就停了（Windows、Linux、Android）\n- Android：点“今天”小组件右上角的 `+`，打开应用后没有弹出键盘\n\n"
    }
   ]
  },
@@ -479,7 +479,7 @@
   "version": "0.7.0",
   "date": "2026-12-24",
   "published_at": "2026-12-24T03:45:31Z",
-  "download_count": 113,
+  "download_count": 114,
   "downloads": [
    {
     "version": "0.7.0",
@@ -559,7 +559,7 @@
   "version": "0.14.0",
   "date": "2026-12-28",
   "published_at": "2026-12-28T12:30:29Z",
-  "download_count": 1133,
+  "download_count": 1153,
   "downloads": [
    {
     "version": "0.14.0",
