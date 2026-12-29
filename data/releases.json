@@ -3,7 +3,7 @@
   "version": "0.9.1",
   "date": "2026-12-15",
   "published_at": "2026-12-15T03:43:20Z",
-  "download_count": 236,
+  "download_count": 238,
   "downloads": [
    {
     "version": "0.9.1",
@@ -107,7 +107,7 @@
   "version": "0.5.3",
   "date": "2026-12-29",
   "published_at": "2026-12-29T03:19:21Z",
-  "download_count": 441,
+  "download_count": 442,
   "downloads": [
    {
     "version": "0.5.3",
@@ -384,77 +384,83 @@
   ]
  },
  "opentodo": {
-  "version": "0.13.0",
+  "version": "0.14.0",
   "date": "2026-12-29",
-  "published_at": "2026-12-29T05:08:48Z",
-  "download_count": 1426,
+  "published_at": "2026-12-29T07:31:14Z",
+  "download_count": 1439,
   "downloads": [
    {
-    "version": "0.13.0",
-    "url": "https://github.com/kadaliao/opentodo/releases/download/v0.13.0/OpenTodo-0.13.0.dmg",
-    "name": "OpenTodo-0.13.0.dmg",
-    "size": 42971970,
-    "sha256": "a48136784c91ff1b7fae83ac6dc18a0b8c42dff70f8a48935ba0b697c4ec301c",
+    "version": "0.14.0",
+    "url": "https://github.com/kadaliao/opentodo/releases/download/v0.14.0/OpenTodo-0.14.0.dmg",
+    "name": "OpenTodo-0.14.0.dmg",
+    "size": 42972094,
+    "sha256": "fc6daaefd2d8de7431df4e731c156fb8b57fdf61dcbfac7259f3aec1424f315a",
     "date": "2026-12-29"
    },
    {
-    "version": "0.13.0",
-    "url": "https://github.com/kadaliao/opentodo/releases/download/v0.13.0/opentodo-setup-0.13.0-amd64.exe",
-    "name": "opentodo-setup-0.13.0-amd64.exe",
-    "size": 10007843,
-    "sha256": "56b4e5dbe2c13d54ce06541c6afb9f953b3e95b534e15c6180aff79fbf8d59b3",
+    "version": "0.14.0",
+    "url": "https://github.com/kadaliao/opentodo/releases/download/v0.14.0/opentodo-setup-0.14.0-amd64.exe",
+    "name": "opentodo-setup-0.14.0-amd64.exe",
+    "size": 10017972,
+    "sha256": "59ee55c09c377d2efe3e1b9602b4066d53e32518e848263f7d22ea52eb0f05fd",
     "date": "2026-12-29"
    },
    {
-    "version": "0.13.0",
-    "url": "https://github.com/kadaliao/opentodo/releases/download/v0.13.0/opentodo-0.13.0-windows-amd64-portable.zip",
-    "name": "opentodo-0.13.0-windows-amd64-portable.zip",
-    "size": 13125801,
-    "sha256": "0454a8177fb3d6eb3a7208e9fe60a76124525e6f8803109c59a7b6de7a189f8f",
+    "version": "0.14.0",
+    "url": "https://github.com/kadaliao/opentodo/releases/download/v0.14.0/opentodo-0.14.0-windows-amd64-portable.zip",
+    "name": "opentodo-0.14.0-windows-amd64-portable.zip",
+    "size": 13141873,
+    "sha256": "8fb08914fa9e876ab6eb03f3b5b42289dcef59fb999c556991ccc523c7238bfa",
     "date": "2026-12-29"
    },
    {
-    "version": "0.13.0",
-    "url": "https://github.com/kadaliao/opentodo/releases/download/v0.13.0/opentodo_0.13.0_amd64.deb",
-    "name": "opentodo_0.13.0_amd64.deb",
-    "size": 14767474,
-    "sha256": "65f1a219c77fb310737274100b5d451525af8d9c92b066b6b5b1155c0cdfaf34",
+    "version": "0.14.0",
+    "url": "https://github.com/kadaliao/opentodo/releases/download/v0.14.0/opentodo_0.14.0_amd64.deb",
+    "name": "opentodo_0.14.0_amd64.deb",
+    "size": 14788882,
+    "sha256": "0cad72ac3dd4350986ce3b788a7aac8fbd0430f129d5d0f37e8207549c379d3a",
     "date": "2026-12-29"
    },
    {
-    "version": "0.13.0",
-    "url": "https://github.com/kadaliao/opentodo/releases/download/v0.13.0/opentodo-0.13.0-1.x86_64.rpm",
-    "name": "opentodo-0.13.0-1.x86_64.rpm",
-    "size": 14772111,
-    "sha256": "f02f7f66ce7bb3448238114a7dd26c3362089dd1a73d15b825c5ac6b2447854b",
+    "version": "0.14.0",
+    "url": "https://github.com/kadaliao/opentodo/releases/download/v0.14.0/opentodo-0.14.0-1.x86_64.rpm",
+    "name": "opentodo-0.14.0-1.x86_64.rpm",
+    "size": 14793249,
+    "sha256": "be6637ca2e940ce5a6004a07779bd7fe1858eb701545ba09e1876362140744ac",
     "date": "2026-12-29"
    },
    {
-    "version": "0.13.0",
-    "url": "https://github.com/kadaliao/opentodo/releases/download/v0.13.0/opentodo-0.13.0-linux-amd64.tar.gz",
-    "name": "opentodo-0.13.0-linux-amd64.tar.gz",
-    "size": 14996767,
-    "sha256": "e904fd01fc7c01d6e6174b31722aa5281ab3b80764f063c5d483184ec57ccefd",
+    "version": "0.14.0",
+    "url": "https://github.com/kadaliao/opentodo/releases/download/v0.14.0/opentodo-0.14.0-linux-amd64.tar.gz",
+    "name": "opentodo-0.14.0-linux-amd64.tar.gz",
+    "size": 15017582,
+    "sha256": "887380c69005f05a69d186cc789b74f2d072daa8a66b2ddd7f55542c1ed289d4",
     "date": "2026-12-29"
    },
    {
-    "version": "0.13.0",
-    "url": "https://github.com/kadaliao/opentodo/releases/download/v0.13.0/opentodo-0.13.0-arm64-v8a.apk",
-    "name": "opentodo-0.13.0-arm64-v8a.apk",
-    "size": 36125699,
-    "sha256": "dba7bd268f2181f1db99b88ee734e4e32afb6ecfed9448713cf605181d5f4bef",
+    "version": "0.14.0",
+    "url": "https://github.com/kadaliao/opentodo/releases/download/v0.14.0/opentodo-0.14.0-arm64-v8a.apk",
+    "name": "opentodo-0.14.0-arm64-v8a.apk",
+    "size": 36167523,
+    "sha256": "57c21fcb495b49a88a71fe91044299d3ce6048c1d8e2cbab0170627842129a20",
     "date": "2026-12-29"
    },
    {
-    "version": "0.13.0",
-    "url": "https://github.com/kadaliao/opentodo/releases/download/v0.13.0/opentodo-0.13.0-armeabi-v7a.apk",
-    "name": "opentodo-0.13.0-armeabi-v7a.apk",
-    "size": 34554669,
-    "sha256": "5d6f019a0c7ea3bc752aa3094b971a34dce632ab07c750308a1d83a5800de7d7",
+    "version": "0.14.0",
+    "url": "https://github.com/kadaliao/opentodo/releases/download/v0.14.0/opentodo-0.14.0-armeabi-v7a.apk",
+    "name": "opentodo-0.14.0-armeabi-v7a.apk",
+    "size": 34595517,
+    "sha256": "946c76e376148cf063cfeb31fd6eb37e1d7f3e7568bfaf0effc8540ab60f5b14",
     "date": "2026-12-29"
    }
   ],
   "notes": [
+   {
+    "version": "0.14.0",
+    "date": "2026-12-29",
+    "url": "https://github.com/kadaliao/opentodo/releases/tag/v0.14.0",
+    "body": "Windows、Linux、Android 版在任务详情里加标签更顺手：就在原处输入，可以一次加好几个；Windows、Linux 版收起日期面板时，日历的任务抽屉不再跟着关掉。\n\n### 改进\n\n- 在任务详情里加标签不再弹窗：点“添加标签”就在原处输入，回车加上后可以接着输下一个，用过的标签列在下面，点一下就加上；没按回车就去点别处或关掉详情，输好的标签也会保存，按 Esc 放弃（Windows、Linux、Android）（#28）\n\n### 修复\n\n- 日历的任务抽屉里打开日期面板，点旁边的空白处想收起面板，结果整个抽屉一起关了；现在只收起面板，再点一下才关抽屉（Windows、Linux）（#28）"
+   },
    {
     "version": "0.13.0",
     "date": "2026-12-29",
@@ -466,12 +472,6 @@
     "date": "2026-12-27",
     "url": "https://github.com/kadaliao/opentodo/releases/tag/v0.12.0",
     "body": "专注时的声音重做了：四种新的背景音，在专注页上直接选，循环听不出接头；iPhone 的灵动岛更醒目；Android 多了三种桌面小组件。\n\n### 新增\n\n- Android 桌面小组件多了三种，和 iPhone 上的一样：“快速添加”（点一下就能打字加任务，可以缩到一格只留 `+`）、“倒数日”（大数字，底色是它自己的颜色；默认显示倒数日页的第一个，长按小组件可以选别的）、“习惯”（今天打卡了几个，拉宽后列出每个习惯的进度）。长按桌面 → 微件（小部件）→ OpenTodo 添加\n- 专注页上直接选背景音（全平台）：计时器下面排出全部背景音，点一下就换、马上听到，旁边能调音量，不用再进专注设置；正在放的时候会显示“正在播放”\n- 四种新的背景音（全平台）：“和弦”（缓慢化开的暖和弦）、“琴声”（安静的慢速钢琴）、“雨夜”（窗外的雨加琴声）、“深空”（独自坐在飞往几光年外的飞船里：引擎的低鸣、远处缓缓变化的和声、偶尔一点星光）。没有旋律要跟，也没有突然的声音\n\n### 改进\n\n- 背景音和提示音更有存在感（全平台）：响度按人耳重新配平，换一种声音不会忽大忽小；棕噪音和篝火以前在手机和笔记本自带的喇叭上几乎听不见，现在听得清；时钟更清楚，海浪的起伏小了一些；没调过音量的，默认音量从 50% 提高到 60%\n- iPhone 灵动岛更醒目：收起时倒计时旁边多一个跟着走的进度环；展开后倒计时更大。放着背景音时，展开的灵动岛和锁屏上会写明是哪一种\n\n### 修复\n\n- 背景音每循环一遍，接头处可能有一声轻微的“咔”（iPhone、Mac）\n- 篝火每循环一遍，噼啪声的疏密会突然变一下（全平台）；雨声、溪流、海浪、篝火、棕噪音的一圈也从 30 秒加长到 60 秒，更不容易听出重复\n- 没在专注时选背景音，试听刚开始就停了（Windows、Linux、Android）\n- Android：点“今天”小组件右上角的 `+`，打开应用后没有弹出键盘\n\n"
-   },
-   {
-    "version": "0.11.0",
-    "date": "2026-12-25",
-    "url": "https://github.com/kadaliao/opentodo/releases/tag/v0.11.0",
-    "body": "任务可以加附件了；Android 版和 Linux 的 .deb、.rpm 也能在应用里自动更新；标签可以重命名。\n\n### 新增\n\n- Android 版能自己更新了：每天看一次有没有新版本，有就在应用里提示；在设置 → 软件更新里下载，点“安装”交给系统装上，装好后点通知重新打开，不用再去发布页找 APK。系统第一次会问要不要允许 OpenTodo 安装应用。更新包有签名，对不上就不装。0.10.0 和更早的版本没有这个功能，要最后手动装一次新的 APK\n- Linux 的 .deb、.rpm 装的也能在应用里更新了：设置 → 关于 → 软件更新里点“下载并安装”，输入管理员密码后由系统的包管理器装上，重新启动就是新版本。以前显示“由软件包管理器更新”，但没有软件源，其实等不到更新。同样要最后手动装一次新版本\n- 重命名标签（全平台）：在侧栏（手机在任务首页）的标签上点右键或长按选择“重命名标签”可以修改标签名称；新名字与已有标签重名（或只差大小写）时自动合并两个标签下的任务，用到旧标签的过滤器和本机视图设置会跟着更新（合并后无法撤销）\n- 任务支持上传附件（macOS、iOS、Windows、Linux、Android）：在任务详情的“附件”一节可以添加文件和图片（macOS / Windows / Linux 支持直接拖入），点击预览或打开，也可以导出和删除；默认单个文件最大 20 MB、每个任务最多 20 个、每个账号共 200 MB（自建服务可通过环境变量调整）。没网时可以先存在本机，联网后在后台自动上传，不阻塞任务同步；其他设备点开时按需下载并校验文件完整性。注意：服务端附件存放在磁盘的单独目录，不在现有的数据库每日备份里（自建服务需单独备份），且文件在服务器上没有端到端加密；自建同步服务需先升级服务端再使用附件同步\n\n### 修复\n\n- 专注关联的任务完成（或标为不做）后，空闲和休息时不再继续关联它，下一个番茄不会记到已完成的任务上；专注中或暂停中完成的任务仍会保留到这一段结束、照常记在它名下，结束后自动回到“选择任务”；重复任务完成一次后本身仍是未完成，关联保留（全平台）\n\n### 改进\n\n- 专注圆环已关联任务时，在任务名后加上下拉箭头和“更换任务”提示，进行中也能更清楚地看出可以点它切换关联任务（全平台）\n\n"
    }
   ]
  },
@@ -559,7 +559,7 @@
   "version": "0.14.0",
   "date": "2026-12-28",
   "published_at": "2026-12-28T12:30:29Z",
-  "download_count": 1131,
+  "download_count": 1133,
   "downloads": [
    {
     "version": "0.14.0",
