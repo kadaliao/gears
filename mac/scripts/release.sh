@@ -35,6 +35,8 @@ xcodebuild -project Gears.xcodeproj -scheme Gears -configuration Release \
   CODE_SIGN_IDENTITY="$IDENTITY" OTHER_CODE_SIGN_FLAGS="--timestamp" CODE_SIGN_INJECT_BASE_ENTITLEMENTS=NO build -quiet
 APP="$OUT/dmg/Gears.app"
 ditto build/DerivedData/Build/Products/Release/Gears.app "$APP"
+# Or Spotlight and Open With would offer this copy too.
+rm -rf build/DerivedData
 
 for arch in arm64 x86_64; do
   lipo "$APP/Contents/MacOS/Gears" -verify_arch "$arch" || { echo "no $arch slice" >&2; exit 1; }
