@@ -3,7 +3,7 @@
   "version": "0.9.1",
   "date": "2026-12-15",
   "published_at": "2026-12-15T03:43:20Z",
-  "download_count": 245,
+  "download_count": 247,
   "downloads": [
    {
     "version": "0.9.1",
@@ -107,7 +107,7 @@
   "version": "0.5.3",
   "date": "2026-12-29",
   "published_at": "2026-12-29T03:19:21Z",
-  "download_count": 451,
+  "download_count": 455,
   "downloads": [
    {
     "version": "0.5.3",
@@ -143,7 +143,7 @@
   "version": "0.5.0",
   "date": "2026-12-27",
   "published_at": "2026-12-27T05:49:01Z",
-  "download_count": 79,
+  "download_count": 87,
   "downloads": [
    {
     "version": "0.5.0",
@@ -283,7 +283,7 @@
   "version": "0.8.0",
   "date": "2026-12-25",
   "published_at": "2026-12-25T10:05:37Z",
-  "download_count": 304,
+  "download_count": 306,
   "downloads": [
    {
     "version": "0.8.0",
@@ -343,7 +343,7 @@
   "version": "0.31.0",
   "date": "2026-12-22",
   "published_at": "2026-12-22T11:24:01Z",
-  "download_count": 425,
+  "download_count": 427,
   "downloads": [
    {
     "version": "0.31.0",
@@ -387,7 +387,7 @@
   "version": "0.16.0",
   "date": "2026-12-29",
   "published_at": "2026-12-29T17:06:44Z",
-  "download_count": 1536,
+  "download_count": 1550,
   "downloads": [
    {
     "version": "0.16.0",
@@ -512,29 +512,35 @@
   ]
  },
  "sessift": {
-  "version": "0.6.3",
-  "date": "2026-12-14",
-  "published_at": "2026-12-14T11:16:08Z",
-  "download_count": 71,
+  "version": "0.7.0",
+  "date": "2026-12-29",
+  "published_at": "2026-12-29T23:53:53Z",
+  "download_count": 76,
   "downloads": [
    {
-    "version": "0.6.3",
-    "url": "https://github.com/kadaliao/sessift/releases/download/v0.6.3/Sessift-0.6.3.dmg",
-    "name": "Sessift-0.6.3.dmg",
-    "size": 9817321,
-    "sha256": "d015c19c314d64c7727b582363ae94a9b273b2e7eea662eeacb268ed4c9a7bf4",
-    "date": "2026-12-14"
+    "version": "0.7.0",
+    "url": "https://github.com/kadaliao/sessift/releases/download/v0.7.0/Sessift-0.7.0.dmg",
+    "name": "Sessift-0.7.0.dmg",
+    "size": 9922564,
+    "sha256": "ee79d4baaa386c15fe455b19e3276a8c3ccbf5c5a2c6a29f225b5ce6e8443b44",
+    "date": "2026-12-29"
    },
    {
-    "version": "0.6.3",
-    "url": "https://github.com/kadaliao/sessift/releases/download/v0.6.3/sessift-v0.6.3-aarch64-apple-darwin.tar.gz",
-    "name": "sessift-v0.6.3-aarch64-apple-darwin.tar.gz",
-    "size": 5341087,
-    "sha256": "998984a3a93cae365400955b573a606beafaba80d1e9e3b3094b4a4a1f0a85ef",
-    "date": "2026-12-14"
+    "version": "0.7.0",
+    "url": "https://github.com/kadaliao/sessift/releases/download/v0.7.0/sessift-v0.7.0-aarch64-apple-darwin.tar.gz",
+    "name": "sessift-v0.7.0-aarch64-apple-darwin.tar.gz",
+    "size": 5377972,
+    "sha256": "f20151f0a28428225d0854758755f0bf84675925b8623f5cfd9e09ecd240f198",
+    "date": "2026-12-29"
    }
   ],
   "notes": [
+   {
+    "version": "0.7.0",
+    "date": "2026-12-29",
+    "url": "https://github.com/kadaliao/sessift/releases/tag/v0.7.0",
+    "body": "## 新功能\n\n- **支持 DeepSeek Harness**：读取 `~/.dsh/sessions` 里的会话（设了 `DSH_HOME` 就读那里），包括压缩的 `.jsonl.zstd`。\n  - 分出去的会话（旁支对话、回退后接着聊）不重复显示从原会话复制来的历史。\n  - 由别的会话派任务开始的会话（ticket）和子 agent 一样，默认不列出，加 `--kind all` 或在界面里打开“含子 agent”才显示。\n  - 定时任务发出的提示当成用户消息显示。\n  - DeepSeek Harness 没有从终端回到某个会话的命令，选中会话时给出 `sessift read`，在终端里阅读。\n- **App 按时间筛选**：侧栏可以只看最近 24 小时、7 天、30 天、90 天里活跃过的会话（命令行的 `--since` 和终端界面的 `t` 原来就有）。\n- **App 放大图片后可以缩放、平移**：双指捏合、⌘ 加滚轮、⌘+ / ⌘- / ⌘0、双击或下方的按钮缩放；图片比窗口大时拖动或滚动来移动。\n\n## 手机版（预览）\n\n仓库里新增了手机版（iOS 和 Android，`mobile/`）。App 直接 SSH 到各台电脑查询，可以搜索、按机器、来源、时间筛选、阅读会话、看图。还没上架应用商店，需要自己编译安装，见 [`mobile/README.md`](https://github.com/kadaliao/sessift/blob/main/mobile/README.md)。\n\n协议加了一个只读操作 `sources`，返回每个来源有多少会话，手机版用它在来源筛选里只列出有会话的来源。\n\n## 安装和升级\n\n```sh\nbrew upgrade sessift                 # 命令行\nbrew upgrade --cask sessift-gui      # App\n```\n\n这一版加了新来源和新的协议操作，远端机器也要更新（`sessift remote install <机器>`），才能查到上面的 DeepSeek Harness 会话。命令行和 App 一起升级，保持同一个版本。\n\n也可以下载下面的 `Sessift-0.7.0.dmg`，把 App 拖进「应用程序」。App 只有 Apple Silicon 的版本，经过了苹果公证。\n\n升级后不用重建索引，第一次运行时会把 DeepSeek Harness 的会话加进索引。\n"
+   },
    {
     "version": "0.6.3",
     "date": "2026-12-14",
@@ -546,12 +552,6 @@
     "date": "2026-12-10",
     "url": "https://github.com/kadaliao/sessift/releases/tag/v0.6.2",
     "body": "## 修复\n\n- **App 里放大图片后，方向键换图片**：原来放大图片时按方向键会切到别的会话。现在 ↑ 或 ← 是上一张，↓ 或 → 是下一张，按图片在会话里出现的顺序走，到头就停。换到另一条消息里的图时，后面的会话跟着滚过去，关掉放大图就停在那里。\n  - 放大图下方显示这是第几张、一共几张，也可以点前后箭头换。\n  - 换到还没加载的图时先显示加载中，读取失败会显示原因（原来放大图会直接关掉）。\n  - 空格关掉放大图时，不再顺带把会话往下翻一页。\n\n## 安装和升级\n\n```sh\nbrew upgrade sessift                 # 命令行\nbrew upgrade --cask sessift-gui      # App\n```\n\n这一版只改了 App，远端机器不用更新。命令行和 App 一起升级，保持同一个版本。\n\n也可以下载下面的 `Sessift-0.6.2.dmg`，把 App 拖进「应用程序」。App 只有 Apple Silicon 的版本，经过了苹果公证。\n\n升级后不用重建索引。\n"
-   },
-   {
-    "version": "0.6.1",
-    "date": "2026-12-10",
-    "url": "https://github.com/kadaliao/sessift/releases/tag/v0.6.1",
-    "body": "## 新功能\n\n- **会话标题也能搜**：agent 自己起的标题（Claude 的 AI 标题、Codex 的线程名、Antigravity 的会话摘要等）常常不在对话里出现，原来按标题里的词搜不到这个会话。现在标题里有全部的词，这个会话就算命中，结果显示它的第一句话。\n  - 命令行、交互界面、App 都一样，边打字边搜时没打完的词也能匹配标题。\n  - 标题改了（比如 Codex 里重命名）下一次搜索就生效，不用重建索引。\n  - 用 `--role` 只搜某种消息时不搜标题，其他筛选照常。\n\n## 安装和升级\n\n```sh\nbrew upgrade sessift                 # 命令行\nbrew upgrade --cask sessift-gui      # App\nsessift remote install <机器…>        # 远端机器也要更新，搜那台机器时才会匹配标题\nsessift skill install                # 更新 agent skill 里的说明\n```\n\n也可以下载下面的 `Sessift-0.6.1.dmg`，把 App 拖进「应用程序」。App 只有 Apple Silicon 的版本，经过了苹果公证。\n\n升级后不用重建索引。\n"
    }
   ]
  },
@@ -559,7 +559,7 @@
   "version": "0.14.0",
   "date": "2026-12-28",
   "published_at": "2026-12-28T12:30:29Z",
-  "download_count": 1153,
+  "download_count": 1159,
   "downloads": [
    {
     "version": "0.14.0",
