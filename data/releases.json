@@ -3,7 +3,7 @@
   "version": "0.9.1",
   "date": "2026-12-15",
   "published_at": "2026-12-15T03:43:20Z",
-  "download_count": 247,
+  "download_count": 252,
   "downloads": [
    {
     "version": "0.9.1",
@@ -47,7 +47,7 @@
   "version": "0.4.4",
   "date": "2026-11-28",
   "published_at": "2026-11-28T11:59:13Z",
-  "download_count": 603,
+  "download_count": 608,
   "downloads": [
    {
     "version": "0.4.4",
@@ -107,7 +107,7 @@
   "version": "0.5.3",
   "date": "2026-12-29",
   "published_at": "2026-12-29T03:19:21Z",
-  "download_count": 455,
+  "download_count": 462,
   "downloads": [
    {
     "version": "0.5.3",
@@ -140,29 +140,35 @@
   ]
  },
  "kadaremote": {
-  "version": "0.5.0",
-  "date": "2026-12-27",
-  "published_at": "2026-12-27T05:49:01Z",
-  "download_count": 87,
+  "version": "0.5.1",
+  "date": "2026-12-31",
+  "published_at": "2026-12-31T14:26:05Z",
+  "download_count": 105,
   "downloads": [
    {
-    "version": "0.5.0",
-    "url": "https://github.com/kadaliao/kadaremote/releases/download/v0.5.0/KadaRemote-0.5.0.dmg",
-    "name": "KadaRemote-0.5.0.dmg",
-    "size": 5590938,
-    "sha256": "6241fccb73ae1fb2af8f0b5bfbdfafe00844390c1466dff09af696acd7b15166",
-    "date": "2026-12-27"
+    "version": "0.5.1",
+    "url": "https://github.com/kadaliao/kadaremote/releases/download/v0.5.1/KadaRemote-0.5.1.dmg",
+    "name": "KadaRemote-0.5.1.dmg",
+    "size": 5607624,
+    "sha256": "d6962341842161b92080aa6fe6e47b0d9115770faacade35d9f2c8cfb6034a95",
+    "date": "2026-12-31"
    },
    {
-    "version": "0.5.0",
-    "url": "https://github.com/kadaliao/kadaremote/releases/download/v0.5.0/KadaRemote-0.5.0.apk",
-    "name": "KadaRemote-0.5.0.apk",
+    "version": "0.5.1",
+    "url": "https://github.com/kadaliao/kadaremote/releases/download/v0.5.1/KadaRemote-0.5.1.apk",
+    "name": "KadaRemote-0.5.1.apk",
     "size": 4495061,
-    "sha256": "028399d9f5a17f8beb031ae8c6369c734f9b9f18830a7750fd5efb4bbe2e745b",
-    "date": "2026-12-27"
+    "sha256": "b3bc9bf917dd96b0fc95a5a3491ea051fc8efc4e2f6980b051ff1bffbf41487c",
+    "date": "2026-12-31"
    }
   ],
   "notes": [
+   {
+    "version": "0.5.1",
+    "date": "2026-12-31",
+    "url": "https://github.com/kadaliao/kadaremote/releases/tag/v0.5.1",
+    "body": "这一版修复**走 Tailscale 中转时画面很卡**的问题：延迟看起来不高，帧率却只有个位数。**只需要更新被控的 Mac**，手机版没有变化，可以不更新。\n\n**修了什么**\n\n- 做中转的服务器常常只有几 Mbps。带宽不够时，旧版会不停地补发完整画面和重传丢掉的数据，反而把线路堵死。现在画面会按线路实际能送的速度发，重传也有上限。\n- 线路一时的抖动或轻度丢包，不再让码率一路降到底。\n- 走中转时从较低的码率起步，再慢慢往上加。\n\n在一台出口约 5 Mbps 的中转服务器上，用同样的 2K 测试画面（带图的页面不停滚动、翻页）比较，平均帧率从 1–8 帧提高到 50 帧左右。整页内容突然全换时，仍然可能停顿一下。带宽充足的线路不受影响。\n\n**安装**\n\n- **Mac**：下载 `KadaRemote-0.5.1.dmg`，或者运行 `brew upgrade --cask kadaremote`（没装过的用 `brew install --cask kadaliao/tap/kadaremote`）。需要 macOS 15 或更高版本，支持 Apple 芯片和 Intel，已签名并通过 Apple 公证。\n- **Android**（测试版）：`KadaRemote-0.5.1.apk`，可以直接覆盖旧版，配对过的电脑还在。这一版只改了版本号。\n- **iPhone / iPad**（iOS 18 起）：还没有上架，需要用 Xcode 自己装，步骤见 [README](https://github.com/kadaliao/kadaremote#构建)。\n\nAPK 的签名证书 SHA-256 指纹：`cc22f9f9b7195c2734fa42b8231316fe0081deb7650141ca95888be9a6ef5da2`。用到的第三方代码和许可证见 [third-party.md](https://github.com/kadaliao/kadaremote/blob/v0.5.1/docs/third-party.md)。\n"
+   },
    {
     "version": "0.5.0",
     "date": "2026-12-27",
@@ -174,12 +180,6 @@
     "date": "2026-12-25",
     "url": "https://github.com/kadaliao/kadaremote/releases/tag/v0.4.3",
     "body": "这一版多了 **Android 版**：手机和平板也能连自己的 Mac。电脑端修了一个安全问题，建议更新。\n\n**Android 版（测试版）**\n\n- 照着 iPhone 版的功能做：触屏操作、三种键盘、悬浮球和控制中心、虚拟屏幕、隐私屏、远程终端、文件传输、剪贴板同步。\n- 需要 Android 10 或更高版本。**目前只在模拟器里试过，还没有在真手机上用过。** 解码延迟、声音、各家输入法的中文组字、外接键盘和触控板、隐私屏、虚拟屏幕、远程开机都还没有在真机上验证。遇到问题请提 [issue](https://github.com/kadaliao/kadaremote/issues)。\n\n**电脑端修复**\n\n- 防重放：比最新的包早将近 2048 个的旧包，重放时可能会被再收一次。现在会拒绝。\n\n**安装**\n\n- **Mac**：下载 `KadaRemote-0.4.3.dmg`，或者运行 `brew install --cask kadaliao/tap/kadaremote`（已经装过的用 `brew upgrade --cask kadaremote`）。需要 macOS 15 或更高版本，支持 Apple 芯片和 Intel，已签名并通过 Apple 公证。\n- **Android**：在手机上下载 `KadaRemote-0.4.3.apk`，打开安装，系统会先问是否允许浏览器安装应用。以后的新版可以直接覆盖安装，配对过的电脑还在。\n- **iPhone / iPad**（iOS 18 起）：还没有上架，需要用 Xcode 自己装，步骤见 [README](https://github.com/kadaliao/kadaremote#构建)。\n\nAPK 的签名证书 SHA-256 指纹：`cc22f9f9b7195c2734fa42b8231316fe0081deb7650141ca95888be9a6ef5da2`。用到的第三方代码和许可证见 [third-party.md](https://github.com/kadaliao/kadaremote/blob/v0.4.3/docs/third-party.md)。\n"
-   },
-   {
-    "version": "0.4.2",
-    "date": "2026-12-25",
-    "url": "https://github.com/kadaliao/kadaremote/releases/tag/v0.4.2",
-    "body": "这一版让电脑上的 KadaRemote 在崩溃后自己重新打开。你在外面时，不用再等人回到电脑前去点开它。**只改了电脑端**，手机不用更新。\n\n**崩溃后自动重新打开**\n\n- 崩溃后几秒内重新打开，不弹窗口，也不抢焦点。手机会自己重新连接，配对过的设备不用再输配对码。\n- 只在开着“允许远程控制这台 Mac”时这样。从菜单里退出，它就不会再打开。\n- 强制退出也会被重新打开，因为卡死的 App 通常就是这样结束的。想真正关掉它，请从菜单里退出。\n- 如果短时间内接连崩溃，会越等越久再试，几次之后就不再试了。\n\n**使用前请知道**\n\n- 自动重新打开是用测试程序反复模拟崩溃验证的，真机上还用得不多。\n- 电脑重启后仍然要先在本机登录一次。想让 KadaRemote 登录后自动运行，在“本机”页里打开“登录时自动打开”。\n\n**网站**\n\n现在有网站了，可以在线试一试：https://kadaliao.github.io/kadaremote/\n\n**安装**\n\n下载 `KadaRemote-0.4.2.dmg`，或者运行 `brew install --cask kadaliao/tap/kadaremote`（已经装过的用 `brew upgrade --cask kadaremote`）。需要 macOS 15 或更高版本，支持 Apple 芯片和 Intel，已签名并通过 Apple 公证。iPhone / iPad 端（iOS 18 起）还没有上架，需要用 Xcode 自己装，步骤见 [README](https://github.com/kadaliao/kadaremote#构建)。\n"
    }
   ]
  },
@@ -283,7 +283,7 @@
   "version": "0.8.0",
   "date": "2026-12-25",
   "published_at": "2026-12-25T10:05:37Z",
-  "download_count": 306,
+  "download_count": 314,
   "downloads": [
    {
     "version": "0.8.0",
@@ -343,7 +343,7 @@
   "version": "0.31.0",
   "date": "2026-12-22",
   "published_at": "2026-12-22T11:24:01Z",
-  "download_count": 427,
+  "download_count": 432,
   "downloads": [
    {
     "version": "0.31.0",
@@ -387,7 +387,7 @@
   "version": "0.16.0",
   "date": "2026-12-29",
   "published_at": "2026-12-29T17:06:44Z",
-  "download_count": 1550,
+  "download_count": 1619,
   "downloads": [
    {
     "version": "0.16.0",
@@ -479,7 +479,7 @@
   "version": "0.7.0",
   "date": "2026-12-24",
   "published_at": "2026-12-24T03:45:31Z",
-  "download_count": 114,
+  "download_count": 116,
   "downloads": [
    {
     "version": "0.7.0",
@@ -559,7 +559,7 @@
   "version": "0.14.0",
   "date": "2026-12-28",
   "published_at": "2026-12-28T12:30:29Z",
-  "download_count": 1159,
+  "download_count": 1210,
   "downloads": [
    {
     "version": "0.14.0",
